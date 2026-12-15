@@ -2,6 +2,7 @@
 import { SITE } from '../data/site';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import { resolveTrail, normalizePath } from '../lib/hierarchy';
 import {
   buildGraph,
@@ -140,6 +141,7 @@ const graph = buildGraph({
       <slot />
     </main>
     <Footer />
+    <CommandPalette />
     <script is:inline type="module" src="/scripts/site.js"></script>
   </body>
 </html>

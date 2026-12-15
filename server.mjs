@@ -66,6 +66,8 @@ app.get('/api/status', async () => ({
   ok: true,
   service: 'arunsanna-site',
   stack: 'astro+fastify',
+  runtime: 'forge-k3s',
+  uptimeSec: Math.round(process.uptime()),
 }));
 
 app.get('/api/projects', async (_request, reply) => {

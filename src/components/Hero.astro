@@ -111,9 +111,11 @@ const feed = [
         <span class="term__dot" data-y></span>
         <span class="term__dot" data-g></span>
         <span class="term__title mono">arunlabs://operator · telemetry</span>
-        <span class="term__live mono"><i></i>live</span>
+        <button type="button" class="term__reset mono" data-term-reset hidden>reset</button>
+        <span class="term__live mono" data-term-badge><i></i>live</span>
       </div>
-      <div class="term__body mono">
+      <div class="term__body mono" data-hero-terminal>
+        <div class="term__log" data-term-log>
         {
           feed.map((line) => (
             <div class="term__line">
@@ -124,7 +126,26 @@ const feed = [
             </div>
           ))
         }
-        <p class="term__cursor" aria-hidden="true"><span class="term__prompt">$</span> <span class="term__blink">▋</span></p>
+        </div>
+        <form class="term__form" data-term-form autocomplete="off">
+          <label class="visually-hidden" for="hero-term-input">Run operator command</label>
+          <span class="term__prompt" aria-hidden="true">$</span>
+          <input
+            id="hero-term-input"
+            type="text"
+            class="term__input mono"
+            placeholder="try: agentmesh deny · help"
+            spellcheck="false"
+            data-term-input
+          />
+        </form>
+        <div class="term__presets" aria-label="Quick terminal commands">
+          <span class="term__presets-label">run:</span>
+          <button type="button" class="term__chip" data-term-cmd="agentmesh allow">agentmesh allow</button>
+          <button type="button" class="term__chip term__chip--deny" data-term-cmd="agentmesh deny">agentmesh deny</button>
+          <button type="button" class="term__chip" data-term-cmd="cluster status">cluster status</button>
+          <button type="button" class="term__chip" data-term-cmd="papers bibtex">papers bibtex</button>
+        </div>
       </div>
       <div class="term__foot">
         <span class="mono">missions</span>
@@ -330,6 +351,25 @@ const feed = [
     font-size: 0.7rem;
     color: var(--accent-strong);
   }
+  .term__reset {
+    margin-left: auto;
+    margin-right: 0.65rem;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-faint);
+    font-size: 0.64rem;
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+  }
+  .term__reset:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+  }
+  .term__reset:not([hidden]) + .term__live {
+    margin-left: 0;
+  }
   .term__live i {
     width: 0.45rem;
     height: 0.45rem;
@@ -355,21 +395,102 @@ const feed = [
     font-size: 0.8rem;
     line-height: 1.5;
   }
-  .term__line {
+  .term__log {
+    max-height: 15.5rem;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+  }
+  .term__log :global(.term__line) {
     margin-bottom: 0.85rem;
+  }
+  .term__log :global(.term__out--deny) {
+    color: hsl(2 74% 68%);
+  }
+  :global(:root[data-theme='light']) .term__log :global(.term__out--deny) {
+    color: hsl(2 72% 40%);
+  }
+  .term__log :global(.term__out--allow) {
+    color: var(--accent-strong);
+  }
+  .term__log :global(.term__out--meta) {
+    color: var(--text-faint);
+    font-size: 0.73rem;
+  }
+  .term__form {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0 0.35rem;
+    border-top: 1px dashed var(--border);
+  }
+  .term__input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    font-size: 0.78rem;
+    outline: none;
+  }
+  .term__input::placeholder {
+    color: var(--text-faint);
+  }
+  .term__presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.45rem 0 0.25rem;
+  }
+  .term__presets-label {
+    font-size: 0.66rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 0.15rem;
+  }
+  .term__chip {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      border-color var(--transition),
+      color var(--transition),
+      background var(--transition);
+  }
+  .term__chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-ghost);
+  }
+  .term__chip--deny:hover {
+    border-color: hsl(2 74% 62%);
+    color: hsl(2 74% 68%);
+    background: hsl(2 74% 62% / 0.12);
+  }
+  :global(:root[data-theme='light']) .term__chip--deny:hover {
+    color: hsl(2 72% 40%);
   }
   .term__prompt {
     color: var(--accent);
   }
-  .term__cmd {
+  .term__log :global(.term__prompt) {
+    color: var(--accent);
+  }
+  .term__log :global(.term__cmd) {
     color: var(--text);
   }
-  .term__out {
+  .term__log :global(.term__out) {
     color: var(--text-muted);
     padding-left: 1.1rem;
     margin-top: 0.12rem;
   }
-  .term__check {
+  .term__log :global(.term__check) {
     color: var(--accent);
   }
   .term__cursor {

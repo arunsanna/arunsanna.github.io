@@ -157,6 +157,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--step-0);
@@ -427,10 +435,35 @@ ul {
     box-shadow var(--transition);
 }
 
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-ghost),
+    transparent 68%
+  );
+  transition: opacity var(--transition);
+}
+
 .card:hover {
   transform: translateY(-2px);
   border-color: var(--accent-line);
   box-shadow: var(--shadow-2);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after {
+    display: none;
+  }
 }
 
 /* --- Accessibility --- */

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import AgentMeshDiagram from '../components/AgentMeshDiagram.astro';
 import { RESEARCH, type ResearchArea } from '../data/content';
 import { PUBLICATIONS, RESEARCH_PROFILES } from '../data/publications';
 
@@ -87,21 +88,43 @@ const statusLabel = (s: string): string => {
                     <span class="pill">{tag}</span>
                   ))}
                 </div>
-                {pub.url && (
-                  <a
-                    href={pub.url}
-                    class="btn btn--ghost btn--sm pub__link"
-                    target="_blank"
-                    rel="noopener"
+                <div class="pub__actions">
+                  <button
+                    type="button"
+                    class="btn btn--ghost btn--sm pub__cite mono"
+                    data-copy-text={pub.bibtex}
+                    data-copy-label={`Copied BibTeX (${pub.index})`}
                   >
-                    {pub.urlLabel ?? 'Read paper'} <Icon name="external" />
-                  </a>
-                )}
+                    Copy BibTeX
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--ghost btn--sm pub__cite mono"
+                    data-copy-text={pub.ieeeCitation}
+                    data-copy-label={`Copied IEEE citation (${pub.index})`}
+                  >
+                    Copy IEEE
+                  </button>
+                  {pub.url && (
+                    <a
+                      href={pub.url}
+                      class="btn btn--ghost btn--sm pub__link"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {pub.urlLabel ?? 'Read paper'} <Icon name="external" />
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           ))
         }
       </ol>
+
+      <div class="pub-diagram" data-reveal>
+        <AgentMeshDiagram />
+      </div>
     </div>
   </section>
 
@@ -274,9 +297,23 @@ const statusLabel = (s: string): string => {
     flex-wrap: wrap;
     gap: 0.4rem;
   }
+  .pub__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pub__cite {
+    font-size: 0.74rem;
+    padding: 0.42rem 0.75rem;
+    min-height: 2.2rem;
+  }
   .pub__link svg {
     width: 0.85rem;
     height: 0.85rem;
+  }
+  .pub-diagram {
+    margin-top: 1.5rem;
   }
 
   .research-list {

@@ -1,0 +1,280 @@
+---
+// Interactive AgentMesh MCP Policy Proxy architecture blueprint.
+// Hover or click any stage to inspect its threat boundary and OPA enforcement control.
+
+const stages = [
+  {
+    id: 'agent',
+    step: '01',
+    label: 'LLM Agent',
+    sub: 'Untrusted reasoning',
+    boundary: 'Threat Surface',
+    detail:
+      'Tool-using foundation model processing external documents, tickets, or retrieved context susceptible to indirect prompt injection.',
+    control: 'Zero implicit trust — every emitted tool invocation is treated as an untrusted request.',
+  },
+  {
+    id: 'client',
+    step: '02',
+    label: 'MCP Client',
+    sub: 'JSON-RPC transport',
+    boundary: 'Protocol Boundary',
+    detail:
+      'Serializes Model Context Protocol tool calls (tool name, arguments, caller identity, session metadata) over stdio/SSE/HTTP.',
+    control: 'Routes all tool traffic exclusively through the interposed AgentMesh proxy endpoint.',
+  },
+  {
+    id: 'proxy',
+    step: '03',
+    label: 'AgentMesh Proxy',
+    sub: 'Deterministic mediator',
+    boundary: 'Enforcement Point',
+    detail:
+      'Stateless interception layer that parses MCP payloads, normalizes arguments, attaches session identity, and blocks unapproved tool invocations before execution.',
+    control: 'Sub-2ms fail-closed mediation with immutable decision hashing for every tool call.',
+  },
+  {
+    id: 'opa',
+    step: '04',
+    label: 'OPA Policy Engine',
+    sub: 'Rego bundles',
+    boundary: 'Decision Plane',
+    detail:
+      'Evaluates declarative Rego rules covering least-privilege scopes, egress allowlists, argument sanitization, and high-risk tool gates.',
+    control: 'Versioned, testable policy-as-code decoupled from model weights and prompts.',
+  },
+  {
+    id: 'tools',
+    step: '05',
+    label: 'MCP Tool Server',
+    sub: 'Protected systems',
+    boundary: 'Protected Asset',
+    detail:
+      'Downstream enterprise APIs, federal healthcare/defense data stores, Kubernetes clusters, and internal repositories.',
+    control: 'Only receives policy-cleared tool requests with signed audit correlation IDs.',
+  },
+] as const;
+---
+
+<div class="arch-box card" data-arch-diagram>
+  <div class="arch-box__head">
+    <div>
+      <p class="arch-box__eyebrow mono">INTERACTIVE BLUEPRINT · ACSAC 2026</p>
+      <h3 class="arch-box__title">AgentMesh: MCP Request Mediation Flow</h3>
+    </div>
+    <span class="arch-box__hint mono">Select a node to inspect control</span>
+  </div>
+
+  <div class="arch-flow" role="tablist" aria-label="AgentMesh architecture stages">
+    {
+      stages.map((stage, i) => (
+        <>
+          <button
+            type="button"
+            role="tab"
+            class:list={['arch-node', stage.id === 'proxy' && 'arch-node--core']}
+            aria-selected={stage.id === 'proxy' ? 'true' : 'false'}
+            data-arch-node={stage.id}
+            data-arch-step={stage.step}
+            data-arch-label={stage.label}
+            data-arch-boundary={stage.boundary}
+            data-arch-detail={stage.detail}
+            data-arch-control={stage.control}
+          >
+            <span class="arch-node__step mono">{stage.step}</span>
+            <span class="arch-node__label">{stage.label}</span>
+            <span class="arch-node__sub mono">{stage.sub}</span>
+          </button>
+          {i < stages.length - 1 && (
+            <span class="arch-arrow" aria-hidden="true">
+              <svg viewBox="0 0 36 16" fill="none">
+                <path
+                  class="arch-arrow__line"
+                  d="M2 8h28"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-dasharray="3 3"
+                />
+                <path
+                  d="M26 3.5L31.5 8 26 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          )}
+        </>
+      ))
+    }
+  </div>
+
+  <div class="arch-inspector" data-arch-inspector>
+    <div class="arch-inspector__head">
+      <span class="arch-inspector__badge mono" data-arch-out-step>03 · Enforcement Point</span>
+      <strong class="arch-inspector__name" data-arch-out-label>AgentMesh Proxy</strong>
+    </div>
+    <p class="arch-inspector__detail" data-arch-out-detail>
+      Stateless interception layer that parses MCP payloads, normalizes arguments, attaches session identity, and blocks unapproved tool invocations before execution.
+    </p>
+    <p class="arch-inspector__control mono">
+      <span>CONTROL:</span>
+      <span data-arch-out-control>Sub-2ms fail-closed mediation with immutable decision hashing for every tool call.</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .arch-box {
+    padding: clamp(1.35rem, 1rem + 1.5vw, 1.9rem);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .arch-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .arch-box__eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  .arch-box__title {
+    font-size: 1.2rem;
+    margin-top: 0.3rem;
+  }
+  .arch-box__hint {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+  }
+
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+  .arch-node {
+    flex: 1 1 9.5rem;
+    min-width: 9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.28rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color var(--transition),
+      background var(--transition),
+      transform var(--transition),
+      box-shadow var(--transition);
+  }
+  .arch-node:hover {
+    border-color: var(--accent-line);
+    transform: translateY(-2px);
+  }
+  .arch-node--core {
+    border-color: var(--accent-line);
+  }
+  .arch-node[aria-selected='true'] {
+    border-color: var(--accent);
+    background: var(--accent-ghost);
+    box-shadow: 0 0 0 1px var(--accent-line);
+  }
+  .arch-node__step {
+    font-size: 0.65rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .arch-node__label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .arch-node__sub {
+    font-size: 0.67rem;
+    color: var(--text-faint);
+  }
+
+  .arch-arrow {
+    width: 2rem;
+    flex: none;
+    color: var(--accent-dim);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arch-arrow svg {
+    width: 100%;
+    height: 1rem;
+  }
+  .arch-arrow__line {
+    animation: flowDash 1.4s linear infinite;
+  }
+  @keyframes flowDash {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  .arch-inspector {
+    margin-top: 1.1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .arch-inspector__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .arch-inspector__badge {
+    font-size: 0.68rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-ghost);
+    color: var(--accent);
+  }
+  .arch-inspector__name {
+    font-size: 0.96rem;
+  }
+  .arch-inspector__detail {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .arch-inspector__control {
+    font-size: 0.74rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .arch-inspector__control > span:first-child {
+    color: var(--accent);
+    margin-right: 0.4rem;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-arrow__line {
+      animation: none;
+    }
+  }
+</style>

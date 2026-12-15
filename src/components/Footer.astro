@@ -23,7 +23,10 @@ const year = new Date().getFullYear();
   </div>
   <div class="container footer__base">
     <p>© {year} {SITE.name}.</p>
-    <p class="mono">Built with Astro · shipped on k3s</p>
+    <p class="footer__status mono" data-cluster-status>
+      <i class="footer__dot" aria-hidden="true"></i>
+      <span data-cluster-status-text>Built with Astro · shipped on k3s</span>
+    </p>
   </div>
 </footer>
 
@@ -71,8 +74,22 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
     justify-content: space-between;
+    align-items: center;
     margin-top: 1.5rem;
     color: var(--text-faint);
     font-size: 0.82rem;
+  }
+  .footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+  }
+  .footer__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ghost);
   }
 </style>

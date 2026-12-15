@@ -32,6 +32,15 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <div class="nav__actions">
       <button
         type="button"
+        class="nav__cmdk mono"
+        aria-label="Open command palette (Command+K)"
+        data-cmdk-open
+      >
+        <span class="nav__cmdk-glyph" aria-hidden="true">&gt;_</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button
+        type="button"
         class="nav__theme"
         aria-label="Switch to light mode"
         aria-pressed="false"
@@ -152,6 +161,41 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     align-items: center;
     gap: 0.75rem;
   }
+  .nav__cmdk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.75rem;
+    padding: 0 0.72rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition:
+      color var(--transition),
+      border-color var(--transition),
+      transform var(--transition);
+  }
+  .nav__cmdk:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+    transform: translateY(-1px);
+  }
+  .nav__cmdk-glyph {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav__cmdk kbd {
+    font-family: inherit;
+    font-size: 0.68rem;
+    padding: 0.1rem 0.32rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
   .nav__theme {
     display: inline-flex;
     align-items: center;
@@ -252,7 +296,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
   @media (max-width: 860px) {
     .nav__links,
-    .nav__resume {
+    .nav__resume,
+    .nav__cmdk {
       display: none;
     }
     .nav__toggle {

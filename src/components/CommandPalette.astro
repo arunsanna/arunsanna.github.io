@@ -1,0 +1,392 @@
+---
+import { SITE } from '../data/site';
+import { NAV } from '../data/content';
+import { ACTIVE_CERTIFICATIONS, VENDOR_META } from '../data/certifications';
+import { PUBLICATIONS } from '../data/publications';
+import Icon from './Icon.astro';
+
+const agentMeshBibtex = PUBLICATIONS[0]?.bibtex ?? '';
+
+interface CmdItem {
+  id: string;
+  group: 'Actions' | 'Navigate' | 'Publications' | 'Certifications' | 'External';
+  label: string;
+  meta: string;
+  keywords: string;
+  kind: 'link' | 'external' | 'theme' | 'copy' | 'status';
+  href?: string;
+  copyText?: string;
+  copyLabel?: string;
+}
+
+const items: CmdItem[] = [
+  {
+    id: 'act-theme',
+    group: 'Actions',
+    label: 'Toggle Light / Dark Operator Theme',
+    meta: 'Appearance',
+    keywords: 'theme light dark mode appearance switch',
+    kind: 'theme',
+  },
+  {
+    id: 'act-email',
+    group: 'Actions',
+    label: `Copy Email (${SITE.email})`,
+    meta: 'Clipboard',
+    keywords: 'email contact ieee copy mail',
+    kind: 'copy',
+    copyText: SITE.email,
+    copyLabel: `Copied ${SITE.email}`,
+  },
+  {
+    id: 'act-bibtex',
+    group: 'Actions',
+    label: 'Copy BibTeX — AgentMesh (ACSAC 2026)',
+    meta: 'Citation',
+    keywords: 'bibtex cite agentmesh acsac 2026 paper opa mcp',
+    kind: 'copy',
+    copyText: agentMeshBibtex,
+    copyLabel: 'Copied AgentMesh BibTeX (ACSAC 2026)',
+  },
+  {
+    id: 'act-status',
+    group: 'Actions',
+    label: 'Ping Live Forge k3s Cluster (/api/status)',
+    meta: 'Telemetry',
+    keywords: 'status health k3s forge cluster ping latency fastify',
+    kind: 'status',
+  },
+  {
+    id: 'nav-home',
+    group: 'Navigate',
+    label: 'Home — Operator Overview',
+    meta: '/',
+    keywords: 'home top hero overview',
+    kind: 'link',
+    href: '/',
+  },
+  ...NAV.map((n) => ({
+    id: `nav-${n.href.replace(/\W+/g, '')}`,
+    group: 'Navigate' as const,
+    label: n.label,
+    meta: n.href,
+    keywords: `${n.label} ${n.href} page section`,
+    kind: 'link' as const,
+    href: n.href,
+  })),
+  ...PUBLICATIONS.map((pub) => ({
+    id: `pub-${pub.id}`,
+    group: 'Publications' as const,
+    label: `${pub.index} · ${pub.title}`,
+    meta: pub.venueShort,
+    keywords: `${pub.title} ${pub.venue} ${pub.tags.join(' ')} paper research`,
+    kind: 'link' as const,
+    href: '/research#publications',
+  })),
+  ...ACTIVE_CERTIFICATIONS.map((cert) => ({
+    id: `cert-${cert.id}`,
+    group: 'Certifications' as const,
+    label: cert.title,
+    meta: `${VENDOR_META[cert.vendor].label} · ${cert.level}`,
+    keywords: `${cert.title} ${VENDOR_META[cert.vendor].label} ${cert.provider} ${cert.level} ${cert.domains.join(' ')} cert credential`,
+    kind: 'link' as const,
+    href: `/about?vendor=${cert.vendor}#certifications`,
+  })),
+  {
+    id: 'ext-scholar',
+    group: 'External',
+    label: 'Google Scholar Profile',
+    meta: 'PPqmZPYAAAAJ',
+    keywords: 'google scholar citations papers academic',
+    kind: 'external',
+    href: SITE.social.scholar,
+  },
+  {
+    id: 'ext-orcid',
+    group: 'External',
+    label: 'ORCID Academic Record',
+    meta: '0009-0003-5131-2688',
+    keywords: 'orcid researcher id academic',
+    kind: 'external',
+    href: SITE.social.orcid,
+  },
+  {
+    id: 'ext-github',
+    group: 'External',
+    label: 'GitHub (@arunsanna)',
+    meta: 'github.com/arunsanna',
+    keywords: 'github code open source repos',
+    kind: 'external',
+    href: SITE.social.github,
+  },
+  {
+    id: 'ext-linkedin',
+    group: 'External',
+    label: 'LinkedIn',
+    meta: 'linkedin.com/in/arunsanna',
+    keywords: 'linkedin profile network',
+    kind: 'external',
+    href: SITE.social.linkedin,
+  },
+];
+
+const groups = ['Actions', 'Navigate', 'Publications', 'Certifications', 'External'] as const;
+---
+
+<div class="cmdk" data-cmdk hidden role="dialog" aria-modal="true" aria-label="Operator command palette">
+  <div class="cmdk__backdrop" data-cmdk-close></div>
+  <div class="cmdk__panel">
+    <div class="cmdk__head">
+      <span class="cmdk__prompt mono" aria-hidden="true">&gt;_</span>
+      <input
+        type="search"
+        class="cmdk__input mono"
+        placeholder="Jump to page, paper, cert, or run action..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search commands"
+        data-cmdk-input
+      />
+      <kbd class="cmdk__kbd mono">ESC</kbd>
+    </div>
+
+    <div class="cmdk__list" role="listbox" data-cmdk-list>
+      {
+        groups.map((group) => {
+          const groupItems = items.filter((item) => item.group === group);
+          return (
+            <div class="cmdk__group" data-cmdk-group={group}>
+              <p class="cmdk__group-label mono">{group}</p>
+              {groupItems.map((item) => (
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  class="cmdk__item"
+                  data-cmdk-item
+                  data-kind={item.kind}
+                  data-href={item.href ?? ''}
+                  data-copy-text={item.copyText ?? ''}
+                  data-copy-label={item.copyLabel ?? ''}
+                  data-search={`${item.label} ${item.meta} ${item.keywords}`.toLowerCase()}
+                >
+                  <span class="cmdk__item-label">{item.label}</span>
+                  <span class="cmdk__item-meta mono">{item.meta}</span>
+                </button>
+              ))}
+            </div>
+          );
+        })
+      }
+      <p class="cmdk__empty mono" data-cmdk-empty hidden>
+        No matching commands. Try "agentmesh", "palantir", "theme", or "status".
+      </p>
+    </div>
+
+    <div class="cmdk__foot mono">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> run</span>
+      <span><kbd>⌘K</kbd> toggle</span>
+      <span class="cmdk__brand">arunlabs://console</span>
+    </div>
+  </div>
+</div>
+
+<div class="op-toast mono" role="status" aria-live="polite" data-toast hidden>
+  <Icon name="check" class="op-toast__icon" />
+  <span data-toast-text></span>
+</div>
+
+<style>
+  .cmdk {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(4rem, 9vh, 7.5rem) var(--gutter) 2rem;
+  }
+  .cmdk[hidden] {
+    display: none;
+  }
+  .cmdk__backdrop {
+    position: fixed;
+    inset: 0;
+    background: hsl(158 14% 3% / 0.72);
+    backdrop-filter: blur(8px);
+  }
+  :global(:root[data-theme='light']) .cmdk__backdrop {
+    background: hsl(158 18% 12% / 0.32);
+  }
+  .cmdk__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 39rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-glow), var(--shadow-2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cmdk__head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--term-bar-bg);
+  }
+  .cmdk__prompt {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    flex: none;
+  }
+  .cmdk__input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+  }
+  .cmdk__input::placeholder {
+    color: var(--text-faint);
+  }
+  .cmdk__kbd {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.48rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    color: var(--text-faint);
+    background: var(--surface);
+  }
+  .cmdk__list {
+    max-height: min(56vh, 27rem);
+    overflow-y: auto;
+    padding: 0.55rem;
+  }
+  .cmdk__group {
+    margin-bottom: 0.55rem;
+  }
+  .cmdk__group[hidden] {
+    display: none;
+  }
+  .cmdk__group-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 0.35rem 0.65rem;
+  }
+  .cmdk__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition:
+      background var(--transition),
+      border-color var(--transition),
+      color var(--transition);
+  }
+  .cmdk__item[hidden] {
+    display: none;
+  }
+  .cmdk__item:hover,
+  .cmdk__item[aria-selected='true'] {
+    background: var(--accent-ghost);
+    border-color: var(--accent-line);
+  }
+  .cmdk__item[aria-selected='true'] .cmdk__item-label {
+    color: var(--accent-strong);
+  }
+  .cmdk__item-label {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmdk__item-meta {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    flex: none;
+    max-width: 13rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmdk__empty {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+  .cmdk__empty[hidden] {
+    display: none;
+  }
+  .cmdk__foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 1.1rem;
+    border-top: 1px solid var(--border);
+    background: var(--term-foot-bg);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+  }
+  .cmdk__foot kbd {
+    font-family: inherit;
+    padding: 0.08rem 0.35rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+  .cmdk__brand {
+    margin-left: auto;
+    color: var(--accent);
+  }
+
+  /* Operator Toast */
+  .op-toast {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 2600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.78rem;
+    box-shadow: var(--shadow-glow);
+  }
+  .op-toast[hidden] {
+    display: none;
+  }
+  .op-toast__icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--accent);
+    flex: none;
+  }
+</style>
