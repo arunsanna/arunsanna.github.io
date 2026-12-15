@@ -1,172 +1,97 @@
-# Arun Sanna Portfolio Website
+# arunsanna.com (`arunsanna.github.io`)
 
-A modern, component-based portfolio website showcasing enterprise architecture and engineering expertise. Historically built with vanilla HTML, CSS, and JavaScript for GitHub Pages deployment; now also scaffolded as a small Fastify app for dynamic Forge/k3s hosting.
+Personal website and technical portfolio for **Arun Sanna** — Enterprise AI Architect & Security Researcher — built with **Astro 5** static generation and served by **Fastify 5** with strict CSP headers (`script-src 'self'`), Brotli/Gzip compression, and k3s deployment manifests.
 
-## Features
+- **Live site:** [https://arunsanna.com](https://arunsanna.com)
+- **AI-crawler summary:** [`/llms.txt`](public/llms.txt)
+- **Contact:** [arun.sanna@ieee.org](mailto:arun.sanna@ieee.org) · [GitHub](https://github.com/arunsanna) · [LinkedIn](https://linkedin.com/in/arunsanna) · [Google Scholar](https://scholar.google.com/citations?user=PPqmZPYAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0003-5131-2688)
 
-- 🎨 Modern dark theme with cyberpunk/military aesthetic
-- 📱 Fully responsive mobile-first design
-- ⚡ Smooth animations and scroll-triggered effects
-- 🧩 Modular component-based architecture
-- 🔧 Existing static frontend preserved - pure HTML/CSS/JS
-- 🚀 GitHub Pages ready, with Forge/k3s migration manifests
-- 🧠 Dynamic API seed: `/healthz`, `/api/status`, `/api/projects`
-- 🎯 Accessibility focused
+## Highlights
 
-## Project Architecture
+- **v4 "Operator" Design System**: Neutral graphite-black dark default and high-contrast Light Operator theme (`:root[data-theme="light"]`) with a CSP-safe pre-paint theme initializer (`public/scripts/theme-init.js`), `Hanken Grotesk` + `JetBrains Mono` typography, and 2px vendor accent tokens.
+- **Scalable Credentials Hub (`src/data/certifications.ts`)**: Flagship 6 spotlight row, 9 active credentials across 7 cloud/AI/data vendors (with explicit `verificationStatus: 'confirmed' | 'pending'`), interactive domain/vendor/search/sort/Grid-vs-Vendor explorer, collapsible Early-Career Archive drawer, and a 7-card Memberships & Peer Service strip.
+- **Publications & Research (`src/data/publications.ts`)**: Dedicated peer-reviewed publications section (ACSAC 2026 Best Case Studies Presentation Award for *AgentMesh*, IEEE CLOUD 2026, `arXiv:2511.19874` / JCSTS), Google Scholar & ORCID links, and active research threads (`R01`–`R04`).
+- **Structured Data & SEO**: Per-page JSON-LD `@graph` (`WebSite`, `Person` with GitHub/LinkedIn/Scholar/ORCID `sameAs`, `WebPage`, `BreadcrumbList`, and detail-page entities), `public/llms.txt`, `public/robots.txt`, and `public/sitemap.xml`.
+- **Security & Performance**: Fastify server (`server.mjs`) with strict `Content-Security-Policy` (`script-src 'self'`, zero executable inline scripts), `HSTS`, immutable asset caching for `/_astro/*`, and `sharp`-optimized WebP images.
 
-This site uses a modular component architecture where content is organized into reusable HTML components that are dynamically loaded:
+## Project Structure
 
-```
+```text
 arunsanna.github.io/
-├── index.html              # Main entry point with shell structure
-├── CLAUDE.md               # AI assistant guidance for development
-├── components/             # Modular HTML components
-│   ├── hero.html          # Hero section with role graph
-│   ├── about.html         # About section with highlights
-│   ├── projects.html      # Projects section shell (tabs + filters)
-│   ├── projects/          # Legacy per-card templates (archived pattern)
-│   ├── skills.html        # Skills section container
-│   ├── skills/            # Individual skill category cards
-│   ├── experience.html    # Work experience timeline
-│   ├── certifications.html # Professional certifications
-│   ├── contact.html       # Contact section
-│   └── footer.html        # Footer component
-├── styles/                # Modular CSS files
-│   ├── main.css           # Core styles and variables
-│   ├── components/        # Component-specific styles
-│   └── utilities/         # Utility classes
-├── js/                    # JavaScript modules
-│   ├── main.js            # Main entry point and component loader
-│   ├── navigation.js      # Navigation and scroll handling
-│   ├── animations.js      # Animation controllers
-│   └── projects.js        # Data-driven project renderer + filters
-├── assets/                # Static assets
-│   ├── Arun.png           # Profile image
-│   ├── projects.json      # Source of truth for all project cards
-│   └── projects.md        # Legacy reference notes
-└── README.md              # This file
+├── astro.config.mjs          # Astro static site configuration
+├── server.mjs                # Fastify 5 static + API server (/healthz, /api/status, /api/projects)
+├── AGENTS.md                 # Repository agent & project pointers
+├── src/
+│   ├── layouts/Base.astro    # Shared document shell, JSON-LD @graph, CSP-safe scripts
+│   ├── styles/global.css     # v4 Operator tokens (dark, light, vendor accents, a11y)
+│   ├── lib/
+│   │   ├── hierarchy.ts      # Canonical path normalization & breadcrumb resolution
+│   │   └── structured-data.ts# Pure JSON-LD @graph builders
+│   ├── data/
+│   │   ├── site.ts           # Canonical brand, contact, Scholar/ORCID, mission constants
+│   │   ├── content.ts        # Navigation, marquee, writing index, recognition, awards, research threads
+│   │   ├── certifications.ts # Flagship/Active/Archive certifications & Memberships/Peer Service
+│   │   ├── publications.ts   # Peer-reviewed papers & academic profiles
+│   │   ├── projects.ts       # Typed accessors over assets/projects.json
+│   │   └── skills.json       # Capability matrix
+│   ├── content/writing/      # Markdown technical articles
+│   ├── components/           # Astro UI sections (Hero, Nav, Certifications, Research, Experience, Awards, etc.)
+│   └── pages/                # Multi-page routes (/, /about, /research, /work, /projects, /writing, /speaking)
+├── public/
+│   ├── scripts/theme-init.js # Synchronous pre-paint theme script (CSP-safe)
+│   ├── scripts/site.js       # Theme toggle, nav, scroll reveal, projects & credentials hub explorer
+│   ├── llms.txt              # Machine-readable summary for AI crawlers
+│   ├── robots.txt            # Crawler directives
+│   └── sitemap.xml           # Site route index
+├── assets/                   # Source imagery and projects.json
+├── test/                     # Node native TypeScript unit tests
+├── scripts/                  # Asset generation, smoke test, and Forge release scripts
+└── deploy/                   # Kubernetes / k3s deployment manifests
 ```
 
 ## Development
 
-### Local Development
-
-Install dependencies and run the dynamic local server:
+Requires **Node.js >= 20**.
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev       # Start Astro dev server
 ```
 
-Then visit `http://localhost:8080`.
-
-Static-only fallback:
+### Verification Commands
 
 ```bash
-# Python 3
-python3 -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
-
-# Node.js
-npx http-server
+npm run check     # Astro type-checking + server.mjs syntax check
+npm test          # Run Node unit test suite (test/**/*.test.ts)
+npm run build     # Build static output into dist/
+npm run smoke     # Smoke-test built routes and compression via Fastify
 ```
 
-Then visit `http://localhost:8000`.
+## Content Updates
 
-### Making Changes
-
-1. **Content Updates**: Edit component HTML files in `components/`
-2. **Styling**: Update CSS in `styles/` directory
-3. **Functionality**: Modify JavaScript in `js/` directory
-4. **New Components**: Create new component files and import them in `main.js`
-
-### AI Assistant Development
-
-This project includes `CLAUDE.md` which provides context and guidelines for AI assistants (like Claude Code). It includes:
-- Repository overview and architecture
-- Development commands and patterns
-- Code organization principles
-- Common modification patterns
-
-## Customization
-
-### Colors & Theme
-
-Edit CSS variables in `styles/main.css`:
-```css
-:root {
-    --primary: #02D7F2;      /* Cyan accent color */
-    --background: #0a0e27;    /* Dark background */
-    /* ... other theme variables */
-}
-```
-
-### Adding New Sections
-
-1. Create new component file in `components/`
-2. Add corresponding styles in `styles/components/`
-3. Import and load component in `js/main.js`
-4. Add navigation link in `index.html`
-
-### Updating Projects
-
-Edit `assets/projects.json`:
-- Add/remove projects
-- Move projects between `professional`, `opensource`, and `cooking`
-- Update metrics, highlights, tags, and technologies
-
-`js/projects.js` renders cards, tab counts, and dynamic tag filters from this file.
+- **Brand, contact & social links**: `src/data/site.ts`
+- **Certifications, memberships & peer service**: `src/data/certifications.ts` (add `issued` and `verifyUrl` only when confirmed)
+- **Published papers**: `src/data/publications.ts`
+- **Awards, recognition, engagements & research threads**: `src/data/content.ts`
+- **Projects & case studies**: `assets/projects.json`
+- **Technical writing**: `src/content/writing/*.md` and `POSTS` in `src/data/content.ts`
+- **AI-crawler summary**: `public/llms.txt`
 
 ## Deployment
 
-### Forge / k3s Draft
+### ArunLabs Forge / k3s
 
-See [`docs/forge-migration.md`](docs/forge-migration.md).
+See [`docs/forge-migration.md`](docs/forge-migration.md). Release builds run on the x86_64 Forge host via:
 
 ```bash
 scripts/release-forge-private.sh
 ```
 
-Builds must run on Forge, not on this local Apple Silicon machine. The release script syncs source to the x86_64 Forge host, builds and pushes the image there, applies the k3s manifests, and pins the deployment by digest.
+The script syncs source to Forge, builds and pushes the container image, applies k3s manifests, and pins the deployment by digest.
 
-Do not cut over `arunsanna.com` DNS until the Forge public gateway has a valid `arunsanna.com` TLS secret and public ingress has been smoke-tested.
+### Local Production Preview
 
-### GitHub Pages
-
-1. Push changes to the `main` branch
-2. GitHub Pages automatically deploys updates
-3. Site available at: `https://arunsanna.github.io`
-
-### Manual Deployment
-
-The site is purely static - copy all files to any web server.
-
-## Technology Stack
-
-- **HTML5**: Semantic markup
-- **CSS3**: Modern features (Grid, Flexbox, Custom Properties)
-- **Vanilla JavaScript**: ES6+ modules, no frameworks
-- **Font Awesome**: Icon library
-- **Google Fonts**: Inter & JetBrains Mono
-
-## Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Performance
-
-- No build step or dependencies
-- Lazy-loaded components
-- Optimized animations using CSS transforms
-- Mobile-first responsive design
-- Semantic HTML for accessibility
-
-## License
-
-Feel free to use this template for your own portfolio! Attribution appreciated but not required.
+```bash
+npm run build
+npm start         # Serves dist/ on http://localhost:8080 via Fastify
+```
