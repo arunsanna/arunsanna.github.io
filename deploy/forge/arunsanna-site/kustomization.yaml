@@ -12,4 +12,4 @@ resources:
   - poddisruptionbudget.yaml
 images:
   - name: registry.arunlabs.com/arunsanna-site
-    digest: sha256:df9832a6eaf4e518a2d18faefe99799ab6f500c8aedfeb21e44bfa4691242207
+    digest: sha256:ccbf89870ad46704e3154ec5962cb0ba504af11c029b67dbe9b29ed425fa6bc9
