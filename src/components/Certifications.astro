@@ -753,6 +753,9 @@ const statusMeta = (cert: Certification) => {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.95rem;
   }
+  .certs__grid[hidden] {
+    display: none;
+  }
   .ecert {
     position: relative;
     padding: 1.2rem 1.2rem 1.1rem 1.3rem;
@@ -848,6 +851,9 @@ const statusMeta = (cert: Certification) => {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+  .certs__grouped[hidden] {
+    display: none;
   }
   .vgroup[hidden] {
     display: none;
