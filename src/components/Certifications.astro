@@ -1,19 +1,29 @@
 ---
 import Icon from './Icon.astro';
+import {
+  ACTIVE_CERTIFICATIONS,
+  ACTIVE_VENDORS,
+  ARCHIVE_CERTIFICATIONS,
+  CERT_DOMAINS,
+  CERT_STATS,
+  FLAGSHIP_CERTIFICATIONS,
+  MEMBERSHIPS_AND_SERVICE,
+  VENDOR_META,
+  type Certification,
+} from '../data/certifications';
 
-// Data-driven certs (was hardcoded HTML). Now a single list to maintain.
-const certs = [
-  { icon: 'fab fa-aws', title: 'AWS Solutions Architect', level: 'Professional', provider: 'Amazon Web Services' },
-  { icon: 'fab fa-microsoft', title: 'Azure Solutions Architect', level: 'Expert', provider: 'Microsoft Azure' },
-  { icon: 'fab fa-microsoft', title: 'Azure Administrator', level: 'Associate', provider: 'Microsoft Azure' },
-  { icon: 'fab fa-google', title: 'Professional Cloud Architect', level: 'Professional', provider: 'Google Cloud' },
-  { icon: 'fas fa-dharmachakra', title: 'Kubernetes Administrator', level: 'CKA', provider: 'CNCF' },
-  { icon: 'fas fa-microchip', title: 'AI Infrastructure & Operations', level: 'Certified Specialist', provider: 'NVIDIA' },
-  { icon: 'fas fa-server', title: 'WebSphere Developer', level: 'Associate Developer', provider: 'IBM' },
-  { icon: 'fas fa-code', title: 'Rational Application Developer', level: 'WebSphere V6.0', provider: 'IBM' },
-  { icon: 'fas fa-database', title: 'DB2 Database Fundamentals', level: 'Academic Associate', provider: 'IBM' },
-  { icon: 'fab fa-microsoft', title: 'Technology Specialist', level: 'MCTS', provider: 'Microsoft' },
-];
+const groupedByVendor = ACTIVE_VENDORS.map((vendor) => ({
+  vendor,
+  cssVar: VENDOR_META[vendor.id].cssVar,
+  items: ACTIVE_CERTIFICATIONS.filter((c) => c.vendor === vendor.id),
+}));
+
+const statusMeta = (cert: Certification) => {
+  if (cert.verificationStatus === 'pending') {
+    return { label: 'verification pending', icon: 'clock', isPending: true };
+  }
+  return { label: 'confirmed', icon: 'check', isPending: false };
+};
 ---
 
 <section class="section" id="certifications" data-reveal>
@@ -21,43 +31,372 @@ const certs = [
     <div class="section-head section-head--split">
       <div>
         <p class="eyebrow"><span data-num="// 04"></span>Credentials</p>
-        <h2>Verified certifications.</h2>
-      </div>
-      <span class="certs__count mono">{certs.length} active</span>
-    </div>
-
-    <ul class="certs__wall">
-      {
-        certs.map((c, i) => (
-          <li class="cert card" data-reveal-child style={`--i:${i}`}>
-            <div class="cert__verify">
-              <Icon name="shield" class="cert__verify-icon" />
-              <span class="cert__verify-text mono">verified</span>
-            </div>
-            <div class="cert__body">
-              <span class="cert__glyph"><Icon name={c.icon} /></span>
-              <div>
-                <h3 class="cert__title">{c.title}</h3>
-                <p class="cert__level mono">{c.level}</p>
-              </div>
-            </div>
-            <p class="cert__provider mono">{c.provider}</p>
-          </li>
-        ))
-      }
-    </ul>
-
-    <div class="certs__member card" data-reveal>
-      <span class="certs__member-glyph"><Icon name="users" /></span>
-      <div>
-        <p class="certs__member-label mono">professional membership</p>
-        <h3 class="certs__member-title">IASA Global — Chief Architect Forum</h3>
-        <p class="certs__member-desc">
-          A selective global community of distinguished enterprise architects driving
-          innovation, standards, and best practices in technology leadership.
+        <h2>Certifications &amp; peer service.</h2>
+        <p>
+          Multi-cloud architecture, frontier AI systems, Kubernetes, and enterprise
+          data platforms — paired with IEEE Senior Membership, judging, and peer review.
         </p>
       </div>
-      <span class="certs__member-tag mono">member</span>
+      <span class="certs__count mono">
+        {CERT_STATS.activeCount} active · {CERT_STATS.vendorCount} vendors
+      </span>
+    </div>
+
+    <!-- KPI Summary Strip -->
+    <dl class="certs__kpi" data-reveal-child>
+      <div class="certs__kpi-item">
+        <dt class="mono">{CERT_STATS.activeCount}</dt>
+        <dd>Active Certifications</dd>
+      </div>
+      <div class="certs__kpi-item">
+        <dt class="mono">{CERT_STATS.flagshipCount}</dt>
+        <dd>Flagship Spotlight</dd>
+      </div>
+      <div class="certs__kpi-item">
+        <dt class="mono">{CERT_STATS.vendorCount}</dt>
+        <dd>Cloud &amp; AI Vendors</dd>
+      </div>
+      <div class="certs__kpi-item">
+        <dt class="mono">{CERT_STATS.serviceCount}</dt>
+        <dd>Memberships &amp; Service</dd>
+      </div>
+    </dl>
+
+    <!-- Flagship 6 Spotlight Row -->
+    <div class="certs__block" data-reveal-child style="--i:1">
+      <div class="certs__subhead">
+        <div>
+          <p class="certs__sublabel mono">flagship 6 · spotlight</p>
+          <h3 class="certs__subtitle">Core Architecture &amp; AI Credentials</h3>
+        </div>
+        <span class="certs__submeta mono">Professional · Expert · Administrator</span>
+      </div>
+
+      <ul class="certs__flagship">
+        {
+          FLAGSHIP_CERTIFICATIONS.map((c, idx) => {
+            const st = statusMeta(c);
+            const vendorColor = VENDOR_META[c.vendor].cssVar;
+            return (
+              <li class="fcert card" style={`--card-vendor: ${vendorColor}`}>
+                <div class="fcert__top">
+                  <span class="fcert__index mono">F0{idx + 1}</span>
+                  <span class:list={['cert-badge mono', { 'is-pending': st.isPending }]}>
+                    <Icon name={st.icon} class="cert-badge__icon" />
+                    {st.label}
+                  </span>
+                </div>
+                <div class="fcert__main">
+                  <span class="fcert__glyph">
+                    <Icon name={c.icon} />
+                  </span>
+                  <div class="fcert__copy">
+                    <h4 class="fcert__title">{c.title}</h4>
+                    <p class="fcert__meta mono">
+                      <span>{c.provider}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{c.level}</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="fcert__domains">
+                  {c.domains.map((d) => (
+                    <span class="tag">{d}</span>
+                  ))}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <!-- Interactive Credentials Explorer -->
+    <div class="certs__block certs__explorer" data-certs-hub data-reveal-child style="--i:2">
+      <div class="certs__subhead">
+        <div>
+          <p class="certs__sublabel mono">credentials explorer</p>
+          <h3 class="certs__subtitle">All Active Certifications</h3>
+        </div>
+        <p class="certs__result-count mono" data-cert-count aria-live="polite">
+          Showing {ACTIVE_CERTIFICATIONS.length} of {ACTIVE_CERTIFICATIONS.length} active
+        </p>
+      </div>
+
+      <div class="certs__controls">
+        <!-- Domain tabs -->
+        <div class="certs__domains" role="group" aria-label="Filter by domain">
+          {
+            CERT_DOMAINS.map((d, i) => (
+              <button
+                type="button"
+                class="certs__tab"
+                data-cert-domain={d.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {d.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Search + Sort + View -->
+        <div class="certs__toolbar">
+          <label class="certs__search">
+            <span class="visually-hidden">Search certifications</span>
+            <Icon name="search" class="certs__search-icon" />
+            <input
+              type="search"
+              placeholder="Search title, vendor, or tier…"
+              autocomplete="off"
+              data-cert-search
+            />
+          </label>
+
+          <div class="certs__toolbar-right">
+            <label class="certs__sort">
+              <span class="mono">Sort</span>
+              <select data-cert-sort aria-label="Sort certifications">
+                <option value="featured">Featured</option>
+                <option value="alpha">A–Z</option>
+              </select>
+            </label>
+
+            <div class="certs__view" role="group" aria-label="Layout view">
+              <button
+                type="button"
+                class="certs__view-btn"
+                data-cert-view="grid"
+                aria-pressed="true"
+                title="Grid view"
+              >
+                <Icon name="grid" />
+                <span>Grid</span>
+              </button>
+              <button
+                type="button"
+                class="certs__view-btn"
+                data-cert-view="vendor"
+                aria-pressed="false"
+                title="Group by vendor"
+              >
+                <Icon name="layers" />
+                <span>By Vendor</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vendor pills (auto-generated from ACTIVE_VENDORS) -->
+        <div class="certs__vendors" role="group" aria-label="Filter by vendor">
+          <button
+            type="button"
+            class="certs__vpill"
+            data-cert-vendor="all"
+            aria-pressed="true"
+          >
+            All vendors
+            <span class="mono">{ACTIVE_CERTIFICATIONS.length}</span>
+          </button>
+          {
+            ACTIVE_VENDORS.map((v) => (
+              <button
+                type="button"
+                class="certs__vpill"
+                style={`--pill-vendor: ${VENDOR_META[v.id].cssVar}`}
+                data-cert-vendor={v.id}
+                aria-pressed="false"
+              >
+                <i class="certs__vdot" aria-hidden="true" />
+                {v.label}
+                <span class="mono">{v.count}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Flat Grid View -->
+      <ul class="certs__grid" data-cert-grid>
+        {
+          ACTIVE_CERTIFICATIONS.map((c) => {
+            const st = statusMeta(c);
+            const vendorColor = VENDOR_META[c.vendor].cssVar;
+            const searchHaystack = `${c.title} ${c.provider} ${c.level} ${c.domains.join(' ')} ${c.vendor}`.toLowerCase();
+            return (
+              <li
+                class="ecert card"
+                style={`--card-vendor: ${vendorColor}`}
+                data-cert-card
+                data-vendor={c.vendor}
+                data-domains={c.domains.join(' ')}
+                data-search={searchHaystack}
+                data-order={String(c.order)}
+                data-title={c.title.toLowerCase()}
+              >
+                <div class="ecert__head">
+                  <span class="ecert__glyph"><Icon name={c.icon} /></span>
+                  <div class="ecert__badges">
+                    {c.tier === 'flagship' && <span class="ecert__tier mono">flagship</span>}
+                    <span class:list={['cert-badge mono', { 'is-pending': st.isPending }]}>
+                      <Icon name={st.icon} class="cert-badge__icon" />
+                      {st.label}
+                    </span>
+                  </div>
+                </div>
+                <h4 class="ecert__title">{c.title}</h4>
+                <p class="ecert__level mono">{c.level}</p>
+                <div class="ecert__foot">
+                  <span class="ecert__provider mono">{c.provider}</span>
+                  {c.verifyUrl && (
+                    <a
+                      href={c.verifyUrl}
+                      class="ecert__verify mono"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Verify <Icon name="external" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <!-- Group-by-Vendor View (toggled via JS) -->
+      <div class="certs__grouped" data-cert-grouped hidden>
+        {
+          groupedByVendor.map((group) => (
+            <section
+              class="vgroup"
+              style={`--card-vendor: ${group.cssVar}`}
+              data-vendor-group={group.vendor.id}
+            >
+              <header class="vgroup__head">
+                <span class="vgroup__bar" aria-hidden="true" />
+                <h4 class="vgroup__title">{group.vendor.label}</h4>
+                <span class="vgroup__count mono" data-vgroup-count>
+                  {group.items.length}
+                </span>
+              </header>
+              <ul class="certs__grid certs__grid--compact">
+                {group.items.map((c) => {
+                  const st = statusMeta(c);
+                  const searchHaystack = `${c.title} ${c.provider} ${c.level} ${c.domains.join(' ')} ${c.vendor}`.toLowerCase();
+                  return (
+                    <li
+                      class="ecert card"
+                      style={`--card-vendor: ${group.cssVar}`}
+                      data-cert-card
+                      data-vendor={c.vendor}
+                      data-domains={c.domains.join(' ')}
+                      data-search={searchHaystack}
+                      data-order={String(c.order)}
+                      data-title={c.title.toLowerCase()}
+                    >
+                      <div class="ecert__head">
+                        <span class="ecert__glyph"><Icon name={c.icon} /></span>
+                        <div class="ecert__badges">
+                          {c.tier === 'flagship' && <span class="ecert__tier mono">flagship</span>}
+                          <span class:list={['cert-badge mono', { 'is-pending': st.isPending }]}>
+                            <Icon name={st.icon} class="cert-badge__icon" />
+                            {st.label}
+                          </span>
+                        </div>
+                      </div>
+                      <h5 class="ecert__title">{c.title}</h5>
+                      <p class="ecert__level mono">{c.level}</p>
+                      <div class="ecert__foot">
+                        <span class="ecert__provider mono">{c.provider}</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="certs__empty" data-cert-empty hidden>
+        <p>No active certifications match those filters.</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-cert-reset>
+          Reset filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Early-Career Archive Drawer (intentionally no "verified" badge) -->
+    <details class="certs__archive" data-reveal-child style="--i:3">
+      <summary class="certs__archive-summary">
+        <span class="certs__archive-left">
+          <span class="certs__archive-label mono">early-career archive</span>
+          <span class="certs__archive-title">
+            Foundational enterprise credentials ({ARCHIVE_CERTIFICATIONS.length})
+          </span>
+        </span>
+        <span class="certs__archive-right mono">
+          <span>toggle drawer</span>
+          <Icon name="chevron" class="certs__archive-chev" />
+        </span>
+      </summary>
+      <div class="certs__archive-body">
+        <p class="certs__archive-note">
+          Historical credentials earned earlier in my engineering career. Kept for continuity
+          without active verification badges.
+        </p>
+        <ul class="certs__archive-grid">
+          {
+            ARCHIVE_CERTIFICATIONS.map((c) => (
+              <li class="acert">
+                <div class="acert__head">
+                  <span class="acert__glyph"><Icon name={c.icon} /></span>
+                  <div>
+                    <h4 class="acert__title">{c.title}</h4>
+                    <p class="acert__meta mono">
+                      {c.provider} · {c.level}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </details>
+
+    <!-- Memberships & Peer Service Multi-Card Strip -->
+    <div class="certs__block certs__service" data-reveal-child style="--i:4">
+      <div class="certs__subhead">
+        <div>
+          <p class="certs__sublabel mono">memberships &amp; peer service</p>
+          <h3 class="certs__subtitle">Professional Standing, Judging &amp; Standards</h3>
+        </div>
+        <span class="certs__submeta mono">{MEMBERSHIPS_AND_SERVICE.length} appointments</span>
+      </div>
+
+      <ul class="certs__service-grid">
+        {
+          MEMBERSHIPS_AND_SERVICE.map((item) => (
+            <li class="scard card">
+              <div class="scard__top">
+                <span class="scard__cat mono">{item.category}</span>
+                {item.status && <span class="scard__status mono">{item.status}</span>}
+              </div>
+              <div class="scard__head">
+                <span class="scard__glyph"><Icon name={item.icon} /></span>
+                <div>
+                  <h4 class="scard__title">{item.title}</h4>
+                  <p class="scard__org mono">{item.organization}</p>
+                </div>
+              </div>
+              <p class="scard__detail">{item.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -66,143 +405,687 @@ const certs = [
   .certs__count {
     font-size: 0.78rem;
     color: var(--accent);
-    padding: 0.25rem 0.7rem;
+    padding: 0.3rem 0.75rem;
     border: 1px solid var(--accent-line);
     border-radius: 999px;
     background: var(--accent-ghost);
   }
 
-  .certs__wall {
+  /* --- KPI Strip --- */
+  .certs__kpi {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.85rem;
+    margin-bottom: 2.5rem;
   }
-  .cert {
+  .certs__kpi-item {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .certs__kpi-item dt {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .certs__kpi-item dd {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* --- Shared sub-blocks --- */
+  .certs__block {
+    margin-top: 2.75rem;
+  }
+  .certs__subhead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .certs__sublabel {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  .certs__subtitle {
+    font-size: var(--step-1);
+    margin-top: 0.25rem;
+  }
+  .certs__submeta,
+  .certs__result-count {
+    font-size: 0.74rem;
+    color: var(--text-faint);
+  }
+
+  /* --- Shared verification badge --- */
+  .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-ghost);
+    white-space: nowrap;
+  }
+  .cert-badge.is-pending {
+    color: var(--status-warn);
+    border-color: var(--status-warn);
+    background: var(--status-warn-ghost);
+  }
+  .cert-badge__icon {
+    width: 0.72rem;
+    height: 0.72rem;
+  }
+
+  /* --- Flagship 6 Spotlight --- */
+  .certs__flagship {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .fcert {
     position: relative;
-    padding: 1.2rem;
+    padding: 1.35rem 1.35rem 1.2rem;
     display: flex;
     flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+  }
+  .fcert::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--card-vendor, var(--accent));
+  }
+  .fcert__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .fcert__index {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+  }
+  .fcert__main {
+    display: flex;
+    align-items: flex-start;
     gap: 0.85rem;
   }
-  .cert__verify {
+  .fcert__glyph {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: var(--radius-sm);
+    color: var(--card-vendor, var(--accent));
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .fcert__glyph svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .fcert__copy {
+    min-width: 0;
+  }
+  .fcert__title {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+  .fcert__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    margin-top: 0.35rem;
+  }
+  .fcert__domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* --- Explorer Controls --- */
+  .certs__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 1.25rem;
+  }
+  .certs__domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .certs__tab {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .certs__tab:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .certs__tab[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--accent-on);
+  }
+
+  .certs__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .certs__search {
+    position: relative;
+    flex: 1 1 15rem;
+    display: flex;
+    align-items: center;
+  }
+  .certs__search-icon {
     position: absolute;
-    top: 0.8rem;
-    right: 0.8rem;
+    left: 0.85rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--text-faint);
+    pointer-events: none;
+  }
+  .certs__search input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem 0.55rem 2.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    transition: border-color var(--transition);
+  }
+  .certs__search input::placeholder {
+    color: var(--text-faint);
+  }
+  .certs__search input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .certs__toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .certs__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    color: var(--text-faint);
+  }
+  .certs__sort select {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .certs__view {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-elev);
+  }
+  .certs__view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .certs__view-btn svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .certs__view-btn[aria-pressed='true'] {
+    background: var(--accent-ghost);
+    color: var(--accent);
+  }
+
+  .certs__vendors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .certs__vpill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.4rem;
+    padding: 0.32rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .certs__vpill span {
+    font-size: 0.68rem;
+    color: var(--text-faint);
+  }
+  .certs__vpill:hover {
+    border-color: var(--accent-line);
+    color: var(--text);
+  }
+  .certs__vpill[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent-ghost);
+    color: var(--accent);
+  }
+  .certs__vpill[aria-pressed='true'] span {
+    color: var(--accent);
+  }
+  .certs__vdot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--pill-vendor, var(--accent));
+    flex: none;
+  }
+
+  /* --- Explorer Cards --- */
+  .certs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+  .ecert {
+    position: relative;
+    padding: 1.2rem 1.2rem 1.1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    overflow: hidden;
+  }
+  .ecert::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--card-vendor, var(--accent));
+  }
+  .ecert[hidden] {
+    display: none;
+  }
+  .ecert__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+  }
+  .ecert__glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    color: var(--card-vendor, var(--accent));
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .ecert__glyph svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .ecert__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+  .ecert__tier {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .ecert__title {
+    font-size: 0.94rem;
+    line-height: 1.28;
+  }
+  .ecert__level {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+  .ecert__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+  .ecert__provider {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .ecert__verify {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.58rem;
+    font-size: 0.7rem;
     color: var(--accent);
-    opacity: 0.6;
-    transition: opacity var(--transition);
   }
-  .cert:hover .cert__verify {
-    opacity: 1;
+  .ecert__verify svg {
+    width: 0.72rem;
+    height: 0.72rem;
   }
-  .cert__verify-icon svg {
-    width: 0.7rem;
-    height: 0.7rem;
+
+  /* --- Grouped by Vendor --- */
+  .certs__grouped {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
-  .cert__body {
+  .vgroup[hidden] {
+    display: none;
+  }
+  .vgroup__head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+  .vgroup__bar {
+    width: 0.75rem;
+    height: 2px;
+    background: var(--card-vendor, var(--accent));
+  }
+  .vgroup__title {
+    font-size: 0.98rem;
+  }
+  .vgroup__count {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .certs__empty {
+    margin-top: 1rem;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .certs__empty[hidden] {
+    display: none;
+  }
+
+  /* --- Early-Career Archive Drawer --- */
+  .certs__archive {
+    margin-top: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .certs__archive-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .certs__archive-summary::-webkit-details-marker {
+    display: none;
+  }
+  .certs__archive-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .certs__archive-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-faint);
+  }
+  .certs__archive-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .certs__archive-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+  .certs__archive-chev {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition);
+  }
+  .certs__archive[open] .certs__archive-chev {
+    transform: rotate(180deg);
+  }
+  .certs__archive-body {
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .certs__archive-note {
+    font-size: 0.84rem;
+    color: var(--text-faint);
+    margin: 0.9rem 0 1rem;
+  }
+  .certs__archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .acert {
+    position: relative;
+    padding: 0.9rem 1rem 0.9rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    overflow: hidden;
+  }
+  .acert::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--vendor-archive);
+  }
+  .acert__head {
     display: flex;
     align-items: center;
     gap: 0.75rem;
   }
-  .cert__glyph {
+  .acert__glyph {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: var(--radius-sm);
-    color: var(--accent);
-    background: var(--accent-ghost);
+    color: var(--text-faint);
+    background: var(--surface);
     border: 1px solid var(--border);
   }
-  .cert__glyph svg {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-  .cert__title {
+  .acert__title {
     font-size: 0.88rem;
-    line-height: 1.25;
+    color: var(--text-muted);
   }
-  .cert__level {
-    color: var(--text-faint);
+  .acert__meta {
     font-size: 0.7rem;
-    margin-top: 0.2rem;
-  }
-  .cert__provider {
-    font-size: 0.68rem;
     color: var(--text-faint);
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--border);
-    margin-top: auto;
+    margin-top: 0.15rem;
   }
 
-  .certs__member {
+  /* --- Memberships & Peer Service Multi-Card Strip --- */
+  .certs__service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+  .scard {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .scard__top {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1.5rem;
-    margin-top: 1.25rem;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
-  .certs__member-glyph {
+  .scard__cat {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .scard__status {
+    font-size: 0.65rem;
+    color: var(--text-faint);
+    padding: 0.14rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .scard__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .scard__glyph {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: var(--radius-sm);
     color: var(--accent);
     background: var(--accent-ghost);
     border: 1px solid var(--border);
   }
-  .certs__member-glyph svg {
-    width: 1.4rem;
-    height: 1.4rem;
+  .scard__glyph svg {
+    width: 1.05rem;
+    height: 1.05rem;
   }
-  .certs__member-label {
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text-faint);
+  .scard__title {
+    font-size: 0.96rem;
+    line-height: 1.25;
   }
-  .certs__member-title {
-    font-size: 1.05rem;
-    margin-top: 0.3rem;
-  }
-  .certs__member-desc {
-    color: var(--text-muted);
-    font-size: 0.86rem;
-    margin-top: 0.45rem;
-    max-width: 44rem;
-  }
-  .certs__member-tag {
-    flex: none;
-    padding: 0.3rem 0.8rem;
-    border: 1px solid var(--accent-line);
-    border-radius: 999px;
-    color: var(--accent);
+  .scard__org {
     font-size: 0.72rem;
-    background: var(--accent-ghost);
+    color: var(--text-faint);
+    margin-top: 0.18rem;
+  }
+  .scard__detail {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.55;
   }
 
-  @media (max-width: 1000px) {
-    .certs__wall {
-      grid-template-columns: repeat(3, 1fr);
+  @media (max-width: 980px) {
+    .certs__flagship,
+    .certs__grid,
+    .certs__service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .certs__kpi {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 640px) {
-    .certs__wall {
-      grid-template-columns: repeat(2, 1fr);
+    .certs__flagship,
+    .certs__grid,
+    .certs__service-grid,
+    .certs__archive-grid {
+      grid-template-columns: 1fr;
     }
-    .certs__member {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
+    .certs__archive-right span {
+      display: none;
     }
   }
 </style>

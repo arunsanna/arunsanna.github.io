@@ -28,6 +28,29 @@
   --accent-dim: hsl(146 55% 36%);
   --accent-ghost: hsl(146 72% 50% / 0.12);
   --accent-line: hsl(146 72% 50% / 0.3);
+  --accent-on: hsl(150 30% 6%);
+
+  /* --- Restrained vendor accent tokens (2px structural strips, WCAG AA tuned) --- */
+  --vendor-aws: hsl(33 95% 56%);
+  --vendor-azure: hsl(204 88% 58%);
+  --vendor-gcp: hsl(217 89% 64%);
+  --vendor-nvidia: hsl(82 78% 48%);
+  --vendor-cncf: hsl(216 86% 62%);
+  --vendor-ai: hsl(22 76% 60%);
+  --vendor-palantir: hsl(188 70% 56%);
+  --vendor-security: hsl(146 72% 50%);
+  --vendor-archive: hsl(150 6% 48%);
+
+  /* --- Component surface helpers (adapt cleanly across dark & light) --- */
+  --nav-scrolled-bg: hsl(158 8% 5% / 0.8);
+  --nav-mobile-bg: hsl(158 8% 5% / 0.97);
+  --term-bar-bg: hsl(156 6% 11%);
+  --term-foot-bg: hsl(158 7% 8%);
+  --tint-bg: hsl(158 7% 8% / 0.7);
+  --grid-line: hsl(150 8% 55% / 0.045);
+  --scanline: hsl(0 0% 0% / 0.05);
+  --status-warn: hsl(40 80% 58%);
+  --status-warn-ghost: hsl(40 80% 58% / 0.15);
 
   /* Aliases collapse any old reference onto the single accent — kills the
      indigo + cyan→indigo gradient that read as "generic AI". --- */
@@ -72,6 +95,53 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* --- Light Operator theme (architectural paper + high-contrast emerald signal) --- */
+:root[data-theme='light'] {
+  --bg: hsl(150 18% 97.5%);
+  --bg-elev: hsl(150 14% 94%);
+  --surface: hsl(0 0% 100%);
+  --surface-2: hsl(150 12% 95%);
+  --surface-3: hsl(150 10% 89%);
+  --border: hsl(152 10% 84%);
+  --border-strong: hsl(152 10% 70%);
+
+  --text: hsl(158 20% 11%);
+  --text-muted: hsl(155 11% 31%);
+  --text-faint: hsl(152 8% 44%);
+
+  --accent: hsl(152 76% 28%);
+  --accent-strong: hsl(152 82% 22%);
+  --accent-dim: hsl(152 54% 38%);
+  --accent-ghost: hsl(152 76% 28% / 0.09);
+  --accent-line: hsl(152 76% 28% / 0.34);
+  --accent-on: hsl(0 0% 100%);
+
+  --vendor-aws: hsl(28 88% 40%);
+  --vendor-azure: hsl(204 88% 36%);
+  --vendor-gcp: hsl(217 82% 44%);
+  --vendor-nvidia: hsl(84 78% 30%);
+  --vendor-cncf: hsl(216 80% 42%);
+  --vendor-ai: hsl(18 72% 42%);
+  --vendor-palantir: hsl(190 74% 32%);
+  --vendor-security: hsl(152 76% 28%);
+  --vendor-archive: hsl(152 8% 48%);
+
+  --nav-scrolled-bg: hsl(150 18% 97.5% / 0.86);
+  --nav-mobile-bg: hsl(0 0% 100% / 0.98);
+  --term-bar-bg: hsl(150 14% 93%);
+  --term-foot-bg: hsl(150 14% 95%);
+  --tint-bg: hsl(150 14% 93% / 0.72);
+  --grid-line: hsl(154 14% 25% / 0.055);
+  --scanline: hsl(154 14% 20% / 0.025);
+  --status-warn: hsl(34 86% 36%);
+  --status-warn-ghost: hsl(34 86% 36% / 0.12);
+
+  --grad-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(150 14% 97%));
+  --shadow-1: 0 1px 2px hsl(158 20% 10% / 0.06);
+  --shadow-2: 0 16px 40px -22px hsl(158 20% 10% / 0.16);
+  --shadow-glow: 0 0 0 1px var(--accent-line), 0 18px 42px -24px hsl(158 20% 10% / 0.14);
+}
+
 /* --- Reset --- */
 *,
 *::before,
@@ -108,8 +178,8 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    linear-gradient(hsl(150 8% 55% / 0.045) 1px, transparent 1px) 0 0 / 100% 46px,
-    linear-gradient(90deg, hsl(150 8% 55% / 0.045) 1px, transparent 1px) 0 0 / 46px 100%;
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 46px 100%;
   -webkit-mask-image: radial-gradient(125% 80% at 50% -8%, #000, transparent 72%);
   mask-image: radial-gradient(125% 80% at 50% -8%, #000, transparent 72%);
 }
@@ -122,7 +192,7 @@ body::after {
   opacity: 0.5;
   pointer-events: none;
   background-image:
-    repeating-linear-gradient(0deg, hsl(0 0% 0% / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 3px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
@@ -184,7 +254,7 @@ ul {
 }
 
 .section--tint {
-  background: linear-gradient(180deg, transparent, hsl(158 7% 8% / 0.7), transparent);
+  background: linear-gradient(180deg, transparent, var(--tint-bg), transparent);
 }
 
 /* A hairline divider with a brand-tinted center — section seam */
@@ -253,7 +323,9 @@ ul {
   --btn-bd: var(--border-strong);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
+  min-height: 2.75rem;
   padding: 0.72rem 1.35rem;
   border: 1px solid var(--btn-bd);
   border-radius: var(--radius-sm);
@@ -278,7 +350,7 @@ ul {
 }
 
 .btn--primary {
-  --btn-fg: hsl(150 30% 6%);
+  --btn-fg: var(--accent-on);
   --btn-bd: transparent;
   background: var(--accent);
   font-weight: 700;
@@ -375,7 +447,7 @@ ul {
   z-index: 2000;
   padding: 0.7rem 1.1rem;
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-on);
   font-weight: 700;
   border-radius: var(--radius-sm);
   transition: top var(--transition);
@@ -443,6 +515,19 @@ ul {
   .reveal-ready [data-reveal].is-visible [data-reveal-child] {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

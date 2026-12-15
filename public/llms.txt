@@ -1,0 +1,69 @@
+# Arun Sanna
+
+> Enterprise AI Architect & Security Researcher transforming federal agencies and private-sector organizations with policy-enforced agentic AI, secure cloud platforms, and peer-reviewed research.
+
+- Canonical site: https://arunsanna.com
+- Contact: arun.sanna@ieee.org
+- GitHub: https://github.com/arunsanna
+- LinkedIn: https://linkedin.com/in/arunsanna
+- Google Scholar: https://scholar.google.com/citations?user=PPqmZPYAAAAJ&hl=en
+- ORCID: https://orcid.org/0009-0003-5131-2688
+
+## Roles & Mission Impact
+
+- **AI Lead Architect — Department of Labor**: Transforming federal agency operations through policy-enforced agentic applications and secure AI platform engineering.
+- **Lead Security Engineer & AI Product Developer — CMS & FDA Programs**: Hybrid-cloud security architecture, DevSecOps modernization, and AI product development across federal healthcare and regulatory missions.
+- **Lead Architect — U.S. Air Force Platform One (DoD)**: Core platform architect on DoD's flagship Kubernetes PaaS (PartyBus) supporting 400+ mission applications, 4-week cATO patterns, SECAF Project of the Year (2024), and Operation Allies Refuge platform operations (124,334 evacuations supported, zero security incidents).
+- **Security Researcher, Technical Writer & Private-Sector Advisor**: Publishes peer-reviewed AI and cloud security research, writes technical articles, builds open-source security tooling, and advises private-sector companies on cloud and AI architecture.
+
+## Published Papers
+
+1. **AgentMesh: An OPA Policy Proxy for MCP Agent Traffic** — 42nd IEEE Annual Computer Security Applications Conference (ACSAC 2026), Case Studies. Sole author: Arun Sanna. **Best Case Studies Presentation Award** (December 11, 2026).
+2. **Detecting False Assurance in Cloud Control Inheritance Using a Federated Compliance Integrity Graph** — IEEE International Conference on Cloud Computing (IEEE CLOUD 2026), Regular Full Paper, pp. 473–482. Single author: Arun Sanna.
+3. **Cross-LLM Generalization of Behavioral Backdoor Detection in AI Agent Supply Chains** — arXiv:2511.19874 (https://arxiv.org/abs/2511.19874), peer-reviewed in Journal of Computer Science and Technology Studies (JCSTS).
+
+## Honors & Awards
+
+- **Best Case Studies Presentation Award** — 42nd IEEE ACSAC (Dec 11, 2026), for AgentMesh (sole author).
+- **Second Place — ACT-IAC Hackathon 2026** — Argus agentic provider-fraud detection system.
+- **SECAF Project of the Year** (2024) — DoD Platform One PartyBus.
+- **IEEE Senior Member** — Elevated professional grade recognizing technical leadership and service.
+- **Operation Allies Refuge** (2021) — Platform operations supporting 124,334 evacuations with zero incidents.
+
+## Active Certifications (9 Active · 7 Vendors)
+
+### Flagship 6
+- Google Cloud Professional Cloud Architect (confirmed)
+- AWS Certified Solutions Architect – Professional (confirmed)
+- Microsoft Certified: Azure Solutions Architect Expert (confirmed)
+- Claude Certified Architect – Professional — Anthropic (verification pending)
+- Certified Kubernetes Administrator (CKA) — CNCF (confirmed)
+- NVIDIA Certified AI Infrastructure & Operations (confirmed)
+
+### Additional Active
+- Palantir Certified Foundry Expert (confirmed)
+- AWS Certified CloudOps Engineer – Associate (verification pending)
+- Microsoft Certified: Azure Administrator Associate (confirmed)
+
+### Early-Career Archive
+- IBM WebSphere Developer, IBM Rational Application Developer (WebSphere V6.0), IBM DB2 Database Fundamentals, Microsoft Technology Specialist (MCTS).
+
+## Memberships & Peer Service
+
+- IEEE Senior Member
+- IASA Global — Chief Architect Forum
+- IREX CSP 2027 Selection Committee (evaluations completed Dec 13, 2026)
+- BIG Innovation Awards Judge (evaluations completed Dec 14, 2026)
+- WWW 2027 Reviewer (accepted Nov 17, 2026)
+- ACM Certified Reviewer
+- OWASP AIBOM Working-Group Contributor
+
+## Key Site Routes
+
+- https://arunsanna.com/ — Home, live telemetry, selected work, research highlights, writing, recognition
+- https://arunsanna.com/about — Bio, roles-only career log, capability matrix, Credentials Hub, awards
+- https://arunsanna.com/research — Published papers (ACSAC 2026, IEEE CLOUD 2026, arXiv/JCSTS) & active research threads
+- https://arunsanna.com/work — Federal and enterprise engineering case studies
+- https://arunsanna.com/projects — Professional, open-source, and lab projects
+- https://arunsanna.com/writing — Technical articles on AI security, MCP, AIBOM, and federal platforms
+- https://arunsanna.com/speaking — Peer review, judging, standards work, and recognition

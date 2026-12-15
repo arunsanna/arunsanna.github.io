@@ -3,51 +3,53 @@ import Icon from './Icon.astro';
 
 const roles = [
   {
-    company: 'Precise Software Solutions, Inc.',
-    period: 'Mar 2025 — Present',
-    title: 'Enterprise Solution Architect IV',
+    company: 'AI Lead Architect — Department of Labor',
+    period: 'Current',
+    title: 'Agentic AI Modernization & Enterprise Architecture',
     summary:
-      'Leading DevSecOps and hybrid-cloud strategy for federal agencies including FDA, CMS, HHS, and USDA.',
+      'Transforming federal agency workflows with policy-enforced agentic applications, secure model gateways, and cloud-native AI infrastructure.',
     bullets: [
-      'Led technical proposals securing the $44M CMS Hybrid Cloud PEO contract, beating 4 competitors',
-      'Own program-wide technology implementation across DevSecOps and cloud practices',
-      'Design multi-discipline solution architecture and scalable, resilient cloud security services',
+      'Architect end-to-end agentic AI platforms with deterministic OPA/MCP policy guardrails and audit trails',
+      'Establish secure model deployment patterns aligned with federal compliance and zero-trust controls',
+      'Guide agency engineering teams from pilot prototypes to resilient production AI operations',
     ],
   },
   {
-    company: 'VivSoft Technologies LLC',
-    period: 'Jun 2019 — Mar 2025',
-    title: 'Chief Architect',
+    company: 'Lead Security Engineer & AI Product Developer — CMS & FDA Programs',
+    period: 'Federal Healthcare',
+    title: 'Cloud Security, DevSecOps & Healthcare AI Systems',
     summary:
-      "Top contributor to DoD's largest Platform-as-a-Service; drove company growth from 35 to 115 employees.",
+      'Driving DevSecOps, hybrid-cloud security architecture, and AI product development across federal healthcare and regulatory missions (CMS, FDA, HHS, USDA).',
     bullets: [
-      'Won SECAF "Project of the Year" for Platform One PartyBus (2024)',
-      'Secured $15.6M in federal contracts through technical leadership',
-      'Led Operation Allies Refuge platform deployment supporting 120K+ lives',
-      'Achieved 60% reduction in workflow turnaround via AI automation',
+      'Own multi-discipline cloud security and DevSecOps architecture across regulated federal healthcare workloads',
+      'Delivered rapid hybrid-cloud modernization achieving 40% infrastructure cost reduction within a 90-day migration window',
+      'Built AI-powered program integrity and document intelligence products, including Argus (ACT-IAC Hackathon 2026 — Second Place)',
     ],
   },
   {
-    company: 'Hitachi Vantara',
-    period: '2018 — 2019',
-    title: 'Sr. DevSecOps & Data Science Engineer',
-    summary: 'Secure cloud infrastructure and data analytics for defense clients.',
+    company: 'Lead Architect — U.S. Air Force Platform One (DoD)',
+    period: 'Defense PaaS',
+    title: 'Chief Platform & DevSecOps Architect',
+    summary:
+      "Core architectural leader on DoD's flagship Kubernetes Platform-as-a-Service (PartyBus), enabling continuous ATO at enterprise scale.",
     bullets: [
-      'First DISA SCCA framework deployment on AWS GovCloud',
-      'Built ML/AI infrastructure on Kubernetes for predictive analytics',
-      'Led Azure migration for critical defense systems',
+      'Designed secure platform patterns supporting 400+ mission applications and compressing ATO cycles to 4 weeks',
+      'Platform One PartyBus recognized with SECAF Project of the Year (2024)',
+      'Led Operation Allies Refuge platform deployment supporting 124,334 evacuations with zero security incidents',
+      'Reduced mission workflow turnaround by 60% through automated platform and AI tooling',
     ],
   },
   {
-    company: 'REAN Cloud',
-    period: 'Mar 2015 — Oct 2018',
-    title: 'DevSecOps & Data Science Engineer',
-    summary: 'Automated infrastructure provisioning, delivering 30–40% cost savings for enterprise clients.',
+    company: 'Cloud Security Architect & Private-Sector Advisor',
+    period: 'Defense & Private Sector',
+    title: 'DevSecOps, Multi-Cloud Infrastructure & AI Advisory',
     bullets: [
-      'Named Employee of the Year (2017)',
-      'Mentored and trained 200+ engineers in DevOps',
-      'Accelerated releases from infrequent manual deploys to weekly',
+      'Delivered the first DISA SCCA framework deployment on AWS GovCloud and built Kubernetes ML analytics pipelines',
+      'Automated enterprise multi-cloud infrastructure provisioning, reducing cloud spend by 30–40% and accelerating releases to weekly cadences',
+      'Trained and mentored 200+ engineers in DevSecOps and advise private-sector companies on secure AI adoption and cloud architecture',
     ],
+    summary:
+      'Securing defense cloud migrations and advising private-sector organizations on cloud modernization, Kubernetes, and AI security.',
   },
 ];
 
@@ -81,7 +83,7 @@ const education = [
       <div>
         <p class="eyebrow"><span data-num="// 02"></span>Career</p>
         <h2>Deployment log.</h2>
-        <p>A decade of shipped systems — each role a release, each bullet an event worth recording.</p>
+        <p>A decade of roles and shipped missions across defense, federal healthcare, labor, and private-sector advisory.</p>
       </div>
     </div>
 
@@ -94,7 +96,7 @@ const education = [
           </div>
           <ol class="xp__deployments">
             {
-              roles.map((r, i) => (
+              roles.map((r) => (
                 <li class="xp__deploy">
                   <div class="xp__deploy-head">
                     <span class="xp__deploy-status" aria-hidden="true" />

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import { RESEARCH, type ResearchArea } from '../data/content';
+import { PUBLICATIONS, RESEARCH_PROFILES } from '../data/publications';
 
 const typeIcon = (t: string): string => {
   if (t === 'paper') return 'file';
@@ -20,19 +21,104 @@ const statusLabel = (s: string): string => {
 ---
 
 <Base
-  title="Research — Arun Sanna"
-  description="Active research in AI agent security, supply-chain transparency, graph-enhanced memory, and federal AI platform engineering."
+  title="Research & Publications — Arun Sanna"
+  description="Peer-reviewed security research — ACSAC 2026 Best Case Studies Presentation Award (AgentMesh), IEEE CLOUD 2026, and arXiv/JCSTS — plus active research threads in AI security and federal platform engineering."
   pageType="CollectionPage"
 >
   <PageHeader
     num="// research"
-    eyebrow="Research"
+    eyebrow="Research & Publications"
     title="Where the frontier meets production."
-    lede="Active research threads at the intersection of AI security, agent systems, and federal-grade platform engineering — each connected to real shipped tools."
+    lede="Peer-reviewed papers in agentic AI security and federated cloud compliance, alongside active research threads tied directly to shipped open-source tools."
   />
 
-  <section class="section" style="padding-top: 0">
+  <!-- Published Papers -->
+  <section class="section" id="publications" style="padding-top: 0">
     <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow"><span data-num="// P01–P03"></span>Published Papers</p>
+          <h2>Peer-reviewed record.</h2>
+        </div>
+        <div class="pub-profiles">
+          {
+            RESEARCH_PROFILES.map((profile) => (
+              <a
+                href={profile.href}
+                class="btn btn--ghost btn--sm"
+                target="_blank"
+                rel="noopener"
+              >
+                <Icon name={profile.icon} />
+                <span>{profile.label}</span>
+                <span class="pub-profiles__handle mono">{profile.handle}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <ol class="pub-list" data-reveal>
+        {
+          PUBLICATIONS.map((pub, i) => (
+            <li class="pub card" data-reveal-child style={`--i:${i}`}>
+              <div class="pub__top">
+                <div class="pub__meta-left">
+                  <span class="pub__index mono">{pub.index}</span>
+                  <span class="pub__track mono">{pub.track}</span>
+                  <span class="pub__date mono">{pub.date}</span>
+                </div>
+                {pub.award && (
+                  <span class="pub__award mono">
+                    <Icon name="award" class="pub__award-icon" />
+                    {pub.award}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="pub__title">{pub.title}</h3>
+              <p class="pub__venue mono">{pub.venue}</p>
+              <p class="pub__authorship mono">{pub.authorship}</p>
+              <p class="pub__summary">{pub.summary}</p>
+
+              <div class="pub__foot">
+                <div class="pub__tags">
+                  {pub.tags.map((tag) => (
+                    <span class="pill">{tag}</span>
+                  ))}
+                </div>
+                {pub.url && (
+                  <a
+                    href={pub.url}
+                    class="btn btn--ghost btn--sm pub__link"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {pub.urlLabel ?? 'Read paper'} <Icon name="external" />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <hr class="seam" />
+
+  <!-- Research Threads -->
+  <section class="section" id="threads">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span data-num="// R01–R04"></span>Active Threads</p>
+        <h2>Research themes &amp; open-source artifacts.</h2>
+        <p>
+          Ongoing engineering programs connecting formal security evaluation to
+          production tools and standards work.
+        </p>
+      </div>
+
       <div class="research-list" data-reveal>
         {
           RESEARCH.map((area: ResearchArea, i: number) => (
@@ -43,7 +129,7 @@ const statusLabel = (s: string): string => {
                     <i class:list={['rsh__status-dot', `is-${area.status}`]} />
                     <span class="rsh__status-text mono">{statusLabel(area.status)}</span>
                   </span>
-                  <h2 class="rsh__title">{area.title}</h2>
+                  <h3 class="rsh__title">{area.title}</h3>
                 </div>
                 <span class="rsh__index mono">R0{RESEARCH.indexOf(area) + 1}</span>
               </div>
@@ -77,6 +163,122 @@ const statusLabel = (s: string): string => {
 </Base>
 
 <style>
+  .pub-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .pub-profiles__handle {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+
+  .pub-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  .pub {
+    position: relative;
+    padding: clamp(1.4rem, 1rem + 1.8vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    overflow: hidden;
+  }
+  .pub::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .pub__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .pub__meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.72rem;
+  }
+  .pub__index {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pub__track {
+    color: var(--text-muted);
+    padding: 0.16rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .pub__date {
+    color: var(--text-faint);
+  }
+  .pub__award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-ghost);
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+  }
+  .pub__award-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+  .pub__title {
+    font-size: var(--step-2);
+    line-height: 1.18;
+    margin-top: 0.2rem;
+  }
+  .pub__venue {
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  .pub__authorship {
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+  .pub__summary {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    max-width: 68ch;
+    margin-top: 0.2rem;
+  }
+  .pub__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-top: 0.65rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .pub__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pub__link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
   .research-list {
     display: flex;
     flex-direction: column;
@@ -114,8 +316,8 @@ const statusLabel = (s: string): string => {
     box-shadow: 0 0 0 3px var(--accent-ghost);
   }
   .rsh__status-dot.is-ongoing {
-    background: hsl(40 80% 58%);
-    box-shadow: 0 0 0 3px hsl(40 80% 58% / 0.15);
+    background: var(--status-warn);
+    box-shadow: 0 0 0 3px var(--status-warn-ghost);
   }
   .rsh__status-dot.is-completed {
     background: var(--text-faint);

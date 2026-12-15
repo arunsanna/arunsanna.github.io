@@ -1,5 +1,6 @@
 ---
 import { RESEARCH } from '../data/content';
+import { PUBLICATIONS, RESEARCH_PROFILES } from '../data/publications';
 import Icon from './Icon.astro';
 ---
 
@@ -7,16 +8,61 @@ import Icon from './Icon.astro';
   <div class="container">
     <div class="section-head section-head--split" data-reveal>
       <div>
-        <p class="eyebrow"><span data-num="// 03"></span>Research</p>
-        <h2>Frontier threads, shipped tools.</h2>
+        <p class="eyebrow"><span data-num="// 03"></span>Research &amp; Publications</p>
+        <h2>Peer-reviewed security research, shipped tools.</h2>
       </div>
-      <a href="/research" class="arrow-link">All research <Icon name="arrow" /></a>
+      <div class="rsh-head-links">
+        {
+          RESEARCH_PROFILES.map((p) => (
+            <a href={p.href} class="pill rsh-profile-pill" target="_blank" rel="noopener">
+              <Icon name={p.icon} class="rsh-profile-icon" />
+              {p.label}
+            </a>
+          ))
+        }
+        <a href="/research" class="arrow-link">All research <Icon name="arrow" /></a>
+      </div>
     </div>
 
+    <!-- Published Papers Strip -->
+    <ol class="pub-strip" data-reveal>
+      {
+        PUBLICATIONS.map((pub, i) => (
+          <li class="pub-mini card" data-reveal-child style={`--i:${i}`}>
+            <div class="pub-mini__head">
+              <span class="pub-mini__index mono">{pub.index}</span>
+              <span class="pub-mini__venue mono">{pub.venueShort}</span>
+              <span class="pub-mini__date mono">{pub.date}</span>
+            </div>
+            <h3 class="pub-mini__title">{pub.title}</h3>
+            <p class="pub-mini__auth mono">{pub.authorship}</p>
+            {pub.award && (
+              <p class="pub-mini__award mono">
+                <Icon name="award" class="pub-mini__award-icon" />
+                {pub.award}
+              </p>
+            )}
+            <div class="pub-mini__foot">
+              {pub.url ? (
+                <a href={pub.url} class="arrow-link pub-mini__link" target="_blank" rel="noopener">
+                  {pub.urlLabel ?? 'Read paper'} <Icon name="external" />
+                </a>
+              ) : (
+                <a href="/research#publications" class="arrow-link pub-mini__link">
+                  Paper details <Icon name="arrow" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Active Research Threads -->
     <div class="rsh-grid" data-reveal>
       {
         RESEARCH.slice(0, 3).map((area, i) => (
-          <a href="/research" class="rsh-card card" data-reveal-child style={`--i:${i}`}>
+          <a href="/research#threads" class="rsh-card card" data-reveal-child style={`--i:${i}`}>
             <div class="rsh-card__head">
               <span class="rsh-card__status">
                 <i class:list={['rsh-card__dot', `is-${area.status}`]} />
@@ -43,6 +89,108 @@ import Icon from './Icon.astro';
 </section>
 
 <style>
+  .rsh-head-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+  }
+  .rsh-profile-pill {
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .rsh-profile-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .rsh-profile-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    color: var(--accent);
+  }
+
+  /* --- Published Papers Strip --- */
+  .pub-strip {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .pub-mini {
+    position: relative;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow: hidden;
+  }
+  .pub-mini::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .pub-mini__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+  }
+  .pub-mini__index {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .pub-mini__venue {
+    color: var(--text-muted);
+    padding: 0.12rem 0.48rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .pub-mini__date {
+    margin-left: auto;
+    color: var(--text-faint);
+  }
+  .pub-mini__title {
+    font-size: 0.98rem;
+    line-height: 1.28;
+  }
+  .pub-mini__auth {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+  .pub-mini__award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    color: var(--accent);
+    background: var(--accent-ghost);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.55rem;
+    line-height: 1.35;
+  }
+  .pub-mini__award-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
+  }
+  .pub-mini__foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .pub-mini__link {
+    font-size: 0.82rem;
+  }
+  .pub-mini__link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  /* --- Research Threads Grid --- */
   .rsh-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -78,8 +226,8 @@ import Icon from './Icon.astro';
     box-shadow: 0 0 0 3px var(--accent-ghost);
   }
   .rsh-card__dot.is-ongoing {
-    background: hsl(40 80% 58%);
-    box-shadow: 0 0 0 3px hsl(40 80% 58% / 0.15);
+    background: var(--status-warn);
+    box-shadow: 0 0 0 3px var(--status-warn-ghost);
   }
   .rsh-card__index {
     color: var(--accent-dim);
@@ -121,7 +269,8 @@ import Icon from './Icon.astro';
     color: var(--accent);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 920px) {
+    .pub-strip,
     .rsh-grid {
       grid-template-columns: 1fr;
     }

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import portrait from '../../assets/Arun.png';
 import { SITE } from '../data/site';
+import { CERT_STATS } from '../data/certifications';
 import Icon from './Icon.astro';
 
 // Operator-format: dossier readout metrics instead of generic cards
@@ -10,7 +11,7 @@ const dossier = [
   { label: 'Apps shipped', value: '400+', icon: 'boxes' },
   { label: 'Lives supported', value: '124K', icon: 'users' },
   { label: 'ATO cycle', value: '4 wks', icon: 'shield' },
-  { label: 'Cost reduction', value: '40%', icon: 'chart' },
+  { label: 'Active certs', value: String(CERT_STATS.activeCount), icon: 'certificate' },
   { label: 'Security incidents', value: '0', icon: 'certificate' },
 ];
 ---
@@ -42,9 +43,17 @@ const dossier = [
             <h3 class="about__id-name">{SITE.name}</h3>
             <p class="about__id-role mono">{SITE.tagline}</p>
             <ul class="about__id-contact">
-              <li><Icon name="building" /> {SITE.shippedAt[0]}</li>
-              <li><Icon name="globe" /> {SITE.shippedAt[3]}</li>
-              <li><Icon name="mail" /> {SITE.email}</li>
+              <li><Icon name="building" /> DoD · CMS · FDA · Dept. of Labor</li>
+              <li>
+                <Icon name="scholar" />
+                <a href={SITE.social.scholar} target="_blank" rel="noopener">Google Scholar</a>
+                <span aria-hidden="true">·</span>
+                <a href={SITE.social.orcid} target="_blank" rel="noopener">ORCID</a>
+              </li>
+              <li>
+                <Icon name="mail" />
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </li>
             </ul>
           </div>
         </div>
@@ -66,21 +75,25 @@ const dossier = [
 
       <div class="about__bio" data-reveal-child style="--i:1">
         <p>
-          I'm <strong>Arun Sanna</strong> — an enterprise architect who turns
-          complex challenges into scalable, secure systems. From legacy
-          modernization to AI-native platforms, I build for government agencies
-          and frontier teams that can't afford downtime.
+          I'm <strong>Arun Sanna</strong> — an enterprise AI architect and
+          security researcher transforming federal agencies and private-sector
+          engineering teams with secure cloud platforms and agentic applications.
         </p>
         <p>
-          From orchestrating platform support during Operation Allies Refuge —
-          the largest evacuation in U.S. history, 124K+ lives, zero incidents —
-          to modernizing healthcare systems serving millions, I've shipped where
-          failure isn't an option.
+          Across my work as <strong>Lead Architect supporting U.S. Air Force Platform One (DoD)</strong>,
+          <strong>Lead Security Engineer and AI Product Developer on CMS and FDA programs</strong>,
+          and <strong>AI Lead Architect at the Department of Labor</strong>, I've
+          shipped mission systems where failure isn't an option — including
+          Operation Allies Refuge (124K+ lives supported, zero incidents) and
+          continuous ATO patterns supporting 400+ applications.
         </p>
         <p>
-          My focus now: <span class="text-accent">secure AI infrastructure</span>,
-          agent runtimes, and the platform engineering that makes AI safe to run
-          in federal and mission-critical environments.
+          Alongside public-sector delivery and private-sector advisory, I publish
+          peer-reviewed security research — including <span class="text-accent">AgentMesh</span>
+          (ACSAC 2026 Best Case Studies Presentation Award, sole author) and
+          federated compliance integrity graphs (IEEE CLOUD 2026) — write
+          technical articles, and serve as an IEEE Senior Member, conference
+          reviewer, and industry awards judge.
         </p>
       </div>
     </div>
@@ -161,9 +174,16 @@ const dossier = [
   .about__id-contact li {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.4rem;
     color: var(--text-faint);
     font-size: 0.76rem;
+  }
+  .about__id-contact a {
+    transition: color var(--transition);
+  }
+  .about__id-contact a:hover {
+    color: var(--accent);
   }
   .about__id-contact svg {
     width: 0.8rem;

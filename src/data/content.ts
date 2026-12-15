@@ -20,15 +20,17 @@ export const NAV: NavLink[] = [
 // Animated proof marquee — orgs delivered for, then the stack. Quiet motion,
 // real signal.
 export const MARQUEE: string[] = [
-  "DoD Platform One",
+  "USAF Platform One",
   "CMS",
-  "USAF",
-  "VivSoft",
-  "Hitachi Vantara",
-  "REAN Cloud",
+  "FDA",
+  "Department of Labor",
+  "ACSAC 2026",
+  "IEEE CLOUD 2026",
+  "AgentMesh",
   "Kubernetes",
   "Istio",
   "AWS",
+  "OPA",
   "Terraform",
   "NIST 800-53",
   "FedRAMP High",
@@ -163,19 +165,31 @@ export interface Recognition {
 // EB-1A signal strip — awards, selective membership, judging, contributions.
 export const RECOGNITION: Recognition[] = [
   {
+    label: "ACSAC 2026 Best Case Studies Presentation",
+    detail: "42nd IEEE ACSAC — AgentMesh (sole author)",
+    year: "2026",
+  },
+  {
+    label: "ACT-IAC Hackathon — Second Place",
+    detail: "Argus agentic provider-fraud detection",
+    year: "2026",
+  },
+  {
+    label: "IEEE Senior Member",
+    detail: "Elevated grade & volunteer leadership",
+    year: "2026",
+  },
+  {
     label: "SECAF Project of the Year",
-    detail: "Small & Emerging Contractors Advisory Forum",
+    detail: "DoD Platform One PartyBus",
     year: "2024",
   },
   {
-    label: "Platform One",
-    detail: "Only non-US citizen selected onto the team",
-    year: "",
+    label: "Peer Review & Judging",
+    detail: "IREX CSP 2027, BIG Innovation Awards, WWW 2027 reviewer, ACM",
+    year: "2026",
   },
-  { label: "IEEE", detail: "Professional member & volunteer leadership" },
-  { label: "ACM", detail: "Certified reviewer — conference paper review" },
   { label: "OWASP", detail: "AIBOM working-group contributor" },
-  { label: "Employee of the Year", detail: "REAN Cloud", year: "2017" },
 ];
 
 // Speaking / publications surface (EB-1A). Seeded; expand as engagements land.
@@ -188,8 +202,38 @@ export interface Engagement {
 
 export const ENGAGEMENTS: Engagement[] = [
   {
+    kind: "Paper",
+    title: "AgentMesh: An OPA Policy Proxy for MCP Agent Traffic (Best Case Studies Presentation Award)",
+    venue: "42nd IEEE ACSAC — Case Studies (sole author)",
+    year: "Dec 2026",
+  },
+  {
+    kind: "Paper",
+    title: "Detecting False Assurance in Cloud Control Inheritance Using a Federated Compliance Integrity Graph",
+    venue: "IEEE CLOUD 2026 — Regular Full Paper, pp. 473–482 (single author)",
+    year: "2026",
+  },
+  {
     kind: "Service",
-    title: "IEEE volunteer leadership",
+    title: "BIG Innovation Awards Judge (evaluations completed Dec 14, 2026)",
+    venue: "Business Intelligence Group",
+    year: "2026",
+  },
+  {
+    kind: "Service",
+    title: "IREX CSP 2027 Selection Committee (evaluations completed Dec 13, 2026)",
+    venue: "IREX",
+    year: "2026",
+  },
+  {
+    kind: "Review",
+    title: "Reviewer (accepted Nov 17, 2026)",
+    venue: "The Web Conference (WWW 2027)",
+    year: "2026–2027",
+  },
+  {
+    kind: "Service",
+    title: "IEEE Senior Member & volunteer leadership",
     venue: "IEEE",
     year: "2025–",
   },
@@ -242,11 +286,15 @@ export const RESEARCH: ResearchArea[] = [
     ],
     artifacts: [
       {
+        label: "AgentMesh: An OPA Policy Proxy for MCP Agent Traffic (ACSAC 2026 · Best Case Studies Presentation Award)",
+        type: "paper",
+      },
+      {
         label: "AgentDefense-Bench: Security benchmarks for MCP agents",
         type: "benchmark",
       },
       {
-        label: "Cross-LLM backdoor detection across model families",
+        label: "Cross-LLM Generalization of Behavioral Backdoor Detection in AI Agent Supply Chains (arXiv:2511.19874 / JCSTS)",
         type: "paper",
       },
       { label: "AgentDefense-Bench (open source)", type: "tool" },
@@ -306,6 +354,10 @@ export const RESEARCH: ResearchArea[] = [
       "Compliance automation",
     ],
     artifacts: [
+      {
+        label: "Detecting False Assurance in Cloud Control Inheritance Using a Federated Compliance Integrity Graph (IEEE CLOUD 2026, pp. 473–482)",
+        type: "paper",
+      },
       { label: "cATO on Platform One: years to weeks", type: "paper" },
       { label: "Aegis: Federal AI proposal stack", type: "tool" },
     ],
@@ -324,11 +376,27 @@ export interface Award {
 
 export const AWARDS: Award[] = [
   {
+    title: "Best Case Studies Presentation Award",
+    org: "42nd IEEE ACSAC",
+    year: "Dec 2026",
+    significance:
+      "Awarded December 11, 2026 for 'AgentMesh: An OPA Policy Proxy for MCP Agent Traffic' (sole author).",
+    icon: "fas fa-trophy",
+  },
+  {
+    title: "Second Place — ACT-IAC Hackathon 2026",
+    org: "ACT-IAC",
+    year: "2026",
+    significance:
+      "Built Argus, an agentic provider-fraud detection system designed for federal healthcare program integrity.",
+    icon: "fas fa-trophy",
+  },
+  {
     title: "Project of the Year",
     org: "SECAF",
     year: "2024",
     significance:
-      "Won for DoD Platform One PartyBus — recognized as the top small-business defense project nationally.",
+      "Recognized for DoD Platform One PartyBus — national defense platform modernization supporting 400+ mission applications.",
     icon: "fas fa-trophy",
   },
   {
@@ -348,20 +416,12 @@ export const AWARDS: Award[] = [
     icon: "fas fa-plane-departure",
   },
   {
-    title: "Employee of the Year",
-    org: "REAN Cloud",
-    year: "2017",
+    title: "IEEE Senior Member",
+    org: "IEEE",
+    year: "2026",
     significance:
-      "Recognized for performance and innovation after delivering 30–40% cost savings for enterprise clients.",
+      "Elevated to IEEE Senior Member grade recognizing significant architectural leadership, published security research, and peer service.",
     icon: "fas fa-star",
-  },
-  {
-    title: "Organizational Growth",
-    org: "VivSoft Technologies",
-    year: "2024",
-    significance:
-      "Drove company growth from 35 to 115 employees through technical leadership and federal contract wins ($15.6M).",
-    icon: "fas fa-users",
   },
   {
     title: "Chief Architect Forum",

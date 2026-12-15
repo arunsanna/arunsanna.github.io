@@ -148,6 +148,7 @@ const tracks = TRACKS.map((t) => ({ ...t, ...organize(t.id) }));
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
+    min-height: 2.75rem;
     padding: 0.6rem 1rem;
     background: transparent;
     border: 1px solid transparent;
@@ -164,7 +165,7 @@ const tracks = TRACKS.map((t) => ({ ...t, ...organize(t.id) }));
     background: var(--surface);
   }
   .projects__tab[aria-selected='true'] {
-    color: var(--bg);
+    color: var(--accent-on);
     background: var(--accent);
   }
   .projects__tab-icon {
@@ -189,6 +190,7 @@ const tracks = TRACKS.map((t) => ({ ...t, ...organize(t.id) }));
     margin-bottom: 1.5rem;
   }
   .chip {
+    min-height: 2.4rem;
     padding: 0.35rem 0.85rem;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -206,7 +208,7 @@ const tracks = TRACKS.map((t) => ({ ...t, ...organize(t.id) }));
   .chip[aria-pressed='true'] {
     background: var(--accent-ghost);
     border-color: var(--accent);
-    color: var(--accent-strong);
+    color: var(--accent);
   }
 
   .projects__grid {

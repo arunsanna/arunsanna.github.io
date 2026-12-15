@@ -62,15 +62,23 @@ const graph = buildGraph({
     jobTitle: SITE.tagline,
     url: SITE.url,
     email: SITE.email,
-    sameAs: [SITE.social.github, SITE.social.linkedin],
+    sameAs: [
+      SITE.social.github,
+      SITE.social.linkedin,
+      SITE.social.scholar,
+      SITE.social.orcid,
+    ],
     knowsAbout: [
       'Enterprise Architecture',
       'AI Security',
+      'Agentic AI Systems',
+      'MCP Security',
       'Platform Engineering',
       'Cloud Architecture',
       'DevSecOps',
       'Kubernetes',
       'Federal / DoD Systems',
+      'Cloud Control Inheritance',
     ],
     alumniOf: 'California State University, Los Angeles',
   },
@@ -87,8 +95,9 @@ const graph = buildGraph({
     <link rel="canonical" href={canonical} />
     <meta name="author" content={SITE.name} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0d1117" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0e0d" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline src="/scripts/theme-init.js"></script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

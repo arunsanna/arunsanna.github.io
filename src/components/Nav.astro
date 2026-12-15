@@ -30,6 +30,16 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     </nav>
 
     <div class="nav__actions">
+      <button
+        type="button"
+        class="nav__theme"
+        aria-label="Switch to light mode"
+        aria-pressed="false"
+        data-theme-toggle
+      >
+        <span class="nav__theme-icon nav__theme-icon--sun" aria-hidden="true"><Icon name="sun" /></span>
+        <span class="nav__theme-icon nav__theme-icon--moon" aria-hidden="true"><Icon name="moon" /></span>
+      </button>
       <a href={SITE.resume} class="btn btn--ghost btn--sm nav__resume" target="_blank" rel="noopener">
         <Icon name="resume" class="nav__resume-icon" /> Résumé
       </a>
@@ -70,7 +80,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   .nav[data-scrolled] {
-    background: hsl(158 8% 5% / 0.74);
+    background: var(--nav-scrolled-bg);
     backdrop-filter: blur(16px) saturate(140%);
     border-bottom-color: var(--border);
   }
@@ -140,7 +150,47 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .nav__actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
+  }
+  .nav__theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+      color var(--transition),
+      border-color var(--transition),
+      background var(--transition),
+      transform var(--transition);
+  }
+  .nav__theme:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+    transform: translateY(-1px);
+  }
+  .nav__theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav__theme-icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .nav__theme-icon--moon {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .nav__theme-icon--sun {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .nav__theme-icon--moon {
+    display: inline-flex;
   }
   .nav__resume-icon {
     width: 1rem;
@@ -151,8 +201,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     display: none;
     flex-direction: column;
     gap: 5px;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.75rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
     background: var(--surface);
@@ -180,7 +230,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     display: none;
     flex-direction: column;
     padding: 0.5rem var(--gutter) 1.25rem;
-    background: hsl(158 8% 5% / 0.97);
+    background: var(--nav-mobile-bg);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }

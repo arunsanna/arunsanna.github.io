@@ -3,44 +3,48 @@
 export const SITE = {
   name: "Arun Sanna",
   // The canonical positioning line — used in <title>, hero, and structured data.
-  tagline: "Enterprise AI Architect & Forward Deployed Engineer",
+  tagline: "Enterprise AI Architect & Security Researcher",
   valueProp:
-    "I build secure AI platforms for the DoD, federal, and frontier teams — from agent security to platform engineering at scale.",
+    "Lead architect and security researcher transforming federal agencies and private-sector teams with policy-enforced agentic AI, secure cloud platforms, and peer-reviewed research.",
   description:
-    "Enterprise AI Architect & Forward Deployed Engineer building secure AI platforms for the DoD, federal, and frontier teams — DoD Platform One, CMS modernization, and open-source AI security tooling.",
+    "Enterprise AI Architect and security researcher supporting U.S. Air Force Platform One (DoD), CMS, FDA, Department of Labor, and private-sector teams — ACSAC 2026 Best Case Studies Presentation Award winner, IEEE Senior Member, and open-source AI security builder.",
   url: "https://arunsanna.com",
-  email: "arun.sanna@outlook.com",
+  email: "arun.sanna@ieee.org",
   resume: "/resume.pdf",
   social: {
     github: "https://github.com/arunsanna",
     githubHandle: "arunsanna",
     linkedin: "https://linkedin.com/in/arunsanna",
     linkedinHandle: "in/arunsanna",
+    scholar: "https://scholar.google.com/citations?user=PPqmZPYAAAAJ&hl=en",
+    scholarLabel: "Google Scholar",
+    orcid: "https://orcid.org/0009-0003-5131-2688",
+    orcidHandle: "0009-0003-5131-2688",
   },
-  // Quantified proof shown in the hero (kept short and verifiable from the content).
+  // Quantified proof shown in the hero (verifiable from public record).
   stats: [
-    { value: "10+", label: "Years" },
+    { value: "10+", label: "Years shipping" },
     { value: "400+", label: "Apps on Platform One" },
     { value: "124K", label: "Lives supported" },
   ],
-  // Organizations delivered for — the hero proof bar.
+  // Federal missions and advisory sectors — roles and work only (no employer names).
   shippedAt: [
-    "Platform One",
+    "USAF Platform One",
     "CMS",
-    "USAF",
-    "VivSoft",
-    "Hitachi Vantara",
-    "REAN Cloud",
+    "FDA",
+    "Department of Labor",
+    "Private Sector",
   ],
   impactProof: [
-    "DoD Platform One: secure patterns supporting 400+ applications",
-    "Operation Allies Refuge: systems supporting 124,334 evacuations",
-    "CMS modernization: 90-day migration window with 40% cost reduction",
+    "U.S. Air Force Platform One (DoD): Lead Architect on secure patterns supporting 400+ mission applications",
+    "Operation Allies Refuge: platform operations supporting 124,334 evacuations with zero security incidents",
+    "CMS & FDA programs: Lead Security Engineer and AI Product Developer accelerating cloud modernization with 40% cost reduction",
+    "Department of Labor: AI Lead Architect transforming agency operations with agentic applications",
   ],
   currentFocus: [
-    "Secure AI and agent runtime infrastructure",
-    "Federal-grade platform engineering for AI systems",
-    "AI security evaluation, automation, and red-team workflows",
+    "Policy-enforced agentic AI and MCP security proxies (AgentMesh)",
+    "Federal-grade platform engineering and continuous compliance for AI systems",
+    "Peer-reviewed AI security research, technical writing, and private-sector advisory",
   ],
 } as const;
 
