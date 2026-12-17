@@ -13,6 +13,7 @@ export const NAV: NavLink[] = [
   { href: "/projects", label: "Projects" },
   { href: "/research", label: "Research" },
   { href: "/writing", label: "Writing" },
+  { href: "/thoughts", label: "Thoughts" },
   { href: "/speaking", label: "Speaking" },
   { href: "/about", label: "About" },
 ];
