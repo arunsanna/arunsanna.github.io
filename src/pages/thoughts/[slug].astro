@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+import { loadThoughts, type Thought, type ThoughtModule } from '../../lib/thoughts';
+import { buildArticle } from '../../lib/structured-data';
+import { normalizePath } from '../../lib/hierarchy';
+
+// Short-form bodies live as markdown under src/content/thoughts/<slug>.md,
+// loaded the same way the writing pages load src/content/writing.
+export function getStaticPaths() {
+  const modules = import.meta.glob<ThoughtModule>('../../content/thoughts/*.md', {
+    eager: true,
+  });
+  const bodies = Object.fromEntries(
+    Object.entries(modules).map(([path, mod]) => [path.split('/').pop(), mod.Content])
+  );
+  return loadThoughts(modules).map((thought) => ({
+    params: { slug: thought.slug },
+    props: { thought, Body: bodies[`${thought.slug}.md`] },
+  }));
+}
+
+const { thought, Body } = Astro.props as { thought: Thought; Body: any };
+const fmt = (d: string) =>
+  new Date(d + 'T00:00:00').toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
+// The thought is the page's primary entity — a BlogPosting linked into the
+// JSON-LD graph and authored by the site's Person.
+const pageUrl = new URL(normalizePath(Astro.url.pathname), Astro.site).href;
+const article = buildArticle(SITE.url, {
+  url: pageUrl,
+  title: thought.title,
+  description: thought.summary,
+  datePublished: thought.date,
+  keywords: thought.tags.length ? thought.tags : undefined,
+});
+---
+
+<Base
+  title={`${thought.title} — Arun Sanna`}
+  description={thought.summary}
+  pageType="ItemPage"
+  crumb={thought.title}
+  primaryEntity={article}
+>
+  <article class="container article">
+    <Breadcrumbs leafLabel={thought.title} />
+
+    <div class="article__meta">
+      <span class="tag article__genre">{thought.genre}</span>
+      <span class="mono"><time datetime={thought.date}>{fmt(thought.date)}</time></span>
+    </div>
+
+    <h1 class="article__title">{thought.title}</h1>
+    <p class="article__lede">{thought.summary}</p>
+
+    <div class="article__body">
+      <Body />
+    </div>
+
+    {
+      thought.tags.length > 0 && (
+        <div class="article__tags">
+          {thought.tags.map((t) => <span class="tag">{t}</span>)}
+        </div>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .article {
+    max-width: 1050px;
+    padding-top: clamp(7rem, 5rem + 6vw, 9.5rem);
+    padding-bottom: 5rem;
+  }
+  .article__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+  }
+  .article__title {
+    font-size: var(--step-3);
+    margin-top: 1rem;
+  }
+  .article__lede {
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    margin-top: 1.25rem;
+  }
+  .article__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article__body { margin-top: 2.5rem; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .article__body :global(p), .article__body :global(ul), .article__body :global(ol) { margin: 1.25rem 0; }
+  .article__body :global(h2) { margin: 3rem 0 1rem; font-size: var(--step-1); line-height: 1.3; }
+  .article__body :global(img) { display: block; width: 100%; height: auto; margin: 2rem 0 0.75rem; border-radius: var(--radius-sm); }
+  .article__body :global(code) { font-size: 0.9em; overflow-wrap: anywhere; }
+  .article__body :global(a) { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 600px) {
+    .article__body { font-size: 1rem; }
+  }
+</style>

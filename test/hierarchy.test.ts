@@ -84,8 +84,30 @@ test("dynamic leaf without a label falls back to a humanized slug", () => {
   assert.equal(trail[1].label, "Writing");
 });
 
+test("thoughts section and its leaves sit under Home -> Thoughts", () => {
+  assert.deepEqual(
+    resolveTrail("/thoughts").map((c) => [c.label, c.path, c.current]),
+    [
+      ["Home", "/", false],
+      ["Thoughts", "/thoughts", true],
+    ],
+  );
+  assert.deepEqual(
+    resolveTrail("/thoughts/small-teams.html", "Small teams").map((c) => [
+      c.label,
+      c.path,
+      c.current,
+    ]),
+    [
+      ["Home", "/", false],
+      ["Thoughts", "/thoughts", false],
+      ["Small teams", "/thoughts/small-teams", true],
+    ],
+  );
+});
+
 test("exactly one crumb is marked current", () => {
-  for (const path of ["/", "/work", "/writing/foo", "/about"]) {
+  for (const path of ["/", "/work", "/writing/foo", "/thoughts/foo", "/about"]) {
     const current = resolveTrail(path).filter((c) => c.current);
     assert.equal(current.length, 1, `expected one current crumb for ${path}`);
   }
