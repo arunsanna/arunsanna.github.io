@@ -94,9 +94,9 @@ export const CERTIFICATIONS: Certification[] = [
     icon: "google",
     tier: "flagship",
     domains: ["ai", "cloud"],
-    // Exam passed Dec 18, 2026 (confirmed by Arun, #37). Badge acceptance and
-    // Verify URL are not yet confirmed — keep pending with no verifyUrl.
-    verificationStatus: "pending",
+    // Exam passed Dec 18, 2026 (#37); Credly badge acceptance confirmed by Arun (#38).
+    // No verifyUrl is set until Arun supplies the public link.
+    verificationStatus: "confirmed",
     issued: "Dec 18, 2026",
     keywords: "ml machine learning",
     order: 2,
@@ -137,7 +137,7 @@ export const CERTIFICATIONS: Certification[] = [
     icon: "anthropic",
     tier: "flagship",
     domains: ["ai", "architecture"],
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
     order: 5,
   },
   {
@@ -191,7 +191,7 @@ export const CERTIFICATIONS: Certification[] = [
     icon: "aws",
     tier: "active",
     domains: ["cloud", "platform"],
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
     order: 9,
   },
   {

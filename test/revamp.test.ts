@@ -39,7 +39,7 @@ test("Flagship 7 certifications match the coordinated spotlight set", () => {
   );
 });
 
-test("Active certifications include Palantir Certified Foundry Expert and honest verificationStatus", () => {
+test("Active certifications include Palantir Certified Foundry Expert and all 10 are confirmed", () => {
   assert.equal(ACTIVE_CERTIFICATIONS.length, 10);
   const palantir = ACTIVE_CERTIFICATIONS.find(
     (c) => c.id === "palantir-foundry-expert",
@@ -48,11 +48,22 @@ test("Active certifications include Palantir Certified Foundry Expert and honest
   if (!palantir) return;
   assert.equal(palantir.title, "Palantir Certified Foundry Expert");
 
+  for (const id of ["gcp-pmle", "claude-architect-pro", "aws-cloudops-assoc"]) {
+    const cert = ACTIVE_CERTIFICATIONS.find((c) => c.id === id);
+    assert.ok(cert, `${id} must be active`);
+    assert.equal(cert?.verificationStatus, "confirmed", `${id} must be confirmed`);
+  }
+
+  const pending = ACTIVE_CERTIFICATIONS.filter(
+    (c) => c.verificationStatus === "pending",
+  );
+  assert.equal(pending.length, 0, "Zero active certifications should be pending");
+
   for (const cert of ACTIVE_CERTIFICATIONS) {
-    assert.ok(
-      cert.verificationStatus === "confirmed" ||
-        cert.verificationStatus === "pending",
-      `Active cert ${cert.id} must declare explicit verificationStatus`,
+    assert.equal(
+      cert.verificationStatus,
+      "confirmed",
+      `Active cert ${cert.id} must have verificationStatus "confirmed"`,
     );
     assert.equal(
       cert.issued,
@@ -63,7 +74,7 @@ test("Active certifications include Palantir Certified Foundry Expert and honest
   }
 });
 
-test("Google Cloud Professional Machine Learning Engineer is a pending flagship with no fabricated verify link", () => {
+test("Google Cloud Professional Machine Learning Engineer is a confirmed flagship with no fabricated verify link", () => {
   const pmle = CERTIFICATIONS.find((c) => c.id === "gcp-pmle");
   assert.ok(pmle, "PMLE must exist in CERTIFICATIONS");
   if (!pmle) return;
@@ -73,9 +84,9 @@ test("Google Cloud Professional Machine Learning Engineer is a pending flagship 
   assert.equal(VENDOR_META[pmle.vendor].label, "Google Cloud");
   assert.equal(pmle.tier, "flagship");
   assert.equal(pmle.issued, "Dec 18, 2026");
-  assert.equal(pmle.verificationStatus, "pending");
+  assert.equal(pmle.verificationStatus, "confirmed");
   assert.equal(pmle.verifyUrl, undefined);
-  assert.ok(!("credentialId" in pmle), "No credential ID until badge acceptance");
+  assert.ok(!("credentialId" in pmle), "No fabricated credential ID");
   assert.ok(pmle.domains.includes("ai"));
 
   // Placed alongside Google Cloud Professional Cloud Architect.
@@ -111,8 +122,17 @@ test("Certification counts are 10 active / 7 flagship everywhere they are hardco
   assert.match(llmsTxt, /### Flagship 7/);
   assert.match(
     llmsTxt,
-    /Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 \(verification pending\)/,
+    /Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 \(confirmed\)/,
   );
+  assert.match(
+    llmsTxt,
+    /Claude Certified Architect – Professional — Anthropic \(confirmed\)/,
+  );
+  assert.match(
+    llmsTxt,
+    /AWS Certified CloudOps Engineer – Associate \(confirmed\)/,
+  );
+  assert.doesNotMatch(llmsTxt, /verification pending/i);
   assert.doesNotMatch(llmsTxt, /\b9 Active\b|Flagship 6/);
 
   const siteJs = read("public", "scripts", "site.js");

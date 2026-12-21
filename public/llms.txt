@@ -34,16 +34,16 @@
 
 ### Flagship 7
 - Google Cloud Professional Cloud Architect (confirmed)
-- Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 (verification pending)
+- Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 (confirmed)
 - AWS Certified Solutions Architect – Professional (confirmed)
 - Microsoft Certified: Azure Solutions Architect Expert (confirmed)
-- Claude Certified Architect – Professional — Anthropic (verification pending)
+- Claude Certified Architect – Professional — Anthropic (confirmed)
 - Certified Kubernetes Administrator (CKA) — CNCF (confirmed)
 - NVIDIA Certified AI Infrastructure & Operations (confirmed)
 
 ### Additional Active
 - Palantir Certified Foundry Expert (confirmed)
-- AWS Certified CloudOps Engineer – Associate (verification pending)
+- AWS Certified CloudOps Engineer – Associate (confirmed)
 - Microsoft Certified: Azure Administrator Associate (confirmed)
 
 ### Early-Career Archive
