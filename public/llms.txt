@@ -30,10 +30,11 @@
 - **IEEE Senior Member** — Elevated professional grade recognizing technical leadership and service.
 - **Operation Allies Refuge** (2021) — Platform operations supporting 124,334 evacuations with zero incidents.
 
-## Active Certifications (9 Active · 7 Vendors)
+## Active Certifications (10 Active · 7 Vendors)
 
-### Flagship 6
+### Flagship 7
 - Google Cloud Professional Cloud Architect (confirmed)
+- Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 (verification pending)
 - AWS Certified Solutions Architect – Professional (confirmed)
 - Microsoft Certified: Azure Solutions Architect Expert (confirmed)
 - Claude Certified Architect – Professional — Anthropic (verification pending)

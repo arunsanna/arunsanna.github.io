@@ -36,6 +36,8 @@ export interface Certification {
   issued?: string;
   /** Optional — include ONLY when explicitly confirmed. */
   verifyUrl?: string;
+  /** Optional extra search terms (e.g. abbreviations) for the explorer and Cmd+K. */
+  keywords?: string;
   /** Sort priority within Featured order (lower = earlier). */
   order: number;
 }
@@ -68,7 +70,7 @@ export const VENDOR_META: Record<
 };
 
 export const CERTIFICATIONS: Certification[] = [
-  // --- Flagship 6 spotlight row ---
+  // --- Flagship spotlight row ---
   {
     id: "gcp-pca",
     title: "Google Cloud Professional Cloud Architect",
@@ -83,6 +85,23 @@ export const CERTIFICATIONS: Certification[] = [
     order: 1,
   },
   {
+    id: "gcp-pmle",
+    title: "Google Cloud Professional Machine Learning Engineer",
+    shortTitle: "Professional ML Engineer",
+    provider: "Google Cloud",
+    vendor: "gcp",
+    level: "Professional",
+    icon: "google",
+    tier: "flagship",
+    domains: ["ai", "cloud"],
+    // Exam passed Dec 18, 2026 (confirmed by Arun, #37). Badge acceptance and
+    // Verify URL are not yet confirmed — keep pending with no verifyUrl.
+    verificationStatus: "pending",
+    issued: "Dec 18, 2026",
+    keywords: "ml machine learning",
+    order: 2,
+  },
+  {
     id: "aws-sap",
     title: "AWS Certified Solutions Architect – Professional",
     shortTitle: "AWS Solutions Architect",
@@ -93,7 +112,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "flagship",
     domains: ["cloud", "architecture"],
     verificationStatus: "confirmed",
-    order: 2,
+    order: 3,
   },
   {
     id: "azure-sae",
@@ -106,7 +125,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "flagship",
     domains: ["cloud", "architecture"],
     verificationStatus: "confirmed",
-    order: 3,
+    order: 4,
   },
   {
     id: "claude-architect-pro",
@@ -119,7 +138,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "flagship",
     domains: ["ai", "architecture"],
     verificationStatus: "pending",
-    order: 4,
+    order: 5,
   },
   {
     id: "cncf-cka",
@@ -132,7 +151,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "flagship",
     domains: ["platform", "cloud"],
     verificationStatus: "confirmed",
-    order: 5,
+    order: 6,
   },
   {
     id: "nvidia-ai-infra",
@@ -145,7 +164,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "flagship",
     domains: ["ai", "platform"],
     verificationStatus: "confirmed",
-    order: 6,
+    order: 7,
   },
 
   // --- Additional active credentials ---
@@ -160,7 +179,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "active",
     domains: ["ai", "platform", "architecture"],
     verificationStatus: "confirmed",
-    order: 7,
+    order: 8,
   },
   {
     id: "aws-cloudops-assoc",
@@ -173,7 +192,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "active",
     domains: ["cloud", "platform"],
     verificationStatus: "pending",
-    order: 8,
+    order: 9,
   },
   {
     id: "azure-admin-assoc",
@@ -186,7 +205,7 @@ export const CERTIFICATIONS: Certification[] = [
     tier: "active",
     domains: ["cloud", "platform"],
     verificationStatus: "confirmed",
-    order: 9,
+    order: 10,
   },
 
   // --- Early-career archive (intentionally no "verified" badge) ---
@@ -247,6 +266,13 @@ export const ACTIVE_CERTIFICATIONS = CERTIFICATIONS.filter(
 export const ARCHIVE_CERTIFICATIONS = CERTIFICATIONS.filter(
   (c) => c.tier === "archive",
 ).sort((a, b) => a.order - b.order);
+
+/** Lower-cased search haystack shared by the Credentials Hub explorer and tests. */
+export const certSearchHaystack = (c: Certification): string =>
+  [c.title, c.provider, c.level, c.domains.join(" "), c.vendor, c.keywords ?? ""]
+    .join(" ")
+    .trim()
+    .toLowerCase();
 
 export const ACTIVE_VENDORS: { id: CertVendorId; label: string; count: number }[] =
   Array.from(

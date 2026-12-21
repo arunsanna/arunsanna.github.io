@@ -88,7 +88,7 @@ const items: CmdItem[] = [
     group: 'Certifications' as const,
     label: cert.title,
     meta: `${VENDOR_META[cert.vendor].label} · ${cert.level}`,
-    keywords: `${cert.title} ${VENDOR_META[cert.vendor].label} ${cert.provider} ${cert.level} ${cert.domains.join(' ')} cert credential`,
+    keywords: `${cert.title} ${VENDOR_META[cert.vendor].label} ${cert.provider} ${cert.level} ${cert.domains.join(' ')} ${cert.keywords ?? ''} cert credential`,
     kind: 'link' as const,
     href: `/about?vendor=${cert.vendor}#certifications`,
   })),

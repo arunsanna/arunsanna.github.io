@@ -4,20 +4,32 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   ACTIVE_CERTIFICATIONS,
+  ACTIVE_VENDORS,
   ARCHIVE_CERTIFICATIONS,
+  CERT_DOMAINS,
+  CERT_STATS,
+  CERTIFICATIONS,
   FLAGSHIP_CERTIFICATIONS,
   MEMBERSHIPS_AND_SERVICE,
+  VENDOR_META,
+  certSearchHaystack,
 } from "../src/data/certifications.ts";
 import { PUBLICATIONS, RESEARCH_PROFILES } from "../src/data/publications.ts";
 import { SITE } from "../src/data/site.ts";
 import { AWARDS, MARQUEE, RECOGNITION } from "../src/data/content.ts";
 
-test("Flagship 6 certifications match the coordinated spotlight set", () => {
-  assert.equal(FLAGSHIP_CERTIFICATIONS.length, 6);
+// Only dates Arun has explicitly confirmed may be published (#28 / #33 / #37).
+const CONFIRMED_ISSUED_DATES: Record<string, string> = {
+  "gcp-pmle": "Dec 18, 2026",
+};
+
+test("Flagship 7 certifications match the coordinated spotlight set", () => {
+  assert.equal(FLAGSHIP_CERTIFICATIONS.length, 7);
   assert.deepEqual(
     FLAGSHIP_CERTIFICATIONS.map((c) => c.id),
     [
       "gcp-pca",
+      "gcp-pmle",
       "aws-sap",
       "azure-sae",
       "claude-architect-pro",
@@ -28,7 +40,7 @@ test("Flagship 6 certifications match the coordinated spotlight set", () => {
 });
 
 test("Active certifications include Palantir Certified Foundry Expert and honest verificationStatus", () => {
-  assert.equal(ACTIVE_CERTIFICATIONS.length, 9);
+  assert.equal(ACTIVE_CERTIFICATIONS.length, 10);
   const palantir = ACTIVE_CERTIFICATIONS.find(
     (c) => c.id === "palantir-foundry-expert",
   );
@@ -42,9 +54,70 @@ test("Active certifications include Palantir Certified Foundry Expert and honest
         cert.verificationStatus === "pending",
       `Active cert ${cert.id} must declare explicit verificationStatus`,
     );
-    assert.equal(cert.issued, undefined, "Do not invent unconfirmed dates");
+    assert.equal(
+      cert.issued,
+      CONFIRMED_ISSUED_DATES[cert.id],
+      `Do not invent unconfirmed dates (${cert.id})`,
+    );
     assert.equal(cert.verifyUrl, undefined, "Do not invent unconfirmed verify URLs");
   }
+});
+
+test("Google Cloud Professional Machine Learning Engineer is a pending flagship with no fabricated verify link", () => {
+  const pmle = CERTIFICATIONS.find((c) => c.id === "gcp-pmle");
+  assert.ok(pmle, "PMLE must exist in CERTIFICATIONS");
+  if (!pmle) return;
+  assert.equal(pmle.title, "Google Cloud Professional Machine Learning Engineer");
+  assert.equal(pmle.provider, "Google Cloud");
+  assert.equal(pmle.vendor, "gcp");
+  assert.equal(VENDOR_META[pmle.vendor].label, "Google Cloud");
+  assert.equal(pmle.tier, "flagship");
+  assert.equal(pmle.issued, "Dec 18, 2026");
+  assert.equal(pmle.verificationStatus, "pending");
+  assert.equal(pmle.verifyUrl, undefined);
+  assert.ok(!("credentialId" in pmle), "No credential ID until badge acceptance");
+  assert.ok(pmle.domains.includes("ai"));
+
+  // Placed alongside Google Cloud Professional Cloud Architect.
+  const ids = FLAGSHIP_CERTIFICATIONS.map((c) => c.id);
+  assert.equal(ids.indexOf("gcp-pmle"), ids.indexOf("gcp-pca") + 1);
+});
+
+test("PMLE is found by AI domain filter, Google Cloud vendor filter, and search", () => {
+  const aiDomain = CERT_DOMAINS.find((d) => d.id === "ai");
+  assert.equal(aiDomain?.label, "AI & Data");
+
+  const byAi = ACTIVE_CERTIFICATIONS.filter((c) => c.domains.includes("ai"));
+  assert.ok(byAi.some((c) => c.id === "gcp-pmle"));
+
+  const byGcp = ACTIVE_CERTIFICATIONS.filter((c) => c.vendor === "gcp");
+  assert.deepEqual(byGcp.map((c) => c.id), ["gcp-pca", "gcp-pmle"]);
+  assert.equal(ACTIVE_VENDORS.find((v) => v.id === "gcp")?.count, 2);
+
+  for (const q of ["machine learning", "ml", "google cloud", "gcp"]) {
+    const hits = ACTIVE_CERTIFICATIONS.filter((c) => certSearchHaystack(c).includes(q));
+    assert.ok(hits.some((c) => c.id === "gcp-pmle"), `search "${q}" must find PMLE`);
+  }
+});
+
+test("Certification counts are 10 active / 7 flagship everywhere they are hardcoded", () => {
+  assert.equal(CERT_STATS.activeCount, 10);
+  assert.equal(CERT_STATS.flagshipCount, 7);
+  assert.equal(CERT_STATS.vendorCount, 7);
+
+  const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p), "utf8");
+  const llmsTxt = read("public", "llms.txt");
+  assert.match(llmsTxt, /## Active Certifications \(10 Active · 7 Vendors\)/);
+  assert.match(llmsTxt, /### Flagship 7/);
+  assert.match(
+    llmsTxt,
+    /Google Cloud Professional Machine Learning Engineer — earned Dec 18, 2026 \(verification pending\)/,
+  );
+  assert.doesNotMatch(llmsTxt, /\b9 Active\b|Flagship 6/);
+
+  const siteJs = read("public", "scripts", "site.js");
+  assert.match(siteJs, /10 active certs across/);
+  assert.doesNotMatch(siteJs, /\b9 active certs\b/);
 });
 
 test("Early-career archive credentials never carry a verified status", () => {

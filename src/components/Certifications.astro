@@ -9,6 +9,7 @@ import {
   FLAGSHIP_CERTIFICATIONS,
   MEMBERSHIPS_AND_SERVICE,
   VENDOR_META,
+  certSearchHaystack,
   type Certification,
 } from '../data/certifications';
 
@@ -62,11 +63,11 @@ const statusMeta = (cert: Certification) => {
       </div>
     </dl>
 
-    <!-- Flagship 6 Spotlight Row -->
+    <!-- Flagship Spotlight Row -->
     <div class="certs__block" data-reveal-child style="--i:1">
       <div class="certs__subhead">
         <div>
-          <p class="certs__sublabel mono">flagship 6 · spotlight</p>
+          <p class="certs__sublabel mono">flagship {CERT_STATS.flagshipCount} · spotlight</p>
           <h3 class="certs__subtitle">Core Architecture &amp; AI Credentials</h3>
         </div>
         <span class="certs__submeta mono">Professional · Expert · Administrator</span>
@@ -97,6 +98,7 @@ const statusMeta = (cert: Certification) => {
                       <span aria-hidden="true">·</span>
                       <span>{c.level}</span>
                     </p>
+                    {c.issued && <p class="cert-earned mono">Earned {c.issued}</p>}
                   </div>
                 </div>
                 <div class="fcert__domains">
@@ -222,7 +224,7 @@ const statusMeta = (cert: Certification) => {
           ACTIVE_CERTIFICATIONS.map((c) => {
             const st = statusMeta(c);
             const vendorColor = VENDOR_META[c.vendor].cssVar;
-            const searchHaystack = `${c.title} ${c.provider} ${c.level} ${c.domains.join(' ')} ${c.vendor}`.toLowerCase();
+            const searchHaystack = certSearchHaystack(c);
             return (
               <li
                 class="ecert card"
@@ -246,6 +248,7 @@ const statusMeta = (cert: Certification) => {
                 </div>
                 <h4 class="ecert__title">{c.title}</h4>
                 <p class="ecert__level mono">{c.level}</p>
+                {c.issued && <p class="cert-earned mono">Earned {c.issued}</p>}
                 <div class="ecert__foot">
                   <span class="ecert__provider mono">{c.provider}</span>
                   {c.verifyUrl && (
@@ -284,7 +287,7 @@ const statusMeta = (cert: Certification) => {
               <ul class="certs__grid certs__grid--compact">
                 {group.items.map((c) => {
                   const st = statusMeta(c);
-                  const searchHaystack = `${c.title} ${c.provider} ${c.level} ${c.domains.join(' ')} ${c.vendor}`.toLowerCase();
+                  const searchHaystack = certSearchHaystack(c);
                   return (
                     <li
                       class="ecert card"
@@ -308,6 +311,7 @@ const statusMeta = (cert: Certification) => {
                       </div>
                       <h5 class="ecert__title">{c.title}</h5>
                       <p class="ecert__level mono">{c.level}</p>
+                      {c.issued && <p class="cert-earned mono">Earned {c.issued}</p>}
                       <div class="ecert__foot">
                         <span class="ecert__provider mono">{c.provider}</span>
                       </div>
@@ -490,7 +494,7 @@ const statusMeta = (cert: Certification) => {
     height: 0.72rem;
   }
 
-  /* --- Flagship 6 Spotlight --- */
+  /* --- Flagship Spotlight --- */
   .certs__flagship {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -820,6 +824,11 @@ const statusMeta = (cert: Certification) => {
   .ecert__level {
     font-size: 0.72rem;
     color: var(--text-faint);
+  }
+  .cert-earned {
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    margin-top: 0.25rem;
   }
   .ecert__foot {
     display: flex;
