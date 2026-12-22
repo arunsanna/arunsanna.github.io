@@ -1,5 +1,5 @@
-// Site interactivity. Served as a static same-origin file from /public so it
-// stays external (Astro doesn't process public/), keeping CSP script-src 'self'.
+// Site interactivity. Loaded by Base.astro as a processed script: Astro bundles
+// and minifies it into an external /_astro/*.js file, keeping CSP script-src 'self'.
 
 /* ---------- Theme toggle (Dark / Light Operator) ---------- */
 (function themeToggle() {

@@ -135,7 +135,7 @@ test("Certification counts are 10 active / 7 flagship everywhere they are hardco
   assert.doesNotMatch(llmsTxt, /verification pending/i);
   assert.doesNotMatch(llmsTxt, /\b9 Active\b|Flagship 6/);
 
-  const siteJs = read("public", "scripts", "site.js");
+  const siteJs = read("src", "scripts", "site.js");
   assert.match(siteJs, /10 active certs across/);
   assert.doesNotMatch(siteJs, /\b9 active certs\b/);
 });

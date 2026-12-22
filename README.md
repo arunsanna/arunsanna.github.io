@@ -23,6 +23,7 @@ arunsanna.github.io/
 ├── AGENTS.md                 # Repository agent & project pointers
 ├── src/
 │   ├── layouts/Base.astro    # Shared document shell, JSON-LD @graph, CSP-safe scripts
+│   ├── scripts/site.js       # Theme toggle, nav, scroll reveal, projects & credentials hub explorer (bundled & minified)
 │   ├── styles/global.css     # v4 Operator tokens (dark, light, vendor accents, a11y)
 │   ├── lib/
 │   │   ├── hierarchy.ts      # Canonical path normalization & breadcrumb resolution
@@ -39,7 +40,6 @@ arunsanna.github.io/
 │   └── pages/                # Multi-page routes (/, /about, /research, /work, /projects, /writing, /speaking)
 ├── public/
 │   ├── scripts/theme-init.js # Synchronous pre-paint theme script (CSP-safe)
-│   ├── scripts/site.js       # Theme toggle, nav, scroll reveal, projects & credentials hub explorer
 │   ├── site.webmanifest      # Web app manifest (icons from scripts/gen-assets.mjs)
 │   ├── llms.txt              # Machine-readable summary for AI crawlers
 │   ├── robots.txt            # Crawler directives
