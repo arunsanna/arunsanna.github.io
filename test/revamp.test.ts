@@ -140,6 +140,32 @@ test("Certification counts are 10 active / 7 flagship everywhere they are hardco
   assert.doesNotMatch(siteJs, /\b9 active certs\b/);
 });
 
+test("Web app manifest matches site copy and theme, and its icons have their declared sizes", () => {
+  const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p));
+  const manifest = JSON.parse(read("public", "site.webmanifest").toString("utf8"));
+  const base = read("src", "layouts", "Base.astro").toString("utf8");
+
+  assert.match(base, /<link rel="manifest" href="\/site\.webmanifest" \/>/);
+  assert.equal(manifest.name, `${SITE.name} — ${SITE.tagline}`);
+  assert.equal(manifest.short_name, SITE.name);
+  assert.equal(manifest.description, SITE.description);
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.scope, "/");
+  assert.ok(base.includes(`<meta name="theme-color" content="${manifest.theme_color}" />`));
+  assert.equal(manifest.background_color, manifest.theme_color);
+
+  assert.deepEqual(
+    manifest.icons.map((i: { sizes: string }) => i.sizes),
+    ["192x192", "512x512"],
+  );
+  for (const icon of manifest.icons) {
+    const png = read("public", icon.src);
+    assert.equal(png.toString("latin1", 1, 4), "PNG", `${icon.src} must be a PNG`);
+    // Width and height are the first two fields of the PNG IHDR chunk.
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes);
+  }
+});
+
 test("Early-career archive credentials never carry a verified status", () => {
   assert.equal(ARCHIVE_CERTIFICATIONS.length, 4);
   for (const cert of ARCHIVE_CERTIFICATIONS) {

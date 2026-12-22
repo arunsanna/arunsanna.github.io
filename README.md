@@ -40,6 +40,7 @@ arunsanna.github.io/
 ├── public/
 │   ├── scripts/theme-init.js # Synchronous pre-paint theme script (CSP-safe)
 │   ├── scripts/site.js       # Theme toggle, nav, scroll reveal, projects & credentials hub explorer
+│   ├── site.webmanifest      # Web app manifest (icons from scripts/gen-assets.mjs)
 │   ├── llms.txt              # Machine-readable summary for AI crawlers
 │   ├── robots.txt            # Crawler directives
 │   └── sitemap.xml           # Site route index

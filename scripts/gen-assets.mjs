@@ -14,6 +14,8 @@ const faviconSvg = await readFile(path.join(pub, 'favicon.svg'));
 // --- Raster favicons / app icons ---
 await sharp(faviconSvg).resize(32, 32).png().toFile(path.join(pub, 'favicon-32.png'));
 await sharp(faviconSvg).resize(180, 180).png().toFile(path.join(pub, 'apple-touch-icon.png'));
+await sharp(faviconSvg).resize(192, 192).png().toFile(path.join(pub, 'icon-192.png'));
+await sharp(faviconSvg).resize(512, 512).png().toFile(path.join(pub, 'icon-512.png'));
 
 // --- Social OG image (1200x630) ---
 const og = `
@@ -36,4 +38,4 @@ const og = `
 
 await sharp(Buffer.from(og)).png().toFile(path.join(pub, 'og-image.png'));
 
-console.log('Generated: favicon-32.png, apple-touch-icon.png, og-image.png');
+console.log('Generated: favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, og-image.png');
