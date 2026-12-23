@@ -49,21 +49,19 @@ export const FEATURED_WORK: string[] = [
   "operation-allies-refuge",
 ];
 
-// IDs of OSS repos featured on the home "Open source" grid. `stars` is a
-// placeholder until the live GitHub endpoint lands (Phase C) — shown as "~".
+// IDs of OSS repos featured on the home "Open source" grid.
 export interface FeaturedRepo {
   id: string;
-  stars: number;
   language: string;
 }
 
 export const FEATURED_REPOS: FeaturedRepo[] = [
-  { id: "agentdefense-bench", stars: 128, language: "Python" },
-  { id: "jarvis-cortex", stars: 96, language: "Python" },
-  { id: "microeks", stars: 74, language: "HCL" },
-  { id: "gemini-diagram-mcp", stars: 61, language: "TypeScript" },
-  { id: "openclaw", stars: 53, language: "Python" },
-  { id: "k8s-sherlock", stars: 47, language: "Shell" },
+  { id: "agentdefense-bench", language: "Python" },
+  { id: "jarvis-cortex", language: "Python" },
+  { id: "microeks", language: "HCL" },
+  { id: "gemini-diagram-mcp", language: "TypeScript" },
+  { id: "openclaw", language: "Python" },
+  { id: "k8s-sherlock", language: "Shell" },
 ];
 
 export interface Post {
