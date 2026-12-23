@@ -39,14 +39,15 @@ test("Flagship 7 certifications match the coordinated spotlight set", () => {
   );
 });
 
-test("Active certifications include Palantir Certified Foundry Expert and all 12 are confirmed", () => {
-  assert.equal(ACTIVE_CERTIFICATIONS.length, 12);
-  const palantir = ACTIVE_CERTIFICATIONS.find(
-    (c) => c.id === "palantir-foundry-expert",
-  );
-  assert.ok(palantir, "Palantir Certified Foundry Expert must be active");
-  if (!palantir) return;
-  assert.equal(palantir.title, "Palantir Certified Foundry Expert");
+test("Palantir is absent from certifications, llms.txt, and site.js", () => {
+  assert.doesNotMatch(JSON.stringify({ CERTIFICATIONS, VENDOR_META }), /palantir/i);
+  for (const file of ["src/data/certifications.ts", "public/llms.txt", "src/scripts/site.js"]) {
+    assert.doesNotMatch(fs.readFileSync(path.join(process.cwd(), file), "utf8"), /palantir/i, file);
+  }
+});
+
+test("All 11 active certifications are confirmed with no invented dates or verify links", () => {
+  assert.equal(ACTIVE_CERTIFICATIONS.length, 11);
 
   for (const id of ["gcp-pmle", "claude-architect-pro", "aws-cloudops-assoc"]) {
     const cert = ACTIVE_CERTIFICATIONS.find((c) => c.id === id);
@@ -179,14 +180,14 @@ test("NVIDIA certification uses the exact certificate title and Associate level"
   );
 });
 
-test("Certification counts are 12 active / 7 flagship everywhere they are hardcoded", () => {
-  assert.equal(CERT_STATS.activeCount, 12);
+test("Certification counts are 11 active / 7 flagship / 6 vendors everywhere they are hardcoded", () => {
+  assert.equal(CERT_STATS.activeCount, 11);
   assert.equal(CERT_STATS.flagshipCount, 7);
-  assert.equal(CERT_STATS.vendorCount, 7);
+  assert.equal(CERT_STATS.vendorCount, 6);
 
   const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p), "utf8");
   const llmsTxt = read("public", "llms.txt");
-  assert.match(llmsTxt, /## Active Certifications \(12 Active · 7 Vendors\)/);
+  assert.match(llmsTxt, /## Active Certifications \(11 Active · 6 Vendors\)/);
   assert.match(llmsTxt, /### Flagship 7/);
   assert.match(
     llmsTxt,
@@ -201,13 +202,13 @@ test("Certification counts are 12 active / 7 flagship everywhere they are hardco
     /AWS Certified CloudOps Engineer – Associate \(confirmed\)/,
   );
   assert.doesNotMatch(llmsTxt, /verification pending/i);
-  assert.doesNotMatch(llmsTxt, /\b(9|10) Active\b|Flagship 6/);
+  assert.doesNotMatch(llmsTxt, /\b(9|10|12) Active\b|Flagship 6/);
 
   const siteJs = read("src", "scripts", "site.js");
-  assert.match(siteJs, /12 active certs across/);
-  assert.doesNotMatch(siteJs, /\b(9|10) active certs\b/);
+  assert.match(siteJs, /11 active certs across/);
+  assert.doesNotMatch(siteJs, /\b(9|10|12) active certs\b/);
 
-  assert.match(read("README.md"), /\b12 active credentials across 7\b/);
+  assert.match(read("README.md"), /\b11 active credentials across 6\b/);
 });
 
 test("Web app manifest matches site copy and theme, and its icons have their declared sizes", () => {

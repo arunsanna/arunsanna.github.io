@@ -12,7 +12,6 @@ export type CertVendorId =
   | "ai"
   | "cncf"
   | "nvidia"
-  | "palantir"
   | "archive";
 
 export type CertDomain = "cloud" | "ai" | "architecture" | "platform";
@@ -65,7 +64,6 @@ export const VENDOR_META: Record<
   ai: { label: "Anthropic", cssVar: "var(--vendor-ai)" },
   cncf: { label: "CNCF", cssVar: "var(--vendor-cncf)" },
   nvidia: { label: "NVIDIA", cssVar: "var(--vendor-nvidia)" },
-  palantir: { label: "Palantir", cssVar: "var(--vendor-palantir)" },
   archive: { label: "Early-Career Archive", cssVar: "var(--vendor-archive)" },
 };
 
@@ -168,19 +166,6 @@ export const CERTIFICATIONS: Certification[] = [
   },
 
   // --- Additional active credentials ---
-  {
-    id: "palantir-foundry-expert",
-    title: "Palantir Certified Foundry Expert",
-    shortTitle: "Foundry Expert",
-    provider: "Palantir",
-    vendor: "palantir",
-    level: "Expert",
-    icon: "palantir",
-    tier: "active",
-    domains: ["ai", "platform", "architecture"],
-    verificationStatus: "confirmed",
-    order: 8,
-  },
   {
     id: "aws-cloudops-assoc",
     title: "AWS Certified CloudOps Engineer – Associate",

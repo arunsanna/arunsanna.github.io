@@ -20,7 +20,6 @@ const pick = () => {
   if (normalized === 'grid') return 'grid';
   if (normalized === 'layers' || normalized === 'vendor') return 'layers';
   if (normalized === 'chevron') return 'chevron';
-  if (normalized.includes('palantir')) return 'palantir';
   if (normalized.includes('anthropic') || normalized.includes('claude')) return 'brain';
   if (normalized.includes('nvidia')) return 'server';
   if (normalized.includes('kubernetes') || normalized.includes('cncf')) return 'lab';
@@ -132,6 +131,5 @@ const size = (() => {
   {icon === 'grid' && <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>}
   {icon === 'layers' && <><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></>}
   {icon === 'chevron' && <><path d="m6 9 6 6 6-6"/></>}
-  {icon === 'palantir' && <><circle cx="12" cy="9" r="5"/><path d="M5 18l7 3 7-3"/></>}
   {icon === 'spark' && <><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 21l-2.4-7.6L3 11l6.6-2.4L12 2z"/></>}
 </svg>

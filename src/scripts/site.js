@@ -369,7 +369,7 @@
     render();
   });
 
-  // Support deep links from the Cmd+K palette (e.g. /about?vendor=palantir#certifications).
+  // Support deep links from the Cmd+K palette (e.g. /about?vendor=nvidia#certifications).
   const urlVendor = new URLSearchParams(window.location.search).get("vendor");
   if (urlVendor) {
     const matchBtn = vendorBtns.find((b) => b.dataset.certVendor === urlVendor);
@@ -548,7 +548,7 @@ const operatorUI = (function initOperatorUI() {
 
     if (lower === "certs") {
       appendEntry("creds list --active", [
-        { glyph: "✓", text: "12 active certs across Google Cloud, AWS, Azure, Anthropic, CNCF, NVIDIA, Palantir" },
+        { glyph: "✓", text: "11 active certs across Google Cloud, AWS, Azure, Anthropic, CNCF, NVIDIA" },
         { tone: "meta", text: "Visit /about#certifications or press Cmd+K to filter by vendor." },
       ]);
       return;
