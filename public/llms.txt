@@ -12,7 +12,7 @@
 ## Roles & Mission Impact
 
 - **AI Lead Architect — Department of Labor**: Transforming federal agency operations through policy-enforced agentic applications and secure AI platform engineering.
-- **Lead Security Engineer & AI Product Developer — CMS & FDA Programs**: Hybrid-cloud security architecture, DevSecOps modernization, and AI product development across federal healthcare and regulatory missions.
+- **Lead Security Engineer & AI Product Developer — CMS & FDA Programs**: Hybrid-cloud security architecture, DevSecOps modernization, and AI product development across federal healthcare and regulatory missions. Technical lead on the winning proposal for CMS's Hybrid Cloud Product Engineering & Operations contract, worth up to $43.9M over five years, selected from five offers.
 - **Lead Architect — U.S. Air Force Platform One (DoD)**: Core platform architect on DoD's flagship Kubernetes PaaS (PartyBus) supporting 400+ mission applications, 4-week cATO patterns, SECAF Project of the Year (2024), and Operation Allies Refuge platform operations (124,334 evacuations supported, zero security incidents).
 - **Security Researcher, Technical Writer & Private-Sector Advisor**: Publishes peer-reviewed AI and cloud security research, writes technical articles, builds open-source security tooling, and advises private-sector companies on cloud and AI architecture.
 

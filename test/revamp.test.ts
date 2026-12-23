@@ -370,6 +370,15 @@ test("Trade publications list title and publication only and stay out of POSTS",
   assert.ok(llmsTxt.includes(`## Trade Publications\n\n${list}\n## Honors & Awards\n`));
 });
 
+test("CMS contract credit appears exactly once in the Experience source and in llms.txt", () => {
+  const line =
+    "Technical lead on the winning proposal for CMS's Hybrid Cloud Product Engineering & Operations contract, worth up to $43.9M over five years, selected from five offers.";
+  for (const file of ["src/components/Experience.astro", "public/llms.txt"]) {
+    const source = fs.readFileSync(path.join(process.cwd(), file), "utf8");
+    assert.equal(source.split(line).length - 1, 1, file);
+  }
+});
+
 test("Roles-only scrub: zero legacy employer names or contract dollar figures across data and llms.txt", () => {
   const forbidden = /VivSoft|Precise Software|Hitachi Vantara|REAN Cloud|\$44M|\$15\.6M|arun\.sanna@outlook\.com/i;
   const serialized = JSON.stringify({
