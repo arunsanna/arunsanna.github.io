@@ -2,12 +2,12 @@
 
 > Status: **DRAFT for review** · Prepared 2026-06-03 · Owner: Arun
 > Purpose: full analysis of the current site, a UI grade, a target-state wireframe set, an
-> architecture decision, a content + EB-1A strategy, measurable success criteria, and a **phased
+> architecture decision, a content strategy, measurable success criteria, and a **phased
 > roadmap** to grow from a single-page portfolio into a full portfolio + blog + code hub on Forge/k3s.
 > Review and refine, then promote agreed items into AI Memory project `website`.
 
 **Reading order for review:** §0 TL;DR → §6 architecture decision (needs your call) → §10 phased
-roadmap (the plan) → §11 open questions. §1–5 are the supporting analysis; §7–9 are strategy.
+roadmap (the plan) → §11 open questions. §1–5 are the supporting analysis; §7 and §9 are strategy.
 
 ---
 
@@ -103,12 +103,11 @@ as a recognizable brand token (sharpen, don't discard).
 ## 3. Target State
 
 A fast, shareable, content-forward home for Arun as **Enterprise AI Architect / Forward Deployed
-Engineer** that serves four jobs:
+Engineer** that serves three jobs:
 
 1. **Convince frontier-AI hiring managers** he's a builder _and_ architect (work + code + writing).
-2. **Act as EB-1A evidence surface** (awards, talks, publications, judging, contributions — see §8).
-3. **Establish thought leadership** via a real blog (AI security, agents, platform eng, federal AI).
-4. **Be a credible artifact** — a platform/security engineer's site must itself be fast, accessible, polished.
+2. **Establish thought leadership** via a real blog (AI security, agents, platform eng, federal AI).
+3. **Be a credible artifact** — a platform/security engineer's site must itself be fast, accessible, polished.
 
 **Design north star:** sharp, fast, technical-editorial. Less particle-field, more "serious engineer who
 ships" (reference feel: Linear / Vercel / antfu.me — not glassmorphic-AI-template). Keep cyan as one
@@ -127,7 +126,7 @@ disciplined accent; lead with typography, whitespace, and real content over effe
 /blog             Writing       index, tags, RSS
 /blog/:slug       Article       markdown post, TOC, code blocks, share/OG image
 /about            About         full bio · experience timeline · education · certs · awards
-/speaking         Talks/Pubs    conference talks, papers, IEEE/ACM service, reviewing (EB-1A)
+/speaking         Talks/Pubs    conference talks, papers, IEEE/ACM service, reviewing
 /uses             Uses          tools/hardware/stack (optional)
 /now              Now           current focus (optional)
 /resume           Resume        link/embed the PDF
@@ -167,7 +166,7 @@ Primary nav: `Work · Writing · Projects · About` + a `Resume` button. Everyth
 │  │Agent │ │Micro │ │Gemini│ │ DocQ │                          │
 │  └──────┘ └──────┘ └──────┘ └──────┘                          │
 ├──────────────────────────────────────────────────────────────┤
-│  RECOGNITION   SECAF Project of the Year · Selected           │ EB-1A signal strip
+│  RECOGNITION   SECAF Project of the Year · Selected           │ Recognition strip
 │  into Platform One · IEEE · ACM reviewer · OWASP AIBOM        │
 ├──────────────────────────────────────────────────────────────┤
 │  Footer:  nav · social · RSS · © {year} · built with …        │
@@ -217,7 +216,7 @@ real <title> + meta desc + OG image per post
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### 5.5 About `/about` (EB-1A-dense)
+### 5.5 About `/about`
 
 ```
 Bio (sharp, 1st person) → Experience timeline → Education → Certifications (data-driven)
@@ -295,28 +294,6 @@ first-class TypeScript, which matches your "small components, low ceremony" pref
 
 ---
 
-## 8. EB-1A evidence map (site section → criterion)
-
-> Not legal advice — this maps how the site can **surface** evidence; your attorney owns the petition.
-> USCIS lists 8 criteria; a petition needs ≥3. The site can credibly surface ~6.
-
-| EB-1A criterion                                | Site surface                             | Evidence already in hand                                                                 |
-| ---------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Awards / prizes                                | Home recognition strip · `/about` awards | SECAF Project of the Year (2024); Employee of the Year (2017)                            |
-| Membership (requires outstanding achievement)  | `/about` memberships · `/speaking`       | IEEE; ACM; IASA Global Chief Architect Forum                                             |
-| Published material _about_ you (media)         | `/about` press/mentions strip            | _gap — collect press/podcasts/interviews_                                                |
-| Judging others' work                           | `/speaking`                              | ACM reviewer; paper review; competition judging                                          |
-| Original contributions of major significance   | `/work` · `/projects` · `/blog`          | Platform One contributions; Operation Allies Refuge; OSS (AgentDefense, AIBOM, MicroEKS) |
-| Authorship of scholarly articles               | `/speaking` (papers) · `/blog`           | Conference papers; thought-leadership posts                                              |
-| Leading / critical role for distinguished orgs | `/work`                                  | DoD Platform One; CMS; USAF; $44M/$15.6M programs                                        |
-| High remuneration                              | _not a public surface_                   | (private)                                                                                |
-
-**Implication for the build:** `/speaking` and the About recognition/press sections aren't "nice to have"
-— they're the EB-1A surface. Prioritized accordingly in Phase 3. The one visible **gap is "media about
-you"** — start collecting links now.
-
----
-
 ## 9. Success criteria (the bar — each phase has a Definition of Done)
 
 **Global targets (measured at relaunch and after each phase):**
@@ -372,11 +349,11 @@ _Smallest set that makes the site meaningfully better, correct, and shareable. G
 - **DoD:** `/blog` live with ≥ 3 posts + valid RSS; multi-page nav works; home shows work + writing + OSS;
   each page has unique title/meta.
 
-### Phase 3 — Depth, design & EB-1A · ~1–2 weeks
+### Phase 3 — Depth & design · ~1–2 weeks
 
 - P1 · M — Design tokens pass (spacing/type scale, single header pattern, disciplined accent).
 - P1 · M — Implement the sharper editorial direction (less cyber, more "ships real systems").
-- P1 · M — `/speaking` — talks, papers, IEEE/ACM service, reviewing (EB-1A surface, §8). _(WEBS-001 lineage)_
+- P1 · M — `/speaking` — talks, papers, IEEE/ACM service, reviewing. _(WEBS-001 lineage)_
 - P1 · M — Responsive + a11y sweep with **real device/viewport screenshots**; fix breakpoints. _(WEBS-001)_
 - P1 · S — Contrast audit (cyan-on-dark, glass) + non-color-only status cues; keyboard walkthrough.
 - P2 · S — Certifications → data-driven JSON; show "Key Highlights" by default (kill hover-only).
@@ -399,7 +376,7 @@ _Smallest set that makes the site meaningfully better, correct, and shareable. G
 | 0     | Decide & scaffold     | ½–1 day      | Stack chosen, CI building                |
 | 1     | **Relaunch MVP**      | ~1 week      | Live on Forge, SEO/a11y fixed, shareable |
 | 2     | Content backbone      | ~1–2 weeks   | Blog + multi-page IA live                |
-| 3     | Depth, design & EB-1A | ~1–2 weeks   | Polished, accessible, `/speaking`        |
+| 3     | Depth & design        | ~1–2 weeks   | Polished, accessible, `/speaking`        |
 | 4     | Growth & ops          | ongoing      | Live data, contact form, CI guards       |
 
 ---
@@ -408,10 +385,10 @@ _Smallest set that makes the site meaningfully better, correct, and shareable. G
 
 1. **Architecture (§6):** Option A (static-gen + thin API) — yes? Astro the right pick?
 2. **Tagline:** "Enterprise AI Architect & Forward Deployed Engineer" — confirm the canonical line?
-3. **Blog scope at launch:** technical only, or also research/EB-1A artifacts?
+3. **Blog scope at launch:** technical only, or also research artifacts?
 4. **Palette:** keep cyan as the single accent, or rebrand while we're in here?
 5. **"Cooking" track:** how much experimental work stays public vs. private?
-6. **EB-1A "media about you":** do you have press/podcast/interview links to seed that section (§8 gap)?
+6. **"Media about you":** do you have press/podcast/interview links to seed the `/about` press/mentions section (§5.5)?
 
 ---
 

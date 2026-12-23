@@ -186,7 +186,7 @@ export interface Recognition {
   year?: string;
 }
 
-// EB-1A signal strip — awards, selective membership, judging, contributions.
+// Recognition strip — awards, selective membership, judging, contributions.
 export const RECOGNITION: Recognition[] = [
   {
     label: "ACSAC 2026 Best Case Studies Presentation",
@@ -216,7 +216,7 @@ export const RECOGNITION: Recognition[] = [
   { label: "OWASP", detail: "AIBOM working-group contributor" },
 ];
 
-// Speaking / publications surface (EB-1A). Seeded; expand as engagements land.
+// Speaking / publications surface. Seeded; expand as engagements land.
 export interface Engagement {
   kind: "Talk" | "Paper" | "Service" | "Review";
   title: string;
