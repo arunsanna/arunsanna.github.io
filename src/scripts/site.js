@@ -548,7 +548,7 @@ const operatorUI = (function initOperatorUI() {
 
     if (lower === "certs") {
       appendEntry("creds list --active", [
-        { glyph: "✓", text: "10 active certs across Google Cloud, AWS, Azure, Anthropic, CNCF, NVIDIA, Palantir" },
+        { glyph: "✓", text: "12 active certs across Google Cloud, AWS, Azure, Anthropic, CNCF, NVIDIA, Palantir" },
         { tone: "meta", text: "Visit /about#certifications or press Cmd+K to filter by vendor." },
       ]);
       return;

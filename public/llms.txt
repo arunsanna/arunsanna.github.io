@@ -30,7 +30,7 @@
 - **IEEE Senior Member** — Elevated professional grade recognizing technical leadership and service.
 - **Operation Allies Refuge** (2021) — Platform operations supporting 124,334 evacuations with zero incidents.
 
-## Active Certifications (10 Active · 7 Vendors)
+## Active Certifications (12 Active · 7 Vendors)
 
 ### Flagship 7
 - Google Cloud Professional Cloud Architect (confirmed)
@@ -45,6 +45,8 @@
 - Palantir Certified Foundry Expert (confirmed)
 - AWS Certified CloudOps Engineer – Associate (confirmed)
 - Microsoft Certified: Azure Administrator Associate (confirmed)
+- Microsoft Certified: AI Agent Builder Associate (confirmed)
+- Microsoft Certified: Cloud and AI Security Engineer Associate (confirmed)
 
 ### Early-Career Archive
 - IBM WebSphere Developer, IBM Rational Application Developer (WebSphere V6.0), IBM DB2 Database Fundamentals, Microsoft Technology Specialist (MCTS).
@@ -52,6 +54,7 @@
 ## Memberships & Peer Service
 
 - IEEE Senior Member
+- IEEE Senior Member Panel Reviewer — IEEE Admission and Advancement Committee (Nov 2026)
 - IASA Global — Chief Architect Forum
 - IREX CSP 2027 Selection Committee (evaluations completed Dec 13, 2026)
 - BIG Innovation Awards Judge (evaluations completed Dec 14, 2026)

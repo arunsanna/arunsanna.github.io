@@ -16,7 +16,7 @@ import {
 } from "../src/data/certifications.ts";
 import { PUBLICATIONS, RESEARCH_PROFILES } from "../src/data/publications.ts";
 import { SITE } from "../src/data/site.ts";
-import { AWARDS, MARQUEE, RECOGNITION } from "../src/data/content.ts";
+import { AWARDS, ENGAGEMENTS, MARQUEE, RECOGNITION } from "../src/data/content.ts";
 
 // Only dates Arun has explicitly confirmed may be published (#28 / #33 / #37).
 const CONFIRMED_ISSUED_DATES: Record<string, string> = {
@@ -39,8 +39,8 @@ test("Flagship 7 certifications match the coordinated spotlight set", () => {
   );
 });
 
-test("Active certifications include Palantir Certified Foundry Expert and all 10 are confirmed", () => {
-  assert.equal(ACTIVE_CERTIFICATIONS.length, 10);
+test("Active certifications include Palantir Certified Foundry Expert and all 12 are confirmed", () => {
+  assert.equal(ACTIVE_CERTIFICATIONS.length, 12);
   const palantir = ACTIVE_CERTIFICATIONS.find(
     (c) => c.id === "palantir-foundry-expert",
   );
@@ -111,14 +111,69 @@ test("PMLE is found by AI domain filter, Google Cloud vendor filter, and search"
   }
 });
 
-test("Certification counts are 10 active / 7 flagship everywhere they are hardcoded", () => {
-  assert.equal(CERT_STATS.activeCount, 10);
+test("Microsoft AI Agent Builder and Cloud and AI Security Engineer are active associates after Azure Administrator", () => {
+  const added = ACTIVE_CERTIFICATIONS.slice(-3);
+  assert.deepEqual(
+    added.map((c) => [c.id, c.title, c.domains, c.order]),
+    [
+      ["azure-admin-assoc", "Microsoft Certified: Azure Administrator Associate", ["cloud", "platform"], 10],
+      ["azure-ai-agent-builder-assoc", "Microsoft Certified: AI Agent Builder Associate", ["ai"], 11],
+      [
+        "azure-cloud-ai-security-assoc",
+        "Microsoft Certified: Cloud and AI Security Engineer Associate",
+        ["cloud", "ai"],
+        12,
+      ],
+    ],
+  );
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  for (const cert of added.slice(1)) {
+    assert.equal(cert.provider, "Microsoft");
+    assert.equal(cert.vendor, "azure");
+    assert.equal(cert.tier, "active");
+    assert.equal(cert.level, "Associate");
+    assert.ok(llmsTxt.includes(`- ${cert.title} (confirmed)\n`));
+  }
+  assert.equal(ACTIVE_VENDORS.find((v) => v.id === "azure")?.count, 4);
+});
+
+test("IEEE Senior Member panel review is listed in memberships, engagements, and llms.txt", () => {
+  const index = MEMBERSHIPS_AND_SERVICE.findIndex((m) => m.id === "ieee-senior-member-panel");
+  assert.equal(MEMBERSHIPS_AND_SERVICE[index - 1]?.id, "ieee-senior-member");
+  const panel = MEMBERSHIPS_AND_SERVICE[index];
+  assert.equal(panel.title, "IEEE Senior Member Panel Reviewer");
+  assert.equal(panel.organization, "IEEE Admission and Advancement Committee");
+  assert.equal(panel.category, "Peer Review");
+  assert.equal(panel.status, "Completed Nov 2026");
+
+  const senior = ENGAGEMENTS.findIndex(
+    (e) => e.title === "IEEE Senior Member & volunteer leadership",
+  );
+  assert.equal(ENGAGEMENTS[senior]?.year, "2026–");
+  assert.deepEqual(ENGAGEMENTS[senior - 1], {
+    kind: "Review",
+    title: "Senior Member elevation panel reviewer",
+    venue: "IEEE Admission and Advancement Committee",
+    year: "Nov 2026",
+  });
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  assert.ok(
+    llmsTxt.includes(
+      "- IEEE Senior Member\n- IEEE Senior Member Panel Reviewer — IEEE Admission and Advancement Committee (Nov 2026)\n",
+    ),
+  );
+});
+
+test("Certification counts are 12 active / 7 flagship everywhere they are hardcoded", () => {
+  assert.equal(CERT_STATS.activeCount, 12);
   assert.equal(CERT_STATS.flagshipCount, 7);
   assert.equal(CERT_STATS.vendorCount, 7);
 
   const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p), "utf8");
   const llmsTxt = read("public", "llms.txt");
-  assert.match(llmsTxt, /## Active Certifications \(10 Active · 7 Vendors\)/);
+  assert.match(llmsTxt, /## Active Certifications \(12 Active · 7 Vendors\)/);
   assert.match(llmsTxt, /### Flagship 7/);
   assert.match(
     llmsTxt,
@@ -133,11 +188,13 @@ test("Certification counts are 10 active / 7 flagship everywhere they are hardco
     /AWS Certified CloudOps Engineer – Associate \(confirmed\)/,
   );
   assert.doesNotMatch(llmsTxt, /verification pending/i);
-  assert.doesNotMatch(llmsTxt, /\b9 Active\b|Flagship 6/);
+  assert.doesNotMatch(llmsTxt, /\b(9|10) Active\b|Flagship 6/);
 
   const siteJs = read("src", "scripts", "site.js");
-  assert.match(siteJs, /10 active certs across/);
-  assert.doesNotMatch(siteJs, /\b9 active certs\b/);
+  assert.match(siteJs, /12 active certs across/);
+  assert.doesNotMatch(siteJs, /\b(9|10) active certs\b/);
+
+  assert.match(read("README.md"), /\b12 active credentials across 7\b/);
 });
 
 test("Web app manifest matches site copy and theme, and its icons have their declared sizes", () => {

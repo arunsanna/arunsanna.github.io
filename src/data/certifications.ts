@@ -207,6 +207,32 @@ export const CERTIFICATIONS: Certification[] = [
     verificationStatus: "confirmed",
     order: 10,
   },
+  {
+    id: "azure-ai-agent-builder-assoc",
+    title: "Microsoft Certified: AI Agent Builder Associate",
+    shortTitle: "AI Agent Builder",
+    provider: "Microsoft",
+    vendor: "azure",
+    level: "Associate",
+    icon: "microsoft",
+    tier: "active",
+    domains: ["ai"],
+    verificationStatus: "confirmed",
+    order: 11,
+  },
+  {
+    id: "azure-cloud-ai-security-assoc",
+    title: "Microsoft Certified: Cloud and AI Security Engineer Associate",
+    shortTitle: "Cloud and AI Security Engineer",
+    provider: "Microsoft",
+    vendor: "azure",
+    level: "Associate",
+    icon: "microsoft",
+    tier: "active",
+    domains: ["cloud", "ai"],
+    verificationStatus: "confirmed",
+    order: 12,
+  },
 
   // --- Early-career archive (intentionally no "verified" badge) ---
   {
@@ -308,6 +334,16 @@ export const MEMBERSHIPS_AND_SERVICE: MembershipService[] = [
       "Elevated grade recognizing significant technical performance, architectural leadership, and professional service.",
     status: "Senior Member",
     icon: "award",
+  },
+  {
+    id: "ieee-senior-member-panel",
+    title: "IEEE Senior Member Panel Reviewer",
+    organization: "IEEE Admission and Advancement Committee",
+    category: "Peer Review",
+    detail:
+      "Panel reviewer for IEEE Senior Member elevation applications (Nov 2026).",
+    status: "Completed Nov 2026",
+    icon: "file",
   },
   {
     id: "iasa-chief-architect",

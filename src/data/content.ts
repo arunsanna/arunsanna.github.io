@@ -236,10 +236,16 @@ export const ENGAGEMENTS: Engagement[] = [
     year: "2026–",
   },
   {
+    kind: "Review",
+    title: "Senior Member elevation panel reviewer",
+    venue: "IEEE Admission and Advancement Committee",
+    year: "Nov 2026",
+  },
+  {
     kind: "Service",
     title: "IEEE Senior Member & volunteer leadership",
     venue: "IEEE",
-    year: "2025–",
+    year: "2026–",
   },
   {
     kind: "Review",
