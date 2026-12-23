@@ -79,4 +79,16 @@ const show = trail.length > 1;
     color: var(--text-faint);
     opacity: 0.5;
   }
+  /* Phones: flow as running text so a long leaf wraps in full instead of being
+     cut off and leaving its separator alone at the end of the row above. */
+  @media (max-width: 600px) {
+    .crumbs__list,
+    .crumbs__item,
+    .crumbs__current {
+      display: inline;
+    }
+    .crumbs__current {
+      white-space: normal;
+    }
+  }
 </style>

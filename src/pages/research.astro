@@ -447,5 +447,24 @@ const statusLabel = (s: string): string => {
     .rsh__artifact {
       flex-wrap: wrap;
     }
+    /* A long track pill takes the next row instead of pushing the year there */
+    .pub__track {
+      order: 1;
+    }
+    .pub__award {
+      text-wrap: balance;
+    }
+    .pub__cite {
+      min-height: 2.5rem;
+    }
+    /* Rows fill the width, so a wrapped button is never left short on its own */
+    .pub-profiles,
+    .pub__actions {
+      width: 100%;
+    }
+    .pub-profiles .btn,
+    .pub__actions .btn {
+      flex: 1 1 auto;
+    }
   }
 </style>
