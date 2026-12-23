@@ -105,7 +105,9 @@
         }
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    // Threshold 0: a section taller than the screen can never show a set
+    // fraction of itself, so any higher value could leave it hidden for good.
+    { rootMargin: "0px 0px -8% 0px", threshold: 0 },
   );
   els.forEach((el) => obs.observe(el));
 })();
