@@ -249,4 +249,30 @@ const dossier = [
       grid-template-columns: repeat(2, 1fr);
     }
   }
+  @media (max-width: 600px) {
+    /* Details drop below the portrait once they no longer fit beside it */
+    .about__id {
+      flex-wrap: wrap;
+    }
+    .about__id-meta {
+      flex-basis: 10rem;
+    }
+    .about__id-photo img {
+      object-position: top;
+    }
+    .about__id-contact li {
+      flex-wrap: nowrap;
+      align-items: flex-start;
+    }
+    .about__id-contact svg {
+      margin-top: 0.22rem;
+    }
+    /* Values share a baseline even when one label takes two lines */
+    .about__metric {
+      justify-content: space-between;
+    }
+    .about__metric dt {
+      align-items: flex-start;
+    }
+  }
 </style>

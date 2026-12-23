@@ -1102,5 +1102,15 @@ const statusMeta = (cert: Certification) => {
     .certs__archive-right span {
       display: none;
     }
+    .certs__vpill {
+      min-height: 2.5rem;
+    }
+    /* The icon is rendered by a child component, so scoped rules miss it */
+    .certs__search :global(svg) {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-faint);
+      pointer-events: none;
+    }
   }
 </style>

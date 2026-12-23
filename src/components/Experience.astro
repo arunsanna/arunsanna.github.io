@@ -330,7 +330,27 @@ const education = [
 
   @media (max-width: 860px) {
     .xp__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .xp__log-bar {
+      font-size: 0.7rem;
+      text-wrap: balance;
+    }
+    /* Title takes the full row; the tag sits below it on the same text edge */
+    .xp__deploy-head {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .xp__deploy-status {
+      margin-top: 0.33rem;
+    }
+    .xp__company {
+      flex-basis: calc(100% - 1.15rem);
+    }
+    .xp__deploy-tag {
+      margin-left: 1.15rem;
     }
   }
 </style>
