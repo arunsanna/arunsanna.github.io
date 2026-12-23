@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { ENGAGEMENTS, RECOGNITION } from '../data/content';
+import { ENGAGEMENTS, RECOGNITION, TALKS } from '../data/content';
 ---
 
 <Base
@@ -18,7 +18,23 @@ import { ENGAGEMENTS, RECOGNITION } from '../data/content';
 
   <section class="section" style="padding-top: 0">
     <div class="container">
-      <h2 class="block-h">Service &amp; review</h2>
+      <h2 class="block-h">Conference Talks</h2>
+      <ul class="eng-list">
+        {
+          TALKS.map((e) => (
+            <li class="eng">
+              <span class="eng__kind mono">{e.kind}</span>
+              <div class="eng__body">
+                <h3 class="eng__title">{e.title}</h3>
+                <p class="eng__venue">{e.venue}</p>
+              </div>
+              <span class="eng__year mono">{e.year}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="block-h" style="margin-top: 3.5rem">Service &amp; review</h2>
       <ul class="eng-list">
         {
           ENGAGEMENTS.map((e) => (

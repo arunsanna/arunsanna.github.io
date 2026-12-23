@@ -16,7 +16,15 @@ import {
 } from "../src/data/certifications.ts";
 import { PUBLICATIONS, RESEARCH_PROFILES } from "../src/data/publications.ts";
 import { SITE } from "../src/data/site.ts";
-import { AWARDS, ENGAGEMENTS, MARQUEE, RECOGNITION } from "../src/data/content.ts";
+import {
+  AWARDS,
+  ENGAGEMENTS,
+  MARQUEE,
+  POSTS,
+  RECOGNITION,
+  TALKS,
+  TRADE_PUBLICATIONS,
+} from "../src/data/content.ts";
 
 // Only dates Arun has explicitly confirmed may be published (#28 / #33 / #37).
 const CONFIRMED_ISSUED_DATES: Record<string, string> = {
@@ -304,6 +312,62 @@ test("Platform One Selection award uses the approved wording", () => {
     award?.significance,
     "Selected into the merit-based Platform One engineering team.",
   );
+});
+
+test("Conference talks match the approved titles, venues, and order in data and llms.txt", () => {
+  assert.deepEqual(TALKS, [
+    {
+      kind: "Talk",
+      title: "Infrastructure-Layer Attack Surface Reduction for MCP-Based AI Agents",
+      venue: "InnoAI 2026 (Thailand) — Speaker and session chair",
+      year: "2026",
+    },
+    {
+      kind: "Talk",
+      title: "AI-Powered FDA Inspection Data Extraction",
+      venue: "13th Annual FDA Scientific Computing Days 2026",
+      year: "2026",
+    },
+    {
+      kind: "Talk",
+      title: "DevSecOps for Mission-Critical Systems",
+      venue: "AFCEA Alamo ACE 2023",
+      year: "2023",
+    },
+  ]);
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  const list = TALKS.map((t) => `- **${t.title}** — ${t.venue}\n`).join("");
+  assert.ok(llmsTxt.includes(`## Conference Talks\n\n${list}\n## Trade Publications\n`));
+});
+
+test("Trade publications list title and publication only and stay out of POSTS", () => {
+  // Exact match also blocks unconfirmed dates and links.
+  assert.deepEqual(TRADE_PUBLICATIONS, [
+    {
+      title: "Context Engineering: The Next Frontier in AI-Driven DevOps",
+      publication: "DevOps.com",
+    },
+    {
+      title: "The Orchestration Layer: Why Your AI Agent Needs a Nervous System",
+      publication: "Techstrong.ai",
+    },
+    {
+      title: "Cross-LLM Security for AI Agent Supply Chains",
+      publication: "DevOps.com",
+    },
+    {
+      title: "AWS Sage: Secure MCP Server for AI Agents",
+      publication: "DevOps.com",
+    },
+  ]);
+  for (const item of TRADE_PUBLICATIONS) {
+    assert.ok(!POSTS.some((p) => p.title === item.title), `${item.title} must not be a post`);
+  }
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  const list = TRADE_PUBLICATIONS.map((t) => `- **${t.title}** — ${t.publication}\n`).join("");
+  assert.ok(llmsTxt.includes(`## Trade Publications\n\n${list}\n## Honors & Awards\n`));
 });
 
 test("Roles-only scrub: zero legacy employer names or contract dollar figures across data and llms.txt", () => {

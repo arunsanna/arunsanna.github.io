@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
-import { POSTS } from '../../data/content';
+import { POSTS, TRADE_PUBLICATIONS } from '../../data/content';
 
 const fmt = (d: string) =>
   new Date(d + 'T00:00:00').toLocaleDateString('en-US', {
@@ -50,11 +50,29 @@ const fmt = (d: string) =>
           ))
         }
       </ul>
+
+      <h2 class="block-h" style="margin-top: 3.5rem">Trade Publications</h2>
+      <ul class="post-list">
+        {
+          TRADE_PUBLICATIONS.map((item) => (
+            <li>
+              <div class="post">
+                <span class="post__date mono">{item.publication}</span>
+                <h3 class="post__title">{item.title}</h3>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
+  .block-h {
+    font-size: var(--step-2);
+    margin-bottom: 1.5rem;
+  }
   .post-list {
     display: flex;
     flex-direction: column;
@@ -71,7 +89,7 @@ const fmt = (d: string) =>
   .post-list li:last-child .post {
     border-bottom: 1px solid var(--border);
   }
-  .post:hover {
+  a.post:hover {
     background: linear-gradient(90deg, var(--accent-ghost), transparent 40%);
   }
   .post__date {
@@ -83,7 +101,7 @@ const fmt = (d: string) =>
     font-size: var(--step-1);
     transition: color var(--transition);
   }
-  .post:hover .post__title {
+  a.post:hover .post__title {
     color: var(--accent-strong);
   }
   .post__summary {

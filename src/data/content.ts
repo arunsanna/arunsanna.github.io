@@ -154,6 +154,32 @@ export const POSTS: Post[] = [
   },
 ];
 
+// Articles published by trade outlets. Title and publication only: add dates or
+// links only when confirmed. Kept out of POSTS, which generates /writing/ routes.
+export interface TradePublication {
+  title: string;
+  publication: string;
+}
+
+export const TRADE_PUBLICATIONS: TradePublication[] = [
+  {
+    title: "Context Engineering: The Next Frontier in AI-Driven DevOps",
+    publication: "DevOps.com",
+  },
+  {
+    title: "The Orchestration Layer: Why Your AI Agent Needs a Nervous System",
+    publication: "Techstrong.ai",
+  },
+  {
+    title: "Cross-LLM Security for AI Agent Supply Chains",
+    publication: "DevOps.com",
+  },
+  {
+    title: "AWS Sage: Secure MCP Server for AI Agents",
+    publication: "DevOps.com",
+  },
+];
+
 export interface Recognition {
   label: string;
   detail: string;
@@ -197,6 +223,27 @@ export interface Engagement {
   venue: string;
   year: string;
 }
+
+export const TALKS: Engagement[] = [
+  {
+    kind: "Talk",
+    title: "Infrastructure-Layer Attack Surface Reduction for MCP-Based AI Agents",
+    venue: "InnoAI 2026 (Thailand) — Speaker and session chair",
+    year: "2026",
+  },
+  {
+    kind: "Talk",
+    title: "AI-Powered FDA Inspection Data Extraction",
+    venue: "13th Annual FDA Scientific Computing Days 2026",
+    year: "2026",
+  },
+  {
+    kind: "Talk",
+    title: "DevSecOps for Mission-Critical Systems",
+    venue: "AFCEA Alamo ACE 2023",
+    year: "2023",
+  },
+];
 
 export const ENGAGEMENTS: Engagement[] = [
   {
