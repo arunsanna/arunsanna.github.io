@@ -7,8 +7,8 @@ const items = [...MARQUEE, ...MARQUEE];
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
     {
-      items.map((it) => (
-        <span class="marquee__item">
+      items.map((it, i) => (
+        <span class:list={['marquee__item', i >= MARQUEE.length && 'marquee__item--repeat']}>
           {it}
           <i class="marquee__sep">/</i>
         </span>
@@ -61,6 +61,31 @@ const items = [...MARQUEE, ...MARQUEE];
       width: auto;
       justify-content: center;
       gap: 0.5rem;
+    }
+  }
+  /* Static on phones: one left-aligned pass of the list. Separators sit before
+     each item so the track clips the ones that would start a row. */
+  @media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+    .marquee {
+      padding-inline: var(--gutter);
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .marquee__track {
+      justify-content: flex-start;
+      gap: 0.35rem 2rem;
+      overflow: hidden;
+    }
+    .marquee__item {
+      position: relative;
+      padding-inline: 0;
+    }
+    .marquee__item--repeat {
+      display: none;
+    }
+    .marquee__sep {
+      position: absolute;
+      left: -1.3rem;
     }
   }
 </style>

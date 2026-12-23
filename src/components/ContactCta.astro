@@ -65,4 +65,17 @@ import Icon from './Icon.astro';
     gap: 0.8rem;
     margin-top: 2rem;
   }
+  @media (max-width: 600px) {
+    /* Every row fills the card, so no button is left alone at its own width */
+    .cta__actions {
+      gap: 0.6rem;
+    }
+    .cta__actions .btn {
+      flex: 1 1 auto;
+      padding-inline: 1rem;
+    }
+    .cta__actions .btn--primary {
+      flex-basis: 100%;
+    }
+  }
 </style>

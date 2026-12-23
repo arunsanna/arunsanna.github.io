@@ -579,10 +579,94 @@ const feed = [
       display: none;
     }
   }
+  @media (max-width: 360px) {
+    /* Label on its own row leaves the four chips as two even pairs */
+    .term__presets-label {
+      flex-basis: 100%;
+      padding-top: 0.5rem;
+    }
+  }
   @media (max-width: 600px) {
+    .hero__award {
+      flex-wrap: nowrap;
+      padding: 0.5rem 0.78rem 0.5rem 0.5rem;
+      border-radius: var(--radius);
+      line-height: 1.35;
+    }
+    .hero__award-badge {
+      flex: none;
+    }
+    .hero__cta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero__cta .btn--primary,
+    .hero__social {
+      grid-column: 1 / -1;
+    }
+    .hero__social {
+      margin-top: 0.4rem;
+    }
     .hero__stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
+    }
+
+    /* Title gets its own row under the window controls */
+    .term__bar {
+      flex-wrap: wrap;
+    }
+    .term__title {
+      order: 1;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+    .term__log {
+      max-height: 22rem;
+    }
+    .term__form {
+      padding-block: 0;
+    }
+    .term__input {
+      min-height: 2.5rem;
+    }
+    /* 40px touch target, with the visible pill drawn at its original size */
+    .term__presets {
+      row-gap: 0;
+      padding-block: 0;
+    }
+    .term__chip,
+    .term__chip:hover,
+    .term__reset,
+    .term__reset:hover {
+      position: relative;
+      z-index: 0;
+      min-height: 2.5rem;
+      border-color: transparent;
+      background: none;
+    }
+    .term__chip::before,
+    .term__reset::before {
+      content: '';
+      position: absolute;
+      inset: 0.5rem 0;
+      z-index: -1;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+    }
+    .term__chip::before {
+      background: var(--surface);
+    }
+    .term__chip:hover::before,
+    .term__reset:hover::before {
+      border-color: currentColor;
+    }
+    .term__reset {
+      margin-block: -0.6rem;
+    }
+    /* Clips the separator of any item that starts a wrapped row */
+    .term__foot ul {
+      overflow: hidden;
     }
   }
 </style>
