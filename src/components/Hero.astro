@@ -624,6 +624,18 @@ const feed = [
     .term__log {
       max-height: 22rem;
     }
+    /* Long unbroken tokens (URLs, BibTeX keys) wrap instead of being hidden.
+       Plain wrapping: the global `pretty` lets them overrun beside the float. */
+    .term__log :global(.term__cmd),
+    .term__log :global(.term__out) {
+      overflow-wrap: anywhere;
+      text-wrap: wrap;
+    }
+    /* Floated so a long token wraps beside the check, not onto the row below */
+    .term__log :global(.term__check) {
+      float: left;
+      margin-right: 1ch;
+    }
     .term__form {
       padding-block: 0;
     }
@@ -660,6 +672,16 @@ const feed = [
     .term__chip:hover::before,
     .term__reset:hover::before {
       border-color: currentColor;
+    }
+    /* Focus ring follows the visible pill, not the taller touch area */
+    .term__chip:focus-visible,
+    .term__reset:focus-visible {
+      outline: none;
+    }
+    .term__chip:focus-visible::before,
+    .term__reset:focus-visible::before {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 3px;
     }
     .term__reset {
       margin-block: -0.6rem;
