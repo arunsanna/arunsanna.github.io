@@ -39,7 +39,7 @@
 - Microsoft Certified: Azure Solutions Architect Expert (confirmed)
 - Claude Certified Architect – Professional — Anthropic (confirmed)
 - Certified Kubernetes Administrator (CKA) — CNCF (confirmed)
-- NVIDIA Certified AI Infrastructure & Operations (confirmed)
+- NVIDIA-Certified Associate: AI Infrastructure and Operations (confirmed)
 
 ### Additional Active
 - Palantir Certified Foundry Expert (confirmed)

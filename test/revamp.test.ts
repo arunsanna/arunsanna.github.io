@@ -166,6 +166,19 @@ test("IEEE Senior Member panel review is listed in memberships, engagements, and
   );
 });
 
+test("NVIDIA certification uses the exact certificate title and Associate level", () => {
+  const nvidia = FLAGSHIP_CERTIFICATIONS.find((c) => c.id === "nvidia-ai-infra");
+  assert.equal(nvidia?.title, "NVIDIA-Certified Associate: AI Infrastructure and Operations");
+  assert.equal(nvidia?.shortTitle, "AI Infrastructure and Operations");
+  assert.equal(nvidia?.level, "Associate");
+  assert.equal(nvidia?.order, 7);
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  assert.ok(
+    llmsTxt.includes("- NVIDIA-Certified Associate: AI Infrastructure and Operations (confirmed)\n"),
+  );
+});
+
 test("Certification counts are 12 active / 7 flagship everywhere they are hardcoded", () => {
   assert.equal(CERT_STATS.activeCount, 12);
   assert.equal(CERT_STATS.flagshipCount, 7);
