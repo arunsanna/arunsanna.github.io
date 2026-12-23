@@ -230,6 +230,12 @@ export const ENGAGEMENTS: Engagement[] = [
     year: "2026–2027",
   },
   {
+    kind: "Review",
+    title: "Reviewer (confirmed Dec 22, 2026)",
+    venue: "ACM Transactions on AI Security and Privacy (TAISAP)",
+    year: "2026–",
+  },
+  {
     kind: "Service",
     title: "IEEE Senior Member & volunteer leadership",
     venue: "IEEE",

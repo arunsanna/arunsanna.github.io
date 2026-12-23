@@ -181,6 +181,14 @@ test("WWW 2027 peer service uses reviewer wording without claiming completed rev
   assert.doesNotMatch(www.detail, /completed/i);
 });
 
+test("ACM TAISAP peer service uses reviewer wording without claiming completed reviews", () => {
+  const taisap = MEMBERSHIPS_AND_SERVICE.find((m) => m.id === "acm-taisap-reviewer");
+  assert.ok(taisap);
+  if (!taisap) return;
+  assert.match(taisap.detail, /Reviewer/i);
+  assert.doesNotMatch(taisap.detail, /completed/i);
+});
+
 test("Published papers preserve exact 3-paper order and sole-author AgentMesh award", () => {
   assert.equal(PUBLICATIONS.length, 3);
   assert.equal(

@@ -350,6 +350,16 @@ export const MEMBERSHIPS_AND_SERVICE: MembershipService[] = [
     icon: "file",
   },
   {
+    id: "acm-taisap-reviewer",
+    title: "ACM TAISAP Reviewer",
+    organization: "ACM Transactions on AI Security and Privacy",
+    category: "Peer Review",
+    detail:
+      "Reviewer for ACM Transactions on AI Security and Privacy (confirmed Dec 22, 2026).",
+    status: "Reviewer",
+    icon: "file",
+  },
+  {
     id: "acm-certified-reviewer",
     title: "ACM Certified Reviewer",
     organization: "ACM",
