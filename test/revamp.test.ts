@@ -297,6 +297,14 @@ test("Awards lead with ACSAC 2026 and include ACT-IAC 2026", () => {
   assert.ok(AWARDS.some((a) => /ACT-IAC/i.test(a.title)));
 });
 
+test("Platform One Selection award uses the approved wording", () => {
+  const award = AWARDS.find((a) => a.title === "Platform One Selection");
+  assert.equal(
+    award?.significance,
+    "Selected into the merit-based Platform One engineering team.",
+  );
+});
+
 test("Roles-only scrub: zero legacy employer names or contract dollar figures across data and llms.txt", () => {
   const forbidden = /VivSoft|Precise Software|Hitachi Vantara|REAN Cloud|\$44M|\$15\.6M|arun\.sanna@outlook\.com/i;
   const serialized = JSON.stringify({

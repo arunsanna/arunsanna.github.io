@@ -414,7 +414,7 @@ export const AWARDS: Award[] = [
     org: "USAF / DoD",
     year: "2021",
     significance:
-      "The only non-US citizen selected into the merit-based Platform One engineering team.",
+      "Selected into the merit-based Platform One engineering team.",
     icon: "fas fa-flag-usa",
   },
   {

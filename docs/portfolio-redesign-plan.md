@@ -58,7 +58,7 @@ Dark glassmorphic, cyan accent (`hsl(188 95% 55%)`), JetBrains Mono for code/log
 - **Projects module** (`js/projects.js`): role=tablist, full keyboard nav, `aria-selected`,
   XSS-escaped templating, `/api/projects` → JSON fallback, empty states, filter chips. Best code here.
 - **Professional narrative**: specific and quantified (400+ apps, 20K+ containers, $44M/$15.6M
-  contracts, SECAF Project of the Year, "only non-US citizen selected into Platform One").
+  contracts, SECAF Project of the Year, "selected into Platform One").
 - **Content/data separation** for projects (JSON-driven). **Security headers** in `server.mjs`.
 - Coherent (if generic) dark visual system.
 
@@ -167,8 +167,8 @@ Primary nav: `Work · Writing · Projects · About` + a `Resume` button. Everyth
 │  │Agent │ │Micro │ │Gemini│ │ DocQ │                          │
 │  └──────┘ └──────┘ └──────┘ └──────┘                          │
 ├──────────────────────────────────────────────────────────────┤
-│  RECOGNITION   SECAF Project of the Year · Only non-US        │ EB-1A signal strip
-│  citizen in Platform One · IEEE · ACM reviewer · OWASP AIBOM  │
+│  RECOGNITION   SECAF Project of the Year · Selected           │ EB-1A signal strip
+│  into Platform One · IEEE · ACM reviewer · OWASP AIBOM        │
 ├──────────────────────────────────────────────────────────────┤
 │  Footer:  nav · social · RSS · © {year} · built with …        │
 └──────────────────────────────────────────────────────────────┘
