@@ -10,6 +10,7 @@ const files = Object.fromEntries(await Promise.all(
 ));
 const all = Object.values(files).join("\n");
 const { PUBLICATIONS } = await import(new URL("src/data/publications.ts", root));
+const { ACTIVE_CERTIFICATIONS } = await import(new URL("src/data/certifications.ts", root));
 const problems = [];
 const need = (ok, message) => { if (!ok) problems.push(message); };
 
@@ -25,9 +26,10 @@ for (const project of PROJECTS) {
   for (const [number] of words.matchAll(/\d[\d,.]*\d|\d/g)) need(all.includes(number), `${project.id}: number ${number} is not in the data files`);
 }
 need(STATS.find((s) => s.label.includes("papers")).value === String(PUBLICATIONS.length), "paper count differs from publications.ts");
+need(STATS.find((s) => s.label.includes("cert")).value === String(ACTIVE_CERTIFICATIONS.length), `certification count is ${ACTIVE_CERTIFICATIONS.length} in certifications.ts`);
 for (const s of STATS.filter((x) => !/papers|cert/.test(x.label))) need(all.includes(s.value), `stat ${s.value} is not in the data files`);
 need(PAPERS.length === PUBLICATIONS.length, "paper list is incomplete");
-for (const r of RECOGNITION) need(all.includes(r.title.split(",")[0].replace("ACT-IAC Hackathon", "ACT-IAC Hackathon")), `recognition "${r.title}" is not in the data files`);
+for (const r of RECOGNITION) need(all.includes(r.title.split(",")[0]), `recognition "${r.title}" is not in the data files`);
 for (const l of LINKS.profiles) need(all.includes(l.href), `link ${l.href} is not in the data files`);
 need(all.includes(EMAIL), "email differs");
 
