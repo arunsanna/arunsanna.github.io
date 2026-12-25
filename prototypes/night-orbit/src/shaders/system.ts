@@ -203,7 +203,7 @@ void main(){
   float back = fract(uHead - vTurn);
   float trail = exp(-back * 7.);
   float soft = smoothstep(1., .35, abs(vSide));
-  vec3 base = mix(vec3(.76, .78, .84), vec3(1., .77, .42), max(uHot, trail * .8));
+  vec3 base = mix(vec3(.76, .78, .84), vec3(1., .97, .92), max(uHot, trail * .8));
   float a = mix(.20, .55, uHot) + trail * .75;
   // The line stops short of its planet, so it never crosses the surface.
   a *= smoothstep(uClear, uClear * 1.35, distance(vAt, uBody));

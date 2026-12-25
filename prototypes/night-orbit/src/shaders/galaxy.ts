@@ -123,18 +123,22 @@ void main(){
   D = sqrt(D); t0 = max(t0, (-B - D) / A); t1 = min(t1, (-B + D) / A);
   if (t1 <= t0) { gl_FragColor = vec4(0., 0., 0., 1.); return; }
 
-  float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy + uSeed, vec2(.06711056, .00583715))));
+  float jitter = hash12(gl_FragCoord.xy + uSeed); // plain noise: an ordered pattern shows as weave edge-on
   vec3 L = vec3(0.), T = vec3(1.);
   // Samples crowd round the point where the ray crosses the thin dust layer.
   float mid = clamp(-ro.y * iy, t0, t1), before = mid - t0, after = t1 - mid;
   float share = pow(before, .4) / (pow(before, .4) + pow(after, .4) + 1e-6);
-  float inside = t0 < .01 ? 1. : 0., prev = t0;
-  for (float i = 0.; i < uSteps; i++) {
-    float s = (i + 1.) / uSteps, v = s < share ? (share - s) / share : (s - share) / (1. - share);
-    float edge = s < share ? mid - pow(v, 2.5) * before : mid + pow(v, 2.5) * after;
+  // Rays that graze the disc stay in it for longer, so their samples spread out.
+  float crowd = mix(1.35, 2.5, smoothstep(.06, .42, abs(rd.y)));
+  float graze = 1. - smoothstep(.05, .35, abs(rd.y));
+  float inside = max(t0 < .01 ? 1. : 0., graze), prev = t0;
+  float steps = floor(uSteps * (1. + graze));
+  for (float i = 0.; i < steps; i++) {
+    float s = (i + 1.) / steps, v = s < share ? (share - s) / share : (s - share) / (1. - share);
+    float edge = s < share ? mid - pow(v, crowd) * before : mid + pow(v, crowd) * after;
     float ds = edge - prev;
     if (ds <= 0.) continue;
-    float t = prev + ds * jitter; prev = edge;
+    float t = prev + ds * fract(jitter + i * .618034); prev = edge;
     vec3 q = ro + rd * t;
     float ay = abs(q.y);
     // Bend the lookup with height, so the disc is not a set of straight columns.
@@ -153,6 +157,7 @@ void main(){
             + COOL * m.b * thin * 1.3
             + PINK * m.a * exp(-ay / .32) * 2.1
             + mix(WARM, CORE, bar) * bar * .85 + CORE * core * 1.5;
+    em *= smoothstep(H, H * .45, ay);   // no hard lid on the volume
     L += T * em * ds;
     T *= exp(-dust * KAPPA * ds);
     if (T.r < .01) break;

@@ -50,7 +50,7 @@ export class View {
   }
 
   /** A low, centred look along the disc, used only to render the Quick view banner. */
-  sideOn(): void { this.level = true; this.pose.galaxy = { yaw: 0.9, pitch: 0.075, zoom: 0.42 }; }
+  sideOn(): void { this.level = true; this.pose.galaxy = { yaw: 0.9, pitch: 0.085, zoom: 0.95 }; }
   private level = false;
 
   get flying(): boolean { return !!this.flight; }
