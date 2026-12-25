@@ -52,50 +52,50 @@
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "galaxy 1440x900, no cap": {
-      "fps": 379.9,
-      "slowest1pct": 9,
+      "fps": 385.9,
+      "slowest1pct": 8.4,
       "tier": 0,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "system 1440x900, no cap": {
-      "fps": 219.1,
-      "slowest1pct": 7.6,
+      "fps": 219.6,
+      "slowest1pct": 10,
       "tier": 0,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "planet 1440x900, no cap": {
-      "fps": 258.8,
-      "slowest1pct": 9.8,
+      "fps": 259.2,
+      "slowest1pct": 10.1,
       "tier": 0,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "flight 1440x900, no cap": {
-      "fps": 236.1,
-      "slowest1pct": 9.4,
+      "fps": 211.8,
+      "slowest1pct": 9.3,
       "tier": 0,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "galaxy 390x844, no cap": {
-      "fps": 572.4,
-      "slowest1pct": 3.5,
+      "fps": 695,
+      "slowest1pct": 5.6,
       "tier": 1,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "system 390x844, no cap": {
-      "fps": 605.2,
-      "slowest1pct": 3.5,
+      "fps": 532.9,
+      "slowest1pct": 5.1,
       "tier": 1,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
     },
     "planet 390x844, no cap": {
-      "fps": 589.7,
-      "slowest1pct": 3.5,
+      "fps": 557.2,
+      "slowest1pct": 4.1,
       "tier": 1,
       "pixelRatio": 2,
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
