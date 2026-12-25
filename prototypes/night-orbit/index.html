@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#03040A" />
+    <title>Arun Sanna — Night Orbit prototype</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303040A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFC56B'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <noscript><style>#quick { display: block !important; } #home, #toggle, .row-links button { display: none !important; }</style></noscript>
+  </head>
+  <body data-level="galaxy">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="shade" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="name" href="#/">Arun Sanna</a>
+      <nav aria-label="Main"><!--nav--></nav>
+      <button type="button" class="button" id="toggle"><span class="when-3d"><!--icon:list-->Quick view</span><span class="when-quick"><!--icon:orbit-->Galaxy view</span></button>
+    </header>
+
+    <main>
+      <section id="home" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline" tabindex="-1">Ten years of work, one galaxy.</h1>
+          <p class="long">I’m Arun, an enterprise AI architect and security researcher. Every bright star is a project I worked on. Pick one and fly in.</p>
+          <p class="short">Enterprise AI architect and security researcher. Pick a star and fly in.</p>
+          <button type="button" class="button gold" id="fly">Fly to Platform One <!--icon:rocket--></button>
+        </div>
+      </section>
+
+      <section id="system" aria-labelledby="system-title" hidden>
+        <button type="button" class="back" id="to-galaxy"><!--icon:left-->Back to the galaxy</button>
+        <h1 id="system-title" tabindex="-1"></h1>
+        <p id="system-blurb"></p>
+        <div class="system-foot">
+          <p class="built"><span>Built with</span><strong id="built-with"></strong></p>
+          <a class="button gold" id="case-study">Read the case study <!--icon:right--></a>
+          <p class="hint"><!--icon:turn-->Drag to turn the system. Tap a planet for its story.</p>
+        </div>
+      </section>
+
+      <div id="pins" role="group"></div>
+
+      <aside id="preview" class="panel" aria-live="polite" hidden>
+        <h2 id="preview-name"></h2>
+        <p id="preview-text"></p>
+        <p id="preview-count"></p>
+        <button type="button" id="enter">Enter this system <!--icon:right--></button>
+      </aside>
+
+      <button type="button" class="button" id="to-system" hidden><!--icon:left--><span></span></button>
+      <section id="planet" class="panel" aria-labelledby="planet-title" hidden></section>
+
+      <section id="home-stats" aria-label="In numbers"><dl class="stats panel"><!--stats--></dl></section>
+      <section id="quick" aria-labelledby="quick-title" hidden><!--quick--></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
