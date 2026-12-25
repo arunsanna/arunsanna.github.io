@@ -57,7 +57,8 @@ export const QUICK = `
     <a class="button gold" href="mailto:${EMAIL}">Email Arun ${icon("mail")}</a>
   </aside>
 </div>
-<footer class="quick-foot"><ul>${LINKS.profiles.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul><a href="mailto:${EMAIL}">${EMAIL}</a></footer>`;
+<footer class="quick-foot"><ul>${LINKS.profiles.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul><a href="mailto:${EMAIL}">${EMAIL}</a>
+<p>Planet maps: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, resized and recoloured.</p></footer>`;
 
 export const fill = (page: string): string =>
   page

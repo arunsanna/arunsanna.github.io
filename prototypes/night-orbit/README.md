@@ -45,4 +45,4 @@ Open http://127.0.0.1:5199.
 
 The licence on the Solar System Scope page was checked on 24 December 2026. The maps were resized and converted to WebP by `scripts/make-textures.mjs`; running it on fresh downloads gave identical files. Some are recoloured in the shader. No 3D models are used.
 
-**Before any public use:** CC BY 4.0 needs a visible credit on the page, for example "Planet maps: Solar System Scope, CC BY 4.0".
+The credit that CC BY 4.0 asks for is shown in the Quick view footer.
