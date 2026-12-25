@@ -294,7 +294,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     color: var(--text);
   }
 
-  @media (max-width: 860px) {
+  /* The seven-link bar needs ~934px to keep 16px gaps; 960 leaves room for a scrollbar. */
+  @media (max-width: 960px) {
     .nav__links,
     .nav__resume,
     .nav__cmdk {
