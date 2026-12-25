@@ -44,14 +44,15 @@ void main(){
   vec3 col;
   if (uEarth > .5) {
     vec2 cu = vUv + vec2(uCloudTurn, 0.);
-    float cloud = smoothstep(.08, .78, texture2D(uClouds, cu).r);
+    float cloud = smoothstep(.16, .86, texture2D(uClouds, cu).r);
     vec2 toward = vec2(dot(L, T), dot(L, Bi)) * .0022;
     float shade = smoothstep(.10, .95, texture2D(uClouds, cu + toward).r);
     float sea = smoothstep(.0, .05, day.b - day.r * 1.15);
     vec3 H = normalize(L + V);
-    float spec = pow(max(dot(N, H), 0.), 90.) * .30 + pow(max(dot(N, H), 0.), 12.) * .05;
-    day = mix(day, day * vec3(.26, .62, .92), sea);
-    vec3 ground = day * 1.6 * (1. - .55 * shade) + sea * spec * (1. - cloud);
+    float spec = pow(max(dot(N, H), 0.), 90.) * .14 + pow(max(dot(N, H), 0.), 12.) * .03;
+    day = mix(day, day * vec3(.20, .47, .66), sea);
+    day = max(mix(vec3(dot(day, vec3(.3, .55, .15))), day, 1.02), 0.);
+    vec3 ground = day * 1.35 * (1. - .55 * shade) + sea * spec * (1. - cloud);
     col = mix(ground, vec3(.92, .95, 1.), cloud * .92) * light * star * dusk;
     vec3 city = pow(texture2D(uNight, vUv).rgb, vec3(1.7)) * vec3(1.5, 1.05, .6);
     col += city * smoothstep(.06, -.16, flat_) * (1. - .75 * cloud) * 1.7;
@@ -134,14 +135,14 @@ void main(){
   float heat = .60 + .20 * (cells - .3) + .34 * (fibre - .35) + .34 * (grain - .5) + .30 * (large - .5) + flare * (.18 + .3 * fibre) - spots * .16;
   float mu = max(dot(normalize(vN), normalize(cameraPosition - vPos)), 0.);
   heat *= mix(.70, 1.05, pow(mu, .55));
-  vec3 deep = uStar * uStar * vec3(.86, .74, .62);
+  float pale = min(uStar.r, min(uStar.g, uStar.b));
+  vec3 deep = uStar * uStar * mix(vec3(.86, .74, .62), vec3(.62, .74, .92), smoothstep(.7, .85, pale));
   vec3 mid = mix(uStar, vec3(1.), .12);
   vec3 hot = mix(uStar, vec3(1.), .72);
-  float pale = min(uStar.r, min(uStar.g, uStar.b));
   vec3 col = mix(deep, mid, smoothstep(.16, .60, heat));
   col = mix(col, hot, smoothstep(.50, 1.02, heat));
-  col += uStar * pow(1. - mu, 3.) * .35;
-  gl_FragColor = vec4(col * mix(1.08, .86, smoothstep(.5, .9, pale)), 1.);
+  col = mix(col, mix(deep, mid, .55), pow(1. - mu, 2.5) * .7);
+  gl_FragColor = vec4(col * 1.08, 1.);
 }`;
 
 export const CORONA_VERT = /* glsl */ `
@@ -171,12 +172,13 @@ void main(){
   float edge = 1. - smoothstep(.72, 1., length(vP));
   vec3 col = uStar * glow + mix(uStar, vec3(1.), .25) * prom * 2.4;
   col = (1. - exp(-col * 1.35)) * edge * uDim;
-  gl_FragColor = vec4(col + (hash12(gl_FragCoord.xy) - .5) / 255., 1.);
+  gl_FragColor = vec4(max(col + (hash12(gl_FragCoord.xy) - .5) / 255. * step(.004, col.r + col.g + col.b), 0.), 1.);
 }`;
 
 // Orbit as a thin screen-space ribbon that glows behind the moving planet.
 export const ORBIT_VERT = /* glsl */ `
 attribute vec3 next; attribute float side, turn;
+varying vec3 vAt;
 uniform vec2 uScreen; uniform float uWidth;
 varying float vTurn; varying float vSide;
 vec4 clipTo(vec4 a, vec4 b){ float n = .02; return a.w < n && b.w > n ? mix(a, b, (n - a.w) / (b.w - a.w)) : a; }
@@ -189,18 +191,21 @@ void main(){
   float l = length(dir);
   dir = l > 1e-5 ? dir / l : vec2(1., 0.);
   p.xy += vec2(-dir.y, dir.x) * side * uWidth / uScreen * p.w;
-  vTurn = turn; vSide = side;
+  vTurn = turn; vSide = side; vAt = position;
   gl_Position = p;
 }`;
 export const ORBIT_FRAG = /* glsl */ `
 precision highp float;
 varying float vTurn; varying float vSide;
-uniform float uHead, uFade, uHot; uniform vec3 uStar;
+uniform float uHead, uFade, uHot, uClear; uniform vec3 uStar, uBody;
+varying vec3 vAt;
 void main(){
   float back = fract(uHead - vTurn);
   float trail = exp(-back * 7.);
   float soft = smoothstep(1., .35, abs(vSide));
   vec3 base = mix(vec3(.76, .78, .84), vec3(1., .77, .42), max(uHot, trail * .8));
   float a = mix(.20, .55, uHot) + trail * .75;
+  // The line stops short of its planet, so it never crosses the surface.
+  a *= smoothstep(uClear, uClear * 1.35, distance(vAt, uBody));
   gl_FragColor = vec4(base, a * soft * uFade);
 }`;

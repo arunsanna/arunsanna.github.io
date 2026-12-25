@@ -48,6 +48,7 @@ export class Galaxy {
     this.composite = new THREE.ShaderMaterial({
       vertexShader: FULLSCREEN_VERT, fragmentShader: COMPOSITE_FRAG, depthTest: false, depthWrite: false, transparent: true,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor,
+      blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, // the canvas itself stays opaque
       uniforms: { uTex: { value: this.target.texture } },
     });
     const starUniforms = () => ({
@@ -170,7 +171,7 @@ export class Galaxy {
     );
     (uniforms.uCam!.value as THREE.Vector3).copy(this.camLocal);
     (uniforms.uShift!.value as THREE.Vector2).copy(view.shift);
-    uniforms.uGain!.value = THREE.MathUtils.lerp(1.0, 0.05, inside);
+    uniforms.uGain!.value = THREE.MathUtils.lerp(1.0, 0.16, view.near) * THREE.MathUtils.lerp(1.0, 0.35, inside);
     uniforms.uSeed!.value = 0;
     this.quad.material = this.volume;
     renderer.setRenderTarget(this.target);

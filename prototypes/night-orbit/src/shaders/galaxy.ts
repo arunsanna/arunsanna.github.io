@@ -16,7 +16,7 @@ varying vec2 vUv;
 ${NOISE}
 const float PI = 3.14159265;
 const float BAR = .23;
-const float WIND = 2.55;            // 1 / tan(pitch), pitch about 21 degrees
+const float WIND = 2.2;             // 1 / tan(pitch), pitch about 24 degrees
 float wrap(float a, float n){ float s = 2. * PI / n; return mod(a + s * .5, s) - s * .5; }
 void main(){
   vec2 p = (vUv * 2. - 1.) * ${MAP_SPAN.toFixed(2)};
@@ -38,25 +38,28 @@ void main(){
   float d4 = wrap(phi - .95 - .25 * lr, 2.) * across;
   float width = .036 + .075 * r;
   float main2 = exp(-pow(d2 / width, 2.));
-  float minor = exp(-pow(d4 / (width * .8), 2.)) * smoothstep(.36, .56, r) * .7;
+  float minor = exp(-pow(d4 / (width * .8), 2.)) * smoothstep(.28, .5, r) * .85;
   float armIn = smoothstep(BAR * .75, BAR * 1.3, r);
   float edge = smoothstep(1.02, .34, r + .34 * (patches - .5) + .14 * (clump - .5));
-  edge *= edge;
+  edge = pow(edge, 1.35);
   float arm = max(main2, minor) * armIn * edge;
-  float disc = smoothstep(.12, .28, r) * edge;
+  float disc = smoothstep(.05, .24, r) * edge;
 
   // Dark lanes along the bar's leading edges.
   float barLane = exp(-pow((wp.y - .030 * sign(wp.x) - .16 * wp.x * abs(wp.x)) / .010, 2.))
                 * smoothstep(.035, .09, abs(wp.x)) * smoothstep(BAR * 1.3, BAR * .9, abs(wp.x));
 
-  float old = exp(-r / .22) * (.75 + .5 * arm) + .075 * disc * (.25 + 1.2 * arm);
+  // Old stars pile up along the bar, not in a round disc.
+  float barred = length(wp * vec2(1., 2.7));
+  float old = (exp(-barred / .17) * 1.15 + exp(-r / .2) * .22) * (.75 + .5 * arm) + .115 * disc * (.55 + .95 * arm);
   old *= .78 + .44 * clump;
 
   // Dust hugs the inner edge of each arm, then feathers out between the arms.
   float lane = exp(-pow((d2 + width * .80) / (width * .42), 2.))
              + .8 * exp(-pow((d4 + width * .72) / (width * .40), 2.)) * smoothstep(.36, .56, r);
   float web = pow(smoothstep(.30, .80, streak), 1.6) * .75 + pow(smoothstep(.36, .82, feather), 1.6) * .55 + pow(smoothstep(.34, .85, fine), 1.5) * .42;
-  float dust = lane * armIn * edge * (.25 + 1.5 * streak) * 1.25 + web * disc * (.55 + .5 * arm) + barLane * (.35 + 1.4 * streak);
+  float dust = lane * armIn * edge * (.25 + 1.5 * streak) * 1.25 + web * disc * (.85 + .45 * arm) + barLane * (.35 + 1.4 * streak)
+             + pow(smoothstep(.34, .8, feather), 1.5) * smoothstep(.04, .13, r) * smoothstep(.36, .2, r) * .8;
 
   float sf = smoothstep(.38, .70, clump) * .75 + pow(smoothstep(.46, .80, knots), 2.) * 1.3;
   float young = arm * (.16 + sf) * (.35 + 1.3 * smoothstep(.3, .7, patches)) * smoothstep(.2, .42, r);
@@ -103,7 +106,7 @@ uniform vec2 uShift;
 uniform float uGain, uSteps, uSeed;
 ${NOISE}
 ${SAMPLE}
-const vec3 WARM = vec3(1., .72, .46), COOL = vec3(.42, .60, 1.), PINK = vec3(1., .22, .42), CORE = vec3(1., .80, .54);
+const vec3 WARM = vec3(1., .68, .43), COOL = vec3(.42, .60, 1.), PINK = vec3(1., .22, .42), CORE = vec3(1., .78, .52);
 const vec3 KAPPA = vec3(.62, 1., 1.55);
 void main(){
   vec2 n = vUv * 2. - 1. - uShift;
@@ -134,21 +137,23 @@ void main(){
     float t = prev + ds * jitter; prev = edge;
     vec3 q = ro + rd * t;
     float ay = abs(q.y);
+    // Bend the lookup with height, so the disc is not a set of straight columns.
+    q.xz += ay * .55 * vec2(sin(q.y * 2.3 + q.z * .8), cos(q.y * 1.9 + q.x * .8));
     vec4 m = discLod(q, inside * clamp(log2(ds * 3.), 0., 5.));
     float rr = length(q.xz) / ${DISC.toFixed(1)};
     // Dust height varies, so lanes sit at different depths.
     float puff = m.g * 1.1 + .28;
     float dust = m.g * exp(-ay / (.34 * puff + .10)) * 3.4;
-    float thin = exp(-ay / .75), thick = exp(-ay / (1.25 + 1.6 * exp(-rr * 7.)));
+    float thin = exp(-ay / .5), thick = exp(-ay / (1.25 + 1.6 * exp(-rr * 7.)));
     // Bar and bulge: a real 3D ellipsoid.
-    vec3 e = q / vec3(11.5, 3.7, 4.2);
+    vec3 e = q / vec3(14.5, 3.2, 3.5);
     float bar = exp(-3.0 * sqrt(dot(e, e) + .004));
     float core = exp(-1.5 * length(q / vec3(1.25, .95, 1.05)));
     vec3 em = WARM * m.r * thick * .20
-            + COOL * m.b * thin * .95
-            + PINK * m.a * exp(-ay / .5) * 1.5
+            + COOL * m.b * thin * 1.3
+            + PINK * m.a * exp(-ay / .32) * 2.1
             + mix(WARM, CORE, bar) * bar * .85 + CORE * core * 1.5;
-    L += T * em * ds; 
+    L += T * em * ds;
     T *= exp(-dust * KAPPA * ds);
     if (T.r < .01) break;
   }
@@ -194,7 +199,7 @@ void main(){
   tau *= reach / 5.;
   vec3 ext = exp(-tau * vec3(.62, 1., 1.55) * .9);
   // Brightness follows distance, held inside a range a screen can show.
-  float near = clamp(uNear / dist, .35, 2.6);
+  float near = clamp(uNear / dist, .35, 9.);
   float flux = lum * near * uGain;
   float size = clamp(.85 + 1.25 * sqrt(flux), .9, 3.4) * uPx;
   float twinkle = 1. + .10 * sin(uTime * (1.2 + fract(lum * 91.7) * 2.) + q.x * 40.) * step(1.4, lum);

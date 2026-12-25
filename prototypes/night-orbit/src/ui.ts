@@ -117,13 +117,17 @@ export class Interface {
       this.spots = system.bodies.map((body) => {
         const p = view.screen(body.holder.position, "system");
         const hidden = p.z > star.z && Math.hypot(p.x - star.x, p.y - star.y) < size;
-        return { x: p.x, y: p.y, r: view.pixels(body.data.size, p.z), shown: p.z > 0, behind: hidden };
+        return { x: p.x, y: p.y, r: view.pixels(body.data.size, p.z) * (body.data.look === "saturn" ? 1.75 : 1), shown: p.z > 0, behind: hidden };
       });
     } else return;
-    const bodies = home ? [] : this.spots.map((s) => ({ x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }));
+    const bodies = this.spots.map((s) => ({ x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2 }));
     if (!home && system) {
       const star = view.screen(ORIGIN, "system"), r = view.pixels(PROJECTS[system.index]!.star.size, star.z) * 0.8;
       bodies.push({ x: star.x - r, y: star.y - r, w: r * 2, h: r * 2 });
+    }
+    if (home) {
+      const core = view.screen(ORIGIN.set(0, 0, 0), "galaxy"), r = phone ? 26 : 60;
+      bodies.push({ x: core.x - r, y: core.y - r, w: r * 2, h: r * 2 });
     }
     const taken: { x: number; y: number; w: number; h: number }[] = home ? [] : [phone ? { x: 0, y: 0, w: width, h: 214 } : { x: 0, y: 100, w: 380, h: 240 }, phone ? { x: 0, y: height - 190, w: width, h: 190 } : { x: 0, y: height - 270, w: 380, h: 270 }];
     const top = 82, bottom = height - (home ? (phone ? 190 : 150) : 16);

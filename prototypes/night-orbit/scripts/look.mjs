@@ -19,7 +19,7 @@ for (const shot of shots) {
   await page.goto(`http://127.0.0.1:5199/${process.env.QUERY ?? ""}#${hash}`);
   await page.waitForFunction(() => window.nightOrbit && (!window.nightOrbit() || window.nightOrbit().dressed), null, { timeout: 30000 }).catch(() => console.log(name, "not ready"));
   await page.waitForTimeout(Number(wait) * 1000);
-  await page.screenshot({ path: `${out}/${name}.png` });
+  await page.screenshot({ path: `${out}/${name}.jpg`, type: "jpeg", quality: 88, scale: "css" }); // never above 1600 px or 3 MB
   console.log(name, JSON.stringify(await page.evaluate(() => { const s = window.nightOrbit?.(); return s && { fps: Math.round(s.fps), tier: s.tier, ratio: s.pixelRatio, gpu: s.renderer }; })));
   await context.close();
 }

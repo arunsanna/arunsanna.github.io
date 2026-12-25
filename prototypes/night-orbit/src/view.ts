@@ -31,20 +31,27 @@ export class View {
   system = -1;
   /** 0 out in the galaxy, 1 inside a system. */
   depth = 0;
+  /** 0 far from the disc, 1 once the camera is down among the stars. */
+  near = 0;
   /** 0 while the star is a point, 1 once its disc is visible. */
   arrival = 0;
   /** Camera distance to the anchored star, system units. */
   starDistance = 1e9;
   private pose: Record<Level, Pose> = View.poses();
   private spin = { x: 0, y: 0 };
-  private flight?: { from: Place; pose: Pose; start: number; time: number; done: () => void };
+  private flight?: { from: () => Shot; start: number; time: number; done: () => void };
+  private last?: Shot;
   private width = 1; private height = 1;
 
   constructor(private world: World) {}
 
   private static poses(): Record<Level, Pose> {
-    return { galaxy: { yaw: 0.35, pitch: 0.66, zoom: 1 }, system: { yaw: 0.5, pitch: 0.42, zoom: 1 }, planet: { yaw: 0.98, pitch: 0.2, zoom: 1 } };
+    return { galaxy: { yaw: 0.35, pitch: 0.66, zoom: 1 }, system: { yaw: 0.5, pitch: 0.42, zoom: 1 }, planet: { yaw: 0.74, pitch: 0.2, zoom: 1 } };
   }
+
+  /** A low, centred look along the disc, used only to render the Quick view banner. */
+  sideOn(): void { this.level = true; this.pose.galaxy = { yaw: 0.9, pitch: 0.075, zoom: 0.42 }; }
+  private level = false;
 
   get flying(): boolean { return !!this.flight; }
   private get tall(): boolean { return this.width < 760; }
@@ -55,16 +62,15 @@ export class View {
     const { yaw, pitch, zoom } = pose, tall = this.tall;
     const turn = (y: number, p: number) => new THREE.Vector3(Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y));
     if (place.level === "galaxy") {
-      const anchor = this.system >= 0 ? this.world.star(this.system) : new THREE.Vector3();
       return {
-        target: anchor.multiplyScalar(-1), dir: turn(yaw, pitch), up: Y.clone(), dist: (tall ? 236 : 142) * zoom,
-        shift: tall ? new THREE.Vector2(0.0, 0.0) : new THREE.Vector2(0.28, 0.08), roll: tall ? -0.42 : -0.78,
+        target: this.anchor().multiplyScalar(-1), dir: turn(yaw, pitch), up: Y.clone(), dist: (tall ? 205 : 126) * zoom,
+        shift: tall || this.level ? new THREE.Vector2() : new THREE.Vector2(0.28, 0.08), roll: this.level ? 0 : tall ? -0.42 : -0.78,
       };
     }
     if (place.level === "system") {
       const last = PROJECTS[place.system]!.planets.at(-1)!.orbit;
       return {
-        target: new THREE.Vector3(), dir: turn(yaw, pitch), up: Y.clone(), dist: ((tall ? 2.9 : 1.5) * last * zoom) / SCALE,
+        target: new THREE.Vector3(), dir: turn(yaw, pitch), up: Y.clone(), dist: ((tall ? 2.5 : 1.28) * last * zoom) / SCALE,
         shift: tall ? new THREE.Vector2(0, -0.10) : new THREE.Vector2(0.24, 0), roll: tall ? 0.5 : 0.16,
       };
     }
@@ -77,20 +83,24 @@ export class View {
     const dir = toStar.multiplyScalar(Math.cos(yaw) * Math.cos(pitch)).addScaledVector(side, -Math.sin(yaw) * Math.cos(pitch)).addScaledVector(up, Math.sin(pitch));
     return {
       target: at.divideScalar(SCALE), dir, up, dist: ((tall ? 7.6 : 3.15) * size * zoom) / SCALE,
-      shift: tall ? new THREE.Vector2(0, 0.36) : new THREE.Vector2(-0.46, -0.10), roll: 0.12,
+      shift: tall ? new THREE.Vector2(0, 0.36) : new THREE.Vector2(-0.46, -0.10), roll: -0.1,
     };
   }
 
   /** Flies to a place. With seconds 0 the camera is simply there. */
   go(to: Place, seconds: number): Promise<void> {
-    const from = this.place, pose = { ...this.pose[from.level] };
+    const from = this.place, pose = { ...this.pose[from.level] }, broken = this.flight ? this.last : undefined;
+    const before = this.anchor();
     this.flight?.done();
     if (to.system >= 0) this.system = to.system;
+    // A flight cut short carries on from where the camera is now.
+    broken?.target.add(before).sub(this.anchor());
+    const start = broken ? () => broken : () => this.shot(from, pose);
     const fresh = View.poses()[to.level];
     if (to.level !== "galaxy" || from.level === "galaxy") this.pose[to.level] = to.level === "system" && from.level === "planet" ? this.pose.system : fresh;
     this.place = to; this.spin = { x: 0, y: 0 };
     if (seconds <= 0) { this.flight = undefined; return Promise.resolve(); }
-    return new Promise((resolve) => { this.flight = { from, pose, start: -1, time: seconds, done: resolve }; });
+    return new Promise((resolve) => { this.flight = { from: start, start: -1, time: seconds, done: resolve }; });
   }
 
   drag(dx: number, dy: number): void {
@@ -122,11 +132,14 @@ export class View {
       const f = this.flight;
       if (f.start < 0) f.start = now;
       const s = clamp((now - f.start) / f.time, 0, 1);
-      shot = this.between(this.shot(f.from, f.pose), shot, s);
+      shot = this.between(f.from(), shot, s);
       if (s >= 1) { this.flight = undefined; f.done(); }
     }
+    this.last = shot;
     this.apply(shot);
   }
+
+  private anchor(): THREE.Vector3 { return this.system >= 0 ? this.world.star(this.system) : new THREE.Vector3(); }
 
   private between(a: Shot, b: Shot, s: number): Shot {
     const e = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
@@ -162,10 +175,11 @@ export class View {
     const aim = shot.target.clone().sub(offset).normalize();
     const basis = new THREE.Matrix4().lookAt(new THREE.Vector3(), aim, shot.up);
     const turn = new THREE.Quaternion().setFromRotationMatrix(basis).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), shot.roll));
-    const anchor = this.system >= 0 ? this.world.star(this.system) : new THREE.Vector3();
+    const anchor = this.anchor();
     const fromStar = offset.length();
     this.starDistance = this.system >= 0 ? fromStar * SCALE : 1e9;
     this.depth = this.system >= 0 ? 1 - smooth(Math.log10(fromStar), -1.0, 0.9) : 0;
+    this.near = this.system >= 0 ? 1 - smooth(Math.log10(fromStar), 0.35, 1.55) : 0;
     this.arrival = this.system >= 0 ? 1 - smooth(Math.log10(fromStar), -0.5, 0.25) : 0;
     this.shift.copy(shot.shift);
 

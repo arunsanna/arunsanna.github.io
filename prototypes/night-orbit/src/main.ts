@@ -55,13 +55,14 @@ class Scene3D {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     this.renderer.autoClear = false;
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // shaders write display colour
-    this.renderer.setClearColor(0x000000, 1);
+    this.renderer.setClearColor(new THREE.Color().setRGB(3 / 255, 4 / 255, 10 / 255, THREE.LinearSRGBColorSpace), 1);
     const tier = new URLSearchParams(location.search).get("tier");
     this.guard = new QualityGuard(phone, tier === null ? null : Number(tier));
     this.textures = new TextureStore(this.renderer, phone);
     this.galaxy = new Galaxy(this.renderer);
     this.view = new View({ star: (i) => this.galaxy.starPosition(i), planet: (s, p) => orbitAt(PROJECTS[s]!.planets[p]!, time) });
     this.resize();
+    if (new URLSearchParams(location.search).has("edge")) this.view.sideOn(); // scripts/make-band.mjs
     addEventListener("resize", () => this.resize());
     canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); fallBack("The 3D view stopped, so here is everything as a plain page."); });
   }
@@ -117,7 +118,7 @@ class Scene3D {
     ui.track(view, this.galaxy, current, this.width, this.height);
   }
 
-  async travel(from: Place, to: Place, jump: boolean): Promise<void> {
+  async travel(from: Place, to: Place, jump: boolean, alive: () => boolean): Promise<void> {
     if (to.system >= 0) this.system(to.system);
     // Each system opens with its planets in their opening places as the camera arrives.
     const open = (): void => { if (to.system >= 0 && from.system !== to.system) time = jump || calm.matches ? 0 : -FLIGHT["galaxy>system"]!; };
@@ -125,6 +126,7 @@ class Scene3D {
     if (calm.matches) {
       canvas.classList.add("fade");
       await new Promise((done) => setTimeout(done, 170));
+      if (!alive()) return;
       open();
       await this.view.go(to, 0);
       canvas.classList.remove("fade");
@@ -132,6 +134,7 @@ class Scene3D {
     }
     // Two different systems are joined by a trip through the galaxy.
     if (from.system >= 0 && to.system >= 0 && from.system !== to.system) await this.view.go(HOME, 3);
+    if (!alive()) return; // the visitor chose somewhere else on the way
     open();
     await this.view.go(to, FLIGHT[`${from.level}>${to.level}`] ?? 5.2);
   }
@@ -152,7 +155,7 @@ async function route(first = false): Promise<void> {
   quick = false; place = to;
   $("quick").hidden = true; $("pins").hidden = false;
   const same = from.level === to.level && from.system === to.system && from.planet === to.planet;
-  if (!same) { ui.show(to, false); await world.travel(from, to, first || wasQuick); }
+  if (!same) { ui.show(to, false); await world.travel(from, to, first || wasQuick, () => mine === ticket); }
   if (mine !== ticket) return;
   ui.show(to, true);
   if (first) return;
@@ -224,6 +227,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") goBack(); });
 addEventListener("hashchange", () => void route());
 
 try {
+  if (!document.createElement("canvas").getContext("webgl2")) throw new Error("no WebGL 2");
   const scene = new Scene3D();
   world = scene;
   if (location.hash === "#/quick") void route(true);
@@ -237,7 +241,7 @@ try {
 // Read-only numbers for the evidence script.
 Object.assign(window, {
   nightOrbit: () => world && {
-    flying: world.view.flying, level: place.level, fps: world.guard.fps, tier: world.guard.tier, time,
+    flying: world.view.flying, starDistance: world.view.starDistance, held: world.held, level: place.level, fps: world.guard.fps, tier: world.guard.tier, time,
     dressed: current?.dressed ?? true, pixelRatio: world.renderer.getPixelRatio(),
     renderer: world.renderer.getContext().getParameter((world.renderer.getContext().getExtension("WEBGL_debug_renderer_info") ?? { UNMASKED_RENDERER_WEBGL: 0x1f01 }).UNMASKED_RENDERER_WEBGL) as string,
     planets: current?.bodies.map((b) => ({ id: b.data.id, at: b.holder.position.toArray(), orbit: b.data.orbit })), spots: ui.spots,

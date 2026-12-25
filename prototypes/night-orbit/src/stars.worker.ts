@@ -56,22 +56,24 @@ self.onmessage = (event: MessageEvent<StarRequest>) => {
     let x = 0, y = 0, z = 0, color = WHITE, l = 0;
     // Few bright stars, many faint ones.
     const bright = Math.pow(1 - rnd(), -0.55) - 1;
+    // Old stars are all alike, so they stay fine grained; young ones range widely.
+    const calm = Math.min(bright, 2.2);
     if (pick < 0.36) {
       [x, z] = at(draw(old));
       const r = Math.hypot(x, z) / disc;
       y = twoSided(0.55 + 1.3 * Math.exp(-r * 6));
       color = mix(rnd() < 0.18 ? RED : GOLD, IVORY, rnd());
-      l = 0.035 + 0.05 * bright;
+      l = 0.035 + 0.05 * calm;
     } else if (pick < 0.78) {
       [x, z] = at(draw(young));
       y = twoSided(0.26);
       color = mix(rnd() < 0.5 ? BLUE : DEEP, WHITE, rnd() * 0.9);
-      l = 0.05 + 0.085 * bright;
+      l = 0.05 + 0.08 * Math.min(bright, 9);
     } else if (pick < 0.88) {
       const c = clusters[Math.floor(Math.pow(rnd(), 1.4) * clusters.length)]!;
       x = c.x + gauss() * c.s; y = c.y + gauss() * c.s * 0.7; z = c.z + gauss() * c.s;
       color = mix(BLUE, WHITE, rnd());
-      l = 0.09 + 0.17 * bright;
+      l = 0.09 + 0.15 * Math.min(bright, 8);
     } else if (pick < 0.90) {
       [x, z] = at(draw(pink));
       y = gauss() * 0.2;
@@ -83,7 +85,7 @@ self.onmessage = (event: MessageEvent<StarRequest>) => {
       const u = 2 * rnd() - 1, a = 6.2831853 * rnd(), s = Math.sqrt(1 - u * u);
       x = 11 * k * s * Math.cos(a); y = 4.1 * k * u; z = 4.6 * k * s * Math.sin(a);
       color = mix(GOLD, IVORY, rnd());
-      l = 0.03 + 0.03 * bright;
+      l = 0.028 + 0.028 * calm;
     } else {
       // Thin halo above and below the disc: these give the strongest parallax.
       const k = disc * (0.15 + 1.25 * Math.pow(rnd(), 1.6));

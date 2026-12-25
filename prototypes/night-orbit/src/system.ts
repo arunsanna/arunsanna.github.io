@@ -6,10 +6,10 @@ import {
 import type { TextureStore } from "./textures";
 import type { View } from "./view";
 
-/** Seconds for one turn at orbit radius 14. All others follow from Kepler's third law. */
-const YEAR = 30;
+/** Seconds for one turn at orbit radius 17. All others follow from Kepler's third law. */
+const YEAR = 34;
 const RAD = Math.PI / 180;
-export const period = (orbit: number): number => YEAR * Math.pow(orbit / 14, 1.5);
+export const period = (orbit: number): number => YEAR * Math.pow(orbit / 17, 1.5);
 
 const SURFACE: Record<Look, { air: [number, number, number]; bump: number; soft: number; tilt: number; day: number; top: number }> = {
   earth: { air: [0.32, 0.58, 1.0], bump: 0, soft: 0.09, tilt: 23, day: 26, top: 1.045 },
@@ -134,6 +134,7 @@ export class StarSystem {
       const u = body.orbit.uniforms;
       u.uHead!.value = (((body.data.start * RAD) / (2 * Math.PI) + time / period(body.data.orbit)) % 1 + 1) % 1;
       (u.uScreen!.value as THREE.Vector2).set(width, height);
+      (u.uBody!.value as THREE.Vector3).copy(body.holder.position);
       const want = close ? 0.12 : 1;
       u.uFade!.value += (want * view.arrival - u.uFade!.value) * 0.08;
       u.uHot!.value += ((this.hot === i ? 1 : 0) - u.uHot!.value) * 0.15;
@@ -159,7 +160,7 @@ function orbitLine(planet: Planet, star: THREE.Vector3): { mesh: THREE.Mesh; mat
   geometry.setIndex(index);
   const material = new THREE.ShaderMaterial({
     vertexShader: ORBIT_VERT, fragmentShader: ORBIT_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: { uScreen: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1.7 }, uHead: { value: 0 }, uFade: { value: 0 }, uHot: { value: 0 }, uStar: { value: star } },
+    uniforms: { uScreen: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1.7 }, uHead: { value: 0 }, uFade: { value: 0 }, uHot: { value: 0 }, uStar: { value: star }, uBody: { value: new THREE.Vector3() }, uClear: { value: planet.size * (planet.look === "saturn" ? 1.9 : 1.12) } },
   });
   const mesh = new THREE.Mesh(geometry, material);
   mesh.frustumCulled = false; mesh.renderOrder = 0;
