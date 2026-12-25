@@ -83,4 +83,5 @@
 - https://arunsanna.com/work — Federal and enterprise engineering case studies
 - https://arunsanna.com/projects — Professional, open-source, and lab projects
 - https://arunsanna.com/writing — Technical articles on AI security, MCP, AIBOM, and federal platforms
+- https://arunsanna.com/thoughts — Short takes on leadership, engineering, AI, and careers
 - https://arunsanna.com/speaking — Peer review, judging, standards work, and recognition

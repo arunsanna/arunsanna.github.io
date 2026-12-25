@@ -25,9 +25,9 @@ export interface Crumb {
 /** Id of the tree root. */
 export const ROOT_ID = "home";
 
-// The static section tree. Dynamic leaves (/work/:slug, /writing/:slug) are NOT
-// registered here — they are appended at resolve time from a page-supplied label,
-// because their human title differs from the URL slug.
+// The static section tree. Dynamic leaves (/work/:slug, /writing/:slug,
+// /thoughts/:slug) are NOT registered here — they are appended at resolve time
+// from a page-supplied label, because their human title differs from the URL slug.
 export const SECTIONS: Record<string, HierarchyNode> = {
   home: { id: "home", label: "Home", path: "/", parent: null },
   work: { id: "work", label: "Work", path: "/work", parent: "home" },
@@ -47,6 +47,12 @@ export const SECTIONS: Record<string, HierarchyNode> = {
     id: "writing",
     label: "Writing",
     path: "/writing",
+    parent: "home",
+  },
+  thoughts: {
+    id: "thoughts",
+    label: "Thoughts",
+    path: "/thoughts",
     parent: "home",
   },
   speaking: {
