@@ -198,6 +198,16 @@ for (const [index, project] of PROJECTS.entries()) {
   await browser.close();
 }
 {
+  const { browser, page } = await open({ hash: "#/quick", wait: false });
+  await test("Quick view keeps its place when the 3D finishes loading", async () => {
+    await page.waitForSelector("#quick:not([hidden])");
+    await page.evaluate(() => scrollTo(0, 200)); await page.waitForTimeout(200);
+    await page.waitForSelector("#sky.ready", { state: "attached" }); await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => scrollY), 200);
+  });
+  await browser.close();
+}
+{
   const { browser, page } = await open({ width: 390, height: 844 });
   await page.waitForSelector("#preview:not([hidden])");
   await test("touch at 390x844", async () => {

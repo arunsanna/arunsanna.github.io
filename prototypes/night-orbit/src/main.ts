@@ -144,12 +144,13 @@ class Scene3D {
 async function route(first = false): Promise<void> {
   const to = fromHash(), mine = ++ticket;
   if (to === "quick" || !world) {
+    const open = quick;
     quick = true;
     document.body.dataset.level = "quick";
     for (const id of ["home", "home-stats", "system", "planet", "to-system", "preview", "pins"]) $(id).hidden = true;
     $("quick").hidden = false;
     if (!first) $("quick-title").focus({ preventScroll: true });
-    scrollTo(0, 0);
+    if (!open) scrollTo(0, 0); // someone may already be reading
     return;
   }
   const from = place, wasQuick = quick;
