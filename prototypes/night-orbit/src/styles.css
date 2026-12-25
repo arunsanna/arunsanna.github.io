@@ -36,7 +36,7 @@ h1:focus, h2:focus { outline: none; }
 
 .top { position: relative; z-index: 5; height: 80px; padding: 0 var(--side); display: flex; align-items: center; pointer-events: none; }
 .top > * { pointer-events: auto; }
-.name { font-weight: 600; font-size: 18px; margin-right: auto; }
+.name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 18px; margin-right: auto; }
 .top ul { display: flex; align-items: center; gap: 32px; margin-right: 32px; }
 #toggle span { display: inline-flex; align-items: center; gap: 8px; }
 .when-quick, [data-level="quick"] .when-3d { display: none !important; }

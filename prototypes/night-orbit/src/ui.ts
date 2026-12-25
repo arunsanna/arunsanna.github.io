@@ -130,7 +130,9 @@ export class Interface {
       bodies.push({ x: core.x - r, y: core.y - r, w: r * 2, h: r * 2 });
     }
     const taken: { x: number; y: number; w: number; h: number }[] = home ? [] : [phone ? { x: 0, y: 0, w: width, h: 214 } : { x: 0, y: 100, w: 380, h: 240 }, phone ? { x: 0, y: height - 190, w: width, h: 190 } : { x: 0, y: height - 270, w: 380, h: 270 }];
-    const top = 82, bottom = height - (home ? (phone ? 190 : 150) : 16);
+    // Labels keep out of the words: beside them on a wide screen, between them on a phone.
+    const top = !home && phone ? 218 : 82, left = !home && !phone ? 392 : 8;
+    const bottom = height - (home ? (phone ? 190 : 150) : phone ? 214 : 16);
     this.pins.forEach((pin, i) => {
       const spot = this.spots[i]!, { w, h } = this.sizes[i]!;
       // A planet that swings out of view keeps its label at the nearest edge.
@@ -146,13 +148,13 @@ export class Interface {
       ];
       let best = 0, low = Infinity;
       offers.forEach((o, k) => {
-        const out = Math.max(0, 8 - o.x) + Math.max(0, o.x + w + 8 - width) + Math.max(0, top - o.y) + Math.max(0, o.y + h - bottom);
+        const out = Math.max(0, left - o.x) + Math.max(0, o.x + w + 8 - width) + Math.max(0, top - o.y) + Math.max(0, o.y + h - bottom);
         const hit = [...taken, ...bodies].reduce((sum, t) => sum + overlap(o.x, o.y, w, h, t), 0);
         const cost = out * 40 + hit + k * 30 - (k === this.sides[i] ? 400 : 0);
         if (cost < low) { low = cost; best = k; }
       });
       this.sides[i] = best;
-      const x = clamp(offers[best]!.x, 8, width - w - 8), y = clamp(offers[best]!.y, top, bottom - h);
+      const x = clamp(offers[best]!.x, left, width - w - 8), y = clamp(offers[best]!.y, top, bottom - h);
       taken.push({ x: x - 6, y: y - 6, w: w + 12, h: h + 12 });
       pin.classList.toggle("flip", home && best === 1);
       pin.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;

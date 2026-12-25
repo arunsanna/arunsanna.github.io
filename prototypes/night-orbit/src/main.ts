@@ -16,6 +16,7 @@ const ui = new Interface({ select: (i) => ui.select(i), go: (place) => { locatio
 let place: Place = HOME;
 let quick = false;
 let ticket = 0;
+let arriving = false;
 let time = 40, pace = 1;
 let current: StarSystem | undefined;
 let world: Scene3D | undefined;
@@ -155,8 +156,9 @@ async function route(first = false): Promise<void> {
   quick = false; place = to;
   $("quick").hidden = true; $("pins").hidden = false;
   const same = from.level === to.level && from.system === to.system && from.planet === to.planet;
-  if (!same) { ui.show(to, false); await world.travel(from, to, first || wasQuick, () => mine === ticket); }
+  if (!same) { ui.show(to, false); arriving = true; await world.travel(from, to, first || wasQuick, () => mine === ticket); }
   if (mine !== ticket) return;
+  arriving = false;
   ui.show(to, true);
   if (first) return;
   if (to.level === "planet") $("planet-title").focus({ preventScroll: true });
@@ -241,7 +243,7 @@ try {
 // Read-only numbers for the evidence script.
 Object.assign(window, {
   nightOrbit: () => world && {
-    flying: world.view.flying, starDistance: world.view.starDistance, held: world.held, level: place.level, fps: world.guard.fps, tier: world.guard.tier, time,
+    flying: world.view.flying || arriving, starDistance: world.view.starDistance, held: world.held, level: place.level, fps: world.guard.fps, tier: world.guard.tier, time,
     dressed: current?.dressed ?? true, pixelRatio: world.renderer.getPixelRatio(),
     renderer: world.renderer.getContext().getParameter((world.renderer.getContext().getExtension("WEBGL_debug_renderer_info") ?? { UNMASKED_RENDERER_WEBGL: 0x1f01 }).UNMASKED_RENDERER_WEBGL) as string,
     planets: current?.bodies.map((b) => ({ id: b.data.id, at: b.holder.position.toArray(), orbit: b.data.orbit })), spots: ui.spots,

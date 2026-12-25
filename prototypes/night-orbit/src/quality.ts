@@ -29,12 +29,14 @@ export class QualityGuard {
 
   /** Adds one frame. Returns true when the quality has just been lowered. */
   frame(seconds: number): boolean {
-    if (seconds > 0.25) { this.frames = []; return false; } // hidden tab or a pause
+    if (seconds > 3) { this.frames = []; return false; } // hidden tab or a pause
     this.frames.push(seconds);
-    if (this.frames.length < 50) return false;
+    const count = this.frames.length, total = this.frames.reduce((sum, x) => sum + x, 0);
+    // Fifty frames, or two and a half seconds on a device too slow to wait for fifty.
+    if (count < 50 && !(count >= 4 && total > 2.5)) return false;
     const sorted = [...this.frames].sort((a, b) => a - b);
-    const middle = sorted[25]!;
-    this.fps = 50 / this.frames.reduce((sum, x) => sum + x, 0);
+    const middle = sorted[count >> 1]!;
+    this.fps = count / total;
     this.frames = [];
     if (this.settle > 0) { this.settle--; return false; }
     if (this.locked || middle < 1 / 48 || this.tier >= TIERS.length - 1) return false;

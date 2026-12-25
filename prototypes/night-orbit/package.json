@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5199 --strictPort",
     "check": "tsc --noEmit && node scripts/check-facts.mjs",
+    "test:behaviour": "node scripts/test-behaviour.mjs",
     "make-textures": "node scripts/make-textures.mjs"
   },
   "dependencies": {
