@@ -301,6 +301,23 @@ test("Canonical contact uses IEEE email and exposes Scholar and ORCID", () => {
   assert.equal(SITE.social.orcid, "https://orcid.org/0009-0003-5131-2688");
 });
 
+// The old resume PDF was removed (#20 / #31). Update this test when a new one is added.
+test("Résumé links go to /about and no resume PDF is linked or published", () => {
+  assert.equal(SITE.resume, "/about");
+
+  const src = path.join(process.cwd(), "src");
+  for (const file of fs.readdirSync(src, { recursive: true, encoding: "utf8" })) {
+    if (!fs.statSync(path.join(src, file)).isFile()) continue;
+    assert.doesNotMatch(fs.readFileSync(path.join(src, file), "utf8"), /resume\.pdf/i, file);
+  }
+
+  const published = fs.readdirSync(path.join(process.cwd(), "public"), {
+    recursive: true,
+    encoding: "utf8",
+  });
+  assert.deepEqual(published.filter((f) => /(resume|sanna).*\.pdf$/i.test(f)), []);
+});
+
 test("Awards lead with ACSAC 2026 and include ACT-IAC 2026", () => {
   assert.match(AWARDS[0].title, /Best Case Studies Presentation Award/);
   assert.ok(AWARDS.some((a) => /ACT-IAC/i.test(a.title)));

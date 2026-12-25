@@ -10,7 +10,7 @@ export const SITE = {
     "Enterprise AI Architect and security researcher supporting U.S. Air Force Platform One (DoD), CMS, FDA, Department of Labor, and private-sector teams — ACSAC 2026 Best Case Studies Presentation Award winner, IEEE Senior Member, and open-source AI security builder.",
   url: "https://arunsanna.com",
   email: "arun.sanna@ieee.org",
-  resume: "/resume.pdf",
+  resume: "/about",
   social: {
     github: "https://github.com/arunsanna",
     githubHandle: "arunsanna",
