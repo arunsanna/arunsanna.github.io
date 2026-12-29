@@ -303,7 +303,7 @@ export interface MembershipService {
   id: string;
   title: string;
   organization: string;
-  category: "Membership" | "Judging" | "Peer Review" | "Standards";
+  category: "Membership" | "Judging" | "Peer Review" | "Service" | "Standards";
   detail: string;
   status?: string;
   icon: string;
@@ -329,6 +329,16 @@ export const MEMBERSHIPS_AND_SERVICE: MembershipService[] = [
       "Panel reviewer for IEEE Senior Member elevation applications (Nov 2026).",
     status: "Completed Nov 2026",
     icon: "file",
+  },
+  {
+    id: "ieee-usa-cvd-2026",
+    title: "IEEE-USA Congressional Visits Day",
+    organization: "IEEE-USA",
+    category: "Service",
+    detail:
+      "Participant in IEEE-USA Congressional Visits Day (March 18, 2026).",
+    status: "Participant",
+    icon: "users",
   },
   {
     id: "iasa-chief-architect",

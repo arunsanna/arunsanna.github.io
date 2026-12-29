@@ -175,6 +175,39 @@ test("IEEE Senior Member panel review is listed in memberships, engagements, and
   );
 });
 
+test("IEEE-USA Congressional Visits Day is listed as participation in memberships, engagements, and llms.txt", () => {
+  // Exact matches keep the copy to the confirmed event, issuer, role, and date.
+  const index = MEMBERSHIPS_AND_SERVICE.findIndex((m) => m.id === "ieee-usa-cvd-2026");
+  assert.equal(MEMBERSHIPS_AND_SERVICE[index - 1]?.id, "ieee-senior-member-panel");
+  assert.deepEqual(MEMBERSHIPS_AND_SERVICE[index], {
+    id: "ieee-usa-cvd-2026",
+    title: "IEEE-USA Congressional Visits Day",
+    organization: "IEEE-USA",
+    category: "Service",
+    detail: "Participant in IEEE-USA Congressional Visits Day (March 18, 2026).",
+    status: "Participant",
+    icon: "users",
+  });
+
+  assert.deepEqual(
+    ENGAGEMENTS.filter((e) => /Congressional/.test(e.title)),
+    [
+      {
+        kind: "Service",
+        title: "Congressional Visits Day participant",
+        venue: "IEEE-USA",
+        year: "Mar 2026",
+      },
+    ],
+  );
+
+  const llmsTxt = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+  assert.ok(llmsTxt.includes("- IEEE-USA Congressional Visits Day — Participant (Mar 18, 2026)\n"));
+
+  const readme = fs.readFileSync(path.join(process.cwd(), "README.md"), "utf8");
+  assert.ok(readme.includes(`${MEMBERSHIPS_AND_SERVICE.length}-card Memberships & Peer Service strip`));
+});
+
 test("NVIDIA certification uses the exact certificate title and Associate level", () => {
   const nvidia = FLAGSHIP_CERTIFICATIONS.find((c) => c.id === "nvidia-ai-infra");
   assert.equal(nvidia?.title, "NVIDIA-Certified Associate: AI Infrastructure and Operations");

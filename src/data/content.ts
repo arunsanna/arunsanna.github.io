@@ -296,6 +296,12 @@ export const ENGAGEMENTS: Engagement[] = [
     year: "2026–",
   },
   {
+    kind: "Service",
+    title: "Congressional Visits Day participant",
+    venue: "IEEE-USA",
+    year: "Mar 2026",
+  },
+  {
     kind: "Review",
     title: "Conference paper review",
     venue: "ACM (Certified Reviewer)",
