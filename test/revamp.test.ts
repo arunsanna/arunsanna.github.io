@@ -429,8 +429,31 @@ test("CMS contract credit appears exactly once in the Experience source and in l
   }
 });
 
-test("Roles-only scrub: zero legacy employer names or contract dollar figures across data and llms.txt", () => {
-  const forbidden = /VivSoft|Precise Software|Hitachi Vantara|REAN Cloud|\$44M|\$15\.6M|arun\.sanna@outlook\.com/i;
+test("Current employer and agency roles are stated in About, Experience, and llms.txt", () => {
+  const read = (file: string) =>
+    fs
+      .readFileSync(path.join(process.cwd(), file), "utf8")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ");
+  for (const file of ["src/components/About.astro", "src/components/Experience.astro", "public/llms.txt"]) {
+    const source = read(file);
+    for (const fact of [
+      "Enterprise AI Architect at Precise Software Solutions",
+      "AI Liaison / Lead Security Engineer",
+      "Enterprise AI Engineer & AI Architect",
+      "Office of the Chief Information Officer (OCIO)",
+      "Office of the Assistant Secretary for Administration and Management (OASAM)",
+      "Office of the Deputy Administrator",
+    ]) {
+      assert.ok(source.includes(fact), `${file} must state: ${fact}`);
+    }
+    assert.doesNotMatch(source, /AI Lead Architect|AI Product Developer/, file);
+  }
+  assert.match(SITE.description, /^Enterprise AI Architect at Precise Software Solutions/);
+});
+
+test("Employer scrub: zero legacy employer names or contract dollar figures across data and llms.txt", () => {
+  const forbidden = /VivSoft|Hitachi Vantara|REAN Cloud|\$44M|\$15\.6M|arun\.sanna@outlook\.com/i;
   const serialized = JSON.stringify({
     SITE,
     MARQUEE,

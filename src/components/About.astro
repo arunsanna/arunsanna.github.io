@@ -43,7 +43,8 @@ const dossier = [
             <h3 class="about__id-name">{SITE.name}</h3>
             <p class="about__id-role mono">{SITE.tagline}</p>
             <ul class="about__id-contact">
-              <li><Icon name="building" /> DoD · CMS · FDA · Dept. of Labor</li>
+              <li><Icon name="building" /> Precise Software Solutions</li>
+              <li><Icon name="shield" /> CMS · FDA · Dept. of Labor · DoD</li>
               <li>
                 <Icon name="scholar" />
                 <a href={SITE.social.scholar} target="_blank" rel="noopener">Google Scholar</a>
@@ -75,15 +76,31 @@ const dossier = [
 
       <div class="about__bio" data-reveal-child style="--i:1">
         <p>
-          I'm <strong>Arun Sanna</strong> — an enterprise AI architect and
-          security researcher transforming federal agencies and private-sector
-          engineering teams with secure cloud platforms and agentic applications.
+          I'm <strong>Arun Sanna</strong>, an
+          <strong>Enterprise AI Architect at Precise Software Solutions</strong>
+          and a security researcher. I build secure cloud platforms and agentic
+          applications for federal agencies and private-sector engineering teams.
         </p>
+        <p>I currently support three federal agencies:</p>
+        <ul class="about__agencies">
+          <li>
+            <strong>Centers for Medicare &amp; Medicaid Services (CMS)</strong> —
+            AI Liaison / Lead Security Engineer
+          </li>
+          <li>
+            <strong>U.S. Food and Drug Administration (FDA)</strong> —
+            Enterprise AI Engineer &amp; AI Architect
+          </li>
+          <li>
+            <strong>U.S. Department of Labor (DOL)</strong> — Enterprise AI
+            Architect, Office of the Chief Information Officer (OCIO), Office of
+            the Assistant Secretary for Administration and Management (OASAM),
+            Office of the Deputy Administrator
+          </li>
+        </ul>
         <p>
-          Across my work as <strong>Lead Architect supporting U.S. Air Force Platform One (DoD)</strong>,
-          <strong>Lead Security Engineer and AI Product Developer on CMS and FDA programs</strong>,
-          and <strong>AI Lead Architect at the Department of Labor</strong>, I've
-          shipped mission systems where failure isn't an option — including
+          As <strong>Lead Architect supporting U.S. Air Force Platform One (DoD)</strong>,
+          I shipped mission systems where failure isn't an option — including
           Operation Allies Refuge (124K+ lives supported, zero incidents) and
           continuous ATO patterns supporting 400+ applications.
         </p>
@@ -236,6 +253,16 @@ const dossier = [
     font-size: 1rem;
     margin-bottom: 1.1rem;
     line-height: 1.7;
+  }
+  .about__agencies {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
   }
   .about__bio strong {
     color: var(--text);

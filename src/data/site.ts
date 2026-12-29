@@ -7,7 +7,7 @@ export const SITE = {
   valueProp:
     "Lead architect and security researcher transforming federal agencies and private-sector teams with policy-enforced agentic AI, secure cloud platforms, and peer-reviewed research.",
   description:
-    "Enterprise AI Architect and security researcher supporting U.S. Air Force Platform One (DoD), CMS, FDA, Department of Labor, and private-sector teams — ACSAC 2026 Best Case Studies Presentation Award winner, IEEE Senior Member, and open-source AI security builder.",
+    "Enterprise AI Architect at Precise Software Solutions, supporting CMS, FDA, and the Department of Labor. Security researcher whose work also spans U.S. Air Force Platform One (DoD) and private-sector teams — ACSAC 2026 Best Case Studies Presentation Award winner, IEEE Senior Member, and open-source AI security builder.",
   url: "https://arunsanna.com",
   email: "arun.sanna@ieee.org",
   resume: "/about",
@@ -27,7 +27,7 @@ export const SITE = {
     { value: "400+", label: "Apps on Platform One" },
     { value: "124K", label: "Lives supported" },
   ],
-  // Federal missions and advisory sectors — roles and work only (no employer names).
+  // Federal missions and advisory sectors — where the work ships, not who employs him.
   shippedAt: [
     "USAF Platform One",
     "CMS",
@@ -38,8 +38,8 @@ export const SITE = {
   impactProof: [
     "U.S. Air Force Platform One (DoD): Lead Architect on secure patterns supporting 400+ mission applications",
     "Operation Allies Refuge: platform operations supporting 124,334 evacuations with zero security incidents",
-    "CMS & FDA programs: Lead Security Engineer and AI Product Developer accelerating cloud modernization with 40% cost reduction",
-    "Department of Labor: AI Lead Architect transforming agency operations with agentic applications",
+    "CMS (AI Liaison / Lead Security Engineer) and FDA (Enterprise AI Engineer & AI Architect): accelerating cloud modernization with 40% cost reduction",
+    "Department of Labor: Enterprise AI Architect transforming agency operations with agentic applications",
   ],
   currentFocus: [
     "Policy-enforced agentic AI and MCP security proxies (AgentMesh)",
